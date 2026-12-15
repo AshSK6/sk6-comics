@@ -87,6 +87,8 @@ main {
     justify-content: center;
     align-items: center;
     gap: 0;
+    font-size: 0;
+    line-height: 0;
 }
 
 .page {
@@ -95,6 +97,8 @@ main {
     height: auto;
     object-fit: contain;
     max-height: 78vh;
+    margin: 0;
+    padding: 0;
 }
 
 .page.single {
@@ -222,19 +226,15 @@ footer {
     <div class="viewer" id="viewer"></div>
 
     <div class="navigation">
-
-        <!-- Manga reading direction: next on the left -->
         <button class="nav-button" id="nextButton" onclick="nextPage()">
             NEXT →
         </button>
 
         <div class="counter" id="counter"></div>
 
-        <!-- Previous on the right -->
         <button class="nav-button" id="prevButton" onclick="previousPage()">
             ← PREVIOUS
         </button>
-
     </div>
 
 </main>
@@ -245,11 +245,7 @@ footer {
 
 <script>
 
-// COVER
 const cover = "00-cover Large.jpeg";
-
-// Build the reading sequence.
-// Each regular pair is displayed with the first page on the RIGHT.
 
 const readingUnits = [];
 
@@ -258,7 +254,7 @@ function addPair(firstPage) {
         type: "pair",
         right: `${String(firstPage).padStart(2, "0")} Large.jpeg`,
         left: `${String(firstPage + 1).padStart(2, "0")} Large.jpeg`,
-        label: `PAGES ${firstPage}–${firstPage + 1} / 52`
+        label: `PAGES ${firstPage}–${firstPage + 1} / 51`
     });
 }
 
@@ -267,18 +263,18 @@ for (let page = 1; page <= 41; page += 2) {
     addPair(page);
 }
 
-// Page 43: single page on the right
+// Page 43 alone
 readingUnits.push({
     type: "single",
     right: "43 Large.jpeg",
-    label: "PAGE 43 / 52"
+    label: "PAGE 43 / 51"
 });
 
-// Pages 44–45: one image covering both pages
+// Pages 44–45: full-width image
 readingUnits.push({
     type: "full",
     image: "44-45 Large.jpeg",
-    label: "PAGES 44–45 / 52"
+    label: "PAGES 44–45 / 51"
 });
 
 // Pages 46–51
@@ -286,14 +282,6 @@ addPair(46);
 addPair(48);
 addPair(50);
 
-// Page 52: final single page on the right
-readingUnits.push({
-    type: "single",
-    right: "52 Large.jpeg",
-    label: "PAGE 52 / 52"
-});
-
-// -1 means the cover is currently displayed.
 let currentSpread = -1;
 
 const viewer = document.getElementById("viewer");
@@ -313,7 +301,6 @@ function render() {
 
     viewer.innerHTML = "";
 
-    // COVER
     if (currentSpread === -1) {
 
         const img = makeImage(
@@ -333,10 +320,6 @@ function render() {
         spread.className = "spread";
 
         if (unit.type === "pair") {
-
-            // LEFT page is inserted first.
-            // RIGHT page is inserted second.
-            // This preserves manga reading order.
 
             const left = makeImage(
                 unit.left,
@@ -396,20 +379,11 @@ function previousPage() {
     }
 }
 
-// Keyboard navigation
 document.addEventListener("keydown", function(event) {
-
-    if (event.key === "ArrowLeft") {
-        nextPage();
-    }
-
-    if (event.key === "ArrowRight") {
-        previousPage();
-    }
-
+    if (event.key === "ArrowLeft") nextPage();
+    if (event.key === "ArrowRight") previousPage();
 });
 
-// Initial display
 render();
 
 </script>
