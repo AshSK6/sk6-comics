@@ -5,12 +5,13 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Finding My Voice — SK6 Comics</title>
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Finding My Voice — SK6</title>
 
 <style>
 
@@ -24,43 +25,57 @@
   --green: #b7ff00;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html,
 body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
   background: var(--black);
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-nav {
+body {
+  overflow-x: hidden;
+}
+
+
+/* TOP BAR */
+
+.topbar {
+  width: 100%;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--white);
   position: sticky;
   top: 0;
+  background: var(--black);
   z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 5%;
-  background: rgba(8,8,8,.96);
-  border-bottom: 2px solid var(--white);
 }
 
 .logo {
   color: var(--green);
-  font-family: Teko, sans-serif;
-  font-size: 38px;
-  font-weight: 700;
   text-decoration: none;
-  line-height: 1;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.chapter-title {
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
 }
 
 .back {
   color: var(--white);
   text-decoration: none;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -70,165 +85,478 @@ nav {
   color: var(--green);
 }
 
-header {
-  text-align: center;
-  padding: 55px 15px 35px;
-  border-bottom: 5px solid var(--green);
-}
 
-.label {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-h1 {
-  margin: 12px 0;
-  font-family: Teko, sans-serif;
-  font-size: clamp(55px, 12vw, 110px);
-  line-height: .85;
-  text-transform: uppercase;
-  letter-spacing: -2px;
-}
-
-.subtitle {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  opacity: .6;
-  margin-top: 20px;
-}
+/* READER */
 
 .reader {
   width: 100%;
-  max-width: 1100px;
-  margin: 45px auto;
-  padding: 0 15px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 20px 100px;
 }
+
+
+/* PAGE SPREAD */
+
+.spread {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  direction: ltr;
+  margin: 0 auto;
+}
+
+
+/* MANGA PAGES */
 
 .page {
+  width: 50%;
   display: block;
-  width: 100%;
+  max-width: 700px;
   height: auto;
-  margin: 0 auto 8px;
+  object-fit: contain;
+  background: var(--black);
+  border: none;
+  margin: 0;
+  padding: 0;
 }
 
-.cover {
-  margin-bottom: 35px;
-  border-bottom: 3px solid var(--green);
+
+/* COVER */
+
+.cover-page {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
-.loading-error {
-  padding: 30px;
-  color: var(--green);
+
+/* NAVIGATION */
+
+.controls {
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.control {
+  border: none;
+  background: var(--green);
+  color: var(--black);
+  padding: 12px 18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.control:hover {
+  transform: translateY(-3px);
+  background: var(--white);
+}
+
+.control:disabled {
+  opacity: .25;
+  cursor: default;
+  transform: none;
+}
+
+
+/* RIGHT TO LEFT NAVIGATION */
+
+.previous {
+  order: 2;
+}
+
+.next {
+  order: 1;
+}
+
+
+/* COUNTER */
+
+.counter {
   text-align: center;
-  font-weight: bold;
-}
-
-footer {
-  text-align: center;
-  padding: 45px 15px;
-  border-top: 2px solid var(--white);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 3px;
-  opacity: .5;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-top: 18px;
 }
 
-.top {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 50;
-  padding: 12px 16px;
-  background: var(--green);
-  color: var(--black);
-  text-decoration: none;
-  font-weight: 900;
-  font-size: 12px;
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+  .topbar {
+    padding: 13px 15px;
+  }
+
+  .chapter-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .back {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .reader {
+    padding: 15px 8px 80px;
+  }
+
+  .spread {
+    gap: 4px;
+  }
+
+  .page {
+    width: 50%;
+  }
+
+  .controls {
+    margin-top: 25px;
+    padding: 0 5px;
+  }
+
+  .control {
+    padding: 11px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+}
+
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 500px) {
+
+  .spread {
+    gap: 2px;
+  }
+
+  .page {
+    width: 50%;
+  }
+
+  .chapter-title {
+    max-width: 120px;
+  }
+
 }
 
 </style>
 
 </head>
 
+
 <body>
 
-<nav>
 
-<a href="../" class="logo">SK6</a>
+<!-- TOP BAR -->
 
-<a href="../#comics" class="back">
-← Back to Comics
-</a>
+<div class="topbar">
 
-</nav>
+  <a class="logo" href="../">
+    SK6
+  </a>
 
-<header>
+  <div class="chapter-title">
+    FINDING MY VOICE
+  </div>
 
-<div class="label">
-SK6 // ONE SHOT
+  <a class="back" href="../#comics">
+    Comics
+  </a>
+
 </div>
 
-<h1>Finding My Voice</h1>
 
-<div class="subtitle">
-52 Pages // Read from top to bottom
-</div>
+<!-- READER -->
 
-</header>
+<main class="reader">
 
-<main class="reader" id="reader">
+  <div class="spread" id="spread">
 
-<img
-  class="page cover"
-  src="00-cover%20Large.jpeg"
-  alt="Finding My Voice Cover"
->
+    <!-- Pages inserted by JavaScript -->
 
-<div id="comic-pages"></div>
+  </div>
+
+
+  <!-- CONTROLS -->
+
+  <div class="controls">
+
+    <button
+      class="control next"
+      id="nextButton"
+      onclick="nextSpread()"
+    >
+      ← NEXT
+    </button>
+
+    <button
+      class="control previous"
+      id="previousButton"
+      onclick="previousSpread()"
+    >
+      PREVIOUS →
+    </button>
+
+  </div>
+
+
+  <div class="counter" id="counter">
+    COVER
+  </div>
 
 </main>
 
-<footer>
-
-SK6 © 2026
-<br><br>
-COMICS / ART / CHAOS
-
-</footer>
-
-<a href="#" class="top">↑ TOP</a>
 
 <script>
 
-const container = document.getElementById("comic-pages");
 
-for (let i = 1; i <= 52; i++) {
+/* SETTINGS */
 
-  const number = String(i).padStart(2, "0");
+const totalPages = 52;
 
-  const img = document.createElement("img");
+let currentSpread = -1;
 
-  img.className = "page";
 
-  img.src = `${number}%20Large.jpeg`;
+/*
+  -1 = COVER
 
-  img.alt = `Finding My Voice - Page ${number}`;
+  Spread 0:
+    Page 1 = RIGHT
+    Page 2 = LEFT
 
-  img.loading = i <= 2 ? "eager" : "lazy";
+  Spread 1:
+    Page 3 = RIGHT
+    Page 4 = LEFT
 
-  img.onerror = function() {
-    this.alt = `Page ${number} could not be loaded`;
-    this.style.minHeight = "40px";
-    this.style.background = "#222";
-  };
+  And so on.
 
-  container.appendChild(img);
+  Total: 26 spreads.
+*/
+
+
+/* ELEMENTS */
+
+const spread =
+  document.getElementById("spread");
+
+const counter =
+  document.getElementById("counter");
+
+const nextButton =
+  document.getElementById("nextButton");
+
+const previousButton =
+  document.getElementById("previousButton");
+
+
+/* SHOW SPREAD */
+
+function showSpread() {
+
+  spread.innerHTML = "";
+
+
+  /* COVER */
+
+  if (currentSpread === -1) {
+
+    const cover =
+      document.createElement("img");
+
+    cover.className = "cover-page";
+
+    cover.src = "00-cover%20Large.jpeg";
+
+    cover.alt = "Finding My Voice Cover";
+
+    cover.loading = "eager";
+
+    spread.appendChild(cover);
+
+    counter.textContent = "COVER";
+
+  }
+
+
+  /* COMIC PAGES */
+
+  else {
+
+    const firstPage =
+      currentSpread * 2 + 1;
+
+    const secondPage =
+      firstPage + 1;
+
+
+    /*
+      LEFT PAGE
+      SECOND PAGE OF SPREAD
+    */
+
+    if (secondPage <= totalPages) {
+
+      const leftPage =
+        document.createElement("img");
+
+      leftPage.className = "page";
+
+      leftPage.src =
+        String(secondPage).padStart(2, "0") +
+        "%20Large.jpeg";
+
+      leftPage.alt =
+        "Finding My Voice Page " + secondPage;
+
+      leftPage.loading = "eager";
+
+      spread.appendChild(leftPage);
+
+    }
+
+
+    /*
+      RIGHT PAGE
+      FIRST PAGE OF SPREAD
+    */
+
+    if (firstPage <= totalPages) {
+
+      const rightPage =
+        document.createElement("img");
+
+      rightPage.className = "page";
+
+      rightPage.src =
+        String(firstPage).padStart(2, "0") +
+        "%20Large.jpeg";
+
+      rightPage.alt =
+        "Finding My Voice Page " + firstPage;
+
+      rightPage.loading = "eager";
+
+      spread.appendChild(rightPage);
+
+    }
+
+
+    /* COUNTER */
+
+    counter.textContent =
+      "PAGES " +
+      firstPage +
+      "–" +
+      secondPage +
+      " / " +
+      totalPages;
+
+  }
+
+
+  /* BUTTON STATES */
+
+  previousButton.disabled =
+    currentSpread === -1;
+
+  nextButton.disabled =
+    currentSpread >=
+    Math.ceil(totalPages / 2) - 1;
 
 }
+
+
+/* NEXT */
+
+function nextSpread() {
+
+  if (
+    currentSpread <
+    Math.ceil(totalPages / 2) - 1
+  ) {
+
+    currentSpread++;
+
+    showSpread();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+}
+
+
+/* PREVIOUS */
+
+function previousSpread() {
+
+  if (currentSpread > -1) {
+
+    currentSpread--;
+
+    showSpread();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+}
+
+
+/*
+  KEYBOARD CONTROLS
+
+  LEFT ARROW = NEXT
+  RIGHT ARROW = PREVIOUS
+*/
+
+
+document.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "ArrowLeft") {
+      nextSpread();
+    }
+
+    if (event.key === "ArrowRight") {
+      previousSpread();
+    }
+
+  }
+);
+
+
+/* START */
+
+showSpread();
+
 
 </script>
 
