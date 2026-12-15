@@ -1,562 +1,416 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<title>Finding My Voice — SK6</title>
+<title>FINDING MY VOICE — SK6</title>
 
 <style>
-
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 :root {
-  --black: #080808;
-  --white: #f2f2ee;
-  --green: #b7ff00;
+    --accent: #b7ff00;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-  overflow-x: hidden;
-}
-
-
-/* TOP BAR */
-
-.topbar {
-  width: 100%;
-  padding: 15px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 2px solid var(--white);
-  position: sticky;
-  top: 0;
-  background: var(--black);
-  z-index: 100;
+header {
+    width: 100%;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
 }
 
 .logo {
-  color: var(--green);
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-.chapter-title {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  text-align: center;
+    color: var(--accent);
+    font-family: Impact, sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-decoration: none;
 }
 
 .back {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
 .back:hover {
-  color: var(--green);
+    color: var(--accent);
 }
 
-
-/* READER */
-
-.reader {
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 30px 20px 100px;
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
 }
 
+.reader-title {
+    color: var(--accent);
+    font-family: Impact, sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    text-align: center;
+}
 
-/* PAGE SPREAD */
+.viewer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
 .spread {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 12px;
-  direction: ltr;
-  margin: 0 auto;
+    width: 100%;
+    max-width: 1500px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
 }
-
-
-/* MANGA PAGES */
 
 .page {
-  width: 50%;
-  display: block;
-  max-width: 700px;
-  height: auto;
-  object-fit: contain;
-  background: var(--black);
-  border: none;
-  margin: 0;
-  padding: 0;
+    display: block;
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+    max-height: 78vh;
 }
 
-
-/* COVER */
-
-.cover-page {
-  width: 100%;
-  max-width: 700px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
+.page.single {
+    width: 50%;
+    margin-left: auto;
 }
 
-
-/* NAVIGATION */
-
-.controls {
-  width: 100%;
-  max-width: 900px;
-  margin: 35px auto 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
+.page.full {
+    width: 100%;
+    max-width: 1500px;
+    max-height: 82vh;
+    object-fit: contain;
 }
 
-.control {
-  border: none;
-  background: var(--green);
-  color: var(--black);
-  padding: 12px 18px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform .15s ease, background .15s ease;
+.cover {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
 }
 
-.control:hover {
-  transform: translateY(-3px);
-  background: var(--white);
+.navigation {
+    width: 100%;
+    max-width: 1500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
 }
 
-.control:disabled {
-  opacity: .25;
-  cursor: default;
-  transform: none;
+.nav-button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 24px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
 }
 
-
-/* RIGHT TO LEFT NAVIGATION */
-
-.previous {
-  order: 2;
+.nav-button:hover {
+    background: var(--accent);
+    color: black;
 }
 
-.next {
-  order: 1;
+.nav-button:disabled {
+    opacity: 0.2;
+    cursor: default;
 }
-
-
-/* COUNTER */
 
 .counter {
-  text-align: center;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: var(--green);
-  text-transform: uppercase;
-  margin-top: 18px;
-}
-
-
-/* MOBILE */
-
-@media (max-width: 800px) {
-
-  .topbar {
-    padding: 13px 15px;
-  }
-
-  .chapter-title {
-    font-size: 9px;
+    color: #888;
+    font-size: 11px;
     letter-spacing: 2px;
-  }
-
-  .back {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .reader {
-    padding: 15px 8px 80px;
-  }
-
-  .spread {
-    gap: 4px;
-  }
-
-  .page {
-    width: 50%;
-  }
-
-  .controls {
-    margin-top: 25px;
-    padding: 0 5px;
-  }
-
-  .control {
-    padding: 11px 12px;
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
+    text-align: center;
 }
 
-
-/* VERY SMALL SCREENS */
-
-@media (max-width: 500px) {
-
-  .spread {
-    gap: 2px;
-  }
-
-  .page {
-    width: 50%;
-  }
-
-  .chapter-title {
-    max-width: 120px;
-  }
-
+footer {
+    padding: 14px;
+    text-align: center;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
+@media (max-width: 700px) {
+    header {
+        padding: 14px;
+    }
+
+    main {
+        padding: 16px 6px;
+    }
+
+    .reader-title {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .page {
+        max-height: 70vh;
+    }
+
+    .page.full {
+        max-height: 70vh;
+    }
+
+    .cover {
+        max-height: 70vh;
+    }
+
+    .navigation {
+        margin-top: 16px;
+        padding: 0 8px;
+    }
+
+    .nav-button {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    .counter {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
 </style>
-
 </head>
-
 
 <body>
 
+<header>
+    <a class="logo" href="../">SK6</a>
+    <a class="back" href="../#comics">← BACK TO COMICS</a>
+</header>
 
-<!-- TOP BAR -->
+<main>
 
-<div class="topbar">
+    <div class="reader-title">FINDING MY VOICE</div>
 
-  <a class="logo" href="../">
-    SK6
-  </a>
+    <div class="viewer" id="viewer"></div>
 
-  <div class="chapter-title">
-    FINDING MY VOICE
-  </div>
+    <div class="navigation">
 
-  <a class="back" href="../#comics">
-    Comics
-  </a>
+        <!-- Manga reading direction: next on the left -->
+        <button class="nav-button" id="nextButton" onclick="nextPage()">
+            NEXT →
+        </button>
 
-</div>
+        <div class="counter" id="counter"></div>
 
+        <!-- Previous on the right -->
+        <button class="nav-button" id="prevButton" onclick="previousPage()">
+            ← PREVIOUS
+        </button>
 
-<!-- READER -->
-
-<main class="reader">
-
-  <div class="spread" id="spread">
-
-    <!-- Pages inserted by JavaScript -->
-
-  </div>
-
-
-  <!-- CONTROLS -->
-
-  <div class="controls">
-
-    <button
-      class="control next"
-      id="nextButton"
-      onclick="nextSpread()"
-    >
-      ← NEXT
-    </button>
-
-    <button
-      class="control previous"
-      id="previousButton"
-      onclick="previousSpread()"
-    >
-      PREVIOUS →
-    </button>
-
-  </div>
-
-
-  <div class="counter" id="counter">
-    COVER
-  </div>
+    </div>
 
 </main>
 
+<footer>
+    SK6 STUDIO — COMICS / ART / CHAOS
+</footer>
 
 <script>
 
+// COVER
+const cover = "00-cover Large.jpeg";
 
-/* SETTINGS */
+// Build the reading sequence.
+// Each regular pair is displayed with the first page on the RIGHT.
 
-const totalPages = 52;
+const readingUnits = [];
 
+function addPair(firstPage) {
+    readingUnits.push({
+        type: "pair",
+        right: `${String(firstPage).padStart(2, "0")} Large.jpeg`,
+        left: `${String(firstPage + 1).padStart(2, "0")} Large.jpeg`,
+        label: `PAGES ${firstPage}–${firstPage + 1} / 52`
+    });
+}
+
+// Pages 01–42
+for (let page = 1; page <= 41; page += 2) {
+    addPair(page);
+}
+
+// Page 43: single page on the right
+readingUnits.push({
+    type: "single",
+    right: "43 Large.jpeg",
+    label: "PAGE 43 / 52"
+});
+
+// Pages 44–45: one image covering both pages
+readingUnits.push({
+    type: "full",
+    image: "44-45 Large.jpeg",
+    label: "PAGES 44–45 / 52"
+});
+
+// Pages 46–51
+addPair(46);
+addPair(48);
+addPair(50);
+
+// Page 52: final single page on the right
+readingUnits.push({
+    type: "single",
+    right: "52 Large.jpeg",
+    label: "PAGE 52 / 52"
+});
+
+// -1 means the cover is currently displayed.
 let currentSpread = -1;
 
+const viewer = document.getElementById("viewer");
+const counter = document.getElementById("counter");
+const nextButton = document.getElementById("nextButton");
+const prevButton = document.getElementById("prevButton");
 
-/*
-  -1 = COVER
+function makeImage(filename, className, altText) {
+    const img = document.createElement("img");
+    img.src = encodeURIComponent(filename);
+    img.className = className;
+    img.alt = altText;
+    return img;
+}
 
-  Spread 0:
-    Page 1 = RIGHT
-    Page 2 = LEFT
+function render() {
 
-  Spread 1:
-    Page 3 = RIGHT
-    Page 4 = LEFT
+    viewer.innerHTML = "";
 
-  And so on.
+    // COVER
+    if (currentSpread === -1) {
 
-  Total: 26 spreads.
-*/
+        const img = makeImage(
+            cover,
+            "cover",
+            "Finding My Voice cover"
+        );
 
+        viewer.appendChild(img);
+        counter.textContent = "COVER";
 
-/* ELEMENTS */
+    } else {
 
-const spread =
-  document.getElementById("spread");
+        const unit = readingUnits[currentSpread];
 
-const counter =
-  document.getElementById("counter");
+        const spread = document.createElement("div");
+        spread.className = "spread";
 
-const nextButton =
-  document.getElementById("nextButton");
+        if (unit.type === "pair") {
 
-const previousButton =
-  document.getElementById("previousButton");
+            // LEFT page is inserted first.
+            // RIGHT page is inserted second.
+            // This preserves manga reading order.
 
+            const left = makeImage(
+                unit.left,
+                "page",
+                "Left page"
+            );
 
-/* SHOW SPREAD */
+            const right = makeImage(
+                unit.right,
+                "page",
+                "Right page"
+            );
 
-function showSpread() {
+            spread.appendChild(left);
+            spread.appendChild(right);
 
-  spread.innerHTML = "";
+        } else if (unit.type === "single") {
 
+            const page = makeImage(
+                unit.right,
+                "page single",
+                "Single manga page"
+            );
 
-  /* COVER */
+            spread.appendChild(page);
 
-  if (currentSpread === -1) {
+        } else if (unit.type === "full") {
 
-    const cover =
-      document.createElement("img");
+            const image = makeImage(
+                unit.image,
+                "page full",
+                "Full double-page spread"
+            );
 
-    cover.className = "cover-page";
+            spread.appendChild(image);
+        }
 
-    cover.src = "00-cover%20Large.jpeg";
-
-    cover.alt = "Finding My Voice Cover";
-
-    cover.loading = "eager";
-
-    spread.appendChild(cover);
-
-    counter.textContent = "COVER";
-
-  }
-
-
-  /* COMIC PAGES */
-
-  else {
-
-    const firstPage =
-      currentSpread * 2 + 1;
-
-    const secondPage =
-      firstPage + 1;
-
-
-    /*
-      LEFT PAGE
-      SECOND PAGE OF SPREAD
-    */
-
-    if (secondPage <= totalPages) {
-
-      const leftPage =
-        document.createElement("img");
-
-      leftPage.className = "page";
-
-      leftPage.src =
-        String(secondPage).padStart(2, "0") +
-        "%20Large.jpeg";
-
-      leftPage.alt =
-        "Finding My Voice Page " + secondPage;
-
-      leftPage.loading = "eager";
-
-      spread.appendChild(leftPage);
-
+        viewer.appendChild(spread);
+        counter.textContent = unit.label;
     }
 
+    prevButton.disabled = currentSpread === -1;
+    nextButton.disabled = currentSpread === readingUnits.length - 1;
+}
 
-    /*
-      RIGHT PAGE
-      FIRST PAGE OF SPREAD
-    */
-
-    if (firstPage <= totalPages) {
-
-      const rightPage =
-        document.createElement("img");
-
-      rightPage.className = "page";
-
-      rightPage.src =
-        String(firstPage).padStart(2, "0") +
-        "%20Large.jpeg";
-
-      rightPage.alt =
-        "Finding My Voice Page " + firstPage;
-
-      rightPage.loading = "eager";
-
-      spread.appendChild(rightPage);
-
+function nextPage() {
+    if (currentSpread < readingUnits.length - 1) {
+        currentSpread++;
+        render();
     }
-
-
-    /* COUNTER */
-
-    counter.textContent =
-      "PAGES " +
-      firstPage +
-      "–" +
-      secondPage +
-      " / " +
-      totalPages;
-
-  }
-
-
-  /* BUTTON STATES */
-
-  previousButton.disabled =
-    currentSpread === -1;
-
-  nextButton.disabled =
-    currentSpread >=
-    Math.ceil(totalPages / 2) - 1;
-
 }
 
-
-/* NEXT */
-
-function nextSpread() {
-
-  if (
-    currentSpread <
-    Math.ceil(totalPages / 2) - 1
-  ) {
-
-    currentSpread++;
-
-    showSpread();
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  }
-
+function previousPage() {
+    if (currentSpread > -1) {
+        currentSpread--;
+        render();
+    }
 }
 
-
-/* PREVIOUS */
-
-function previousSpread() {
-
-  if (currentSpread > -1) {
-
-    currentSpread--;
-
-    showSpread();
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  }
-
-}
-
-
-/*
-  KEYBOARD CONTROLS
-
-  LEFT ARROW = NEXT
-  RIGHT ARROW = PREVIOUS
-*/
-
-
-document.addEventListener(
-  "keydown",
-  function(event) {
+// Keyboard navigation
+document.addEventListener("keydown", function(event) {
 
     if (event.key === "ArrowLeft") {
-      nextSpread();
+        nextPage();
     }
 
     if (event.key === "ArrowRight") {
-      previousSpread();
+        previousPage();
     }
 
-  }
-);
+});
 
-
-/* START */
-
-showSpread();
-
+// Initial display
+render();
 
 </script>
 
