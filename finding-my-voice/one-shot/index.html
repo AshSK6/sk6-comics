@@ -1,14 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>FINDING MY VOICE — SK6</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -28,6 +35,8 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
+
+/* HEADER */
 
 header {
   width: 100%;
@@ -54,6 +63,8 @@ header {
   color: #aaa;
 }
 
+/* READER */
+
 main {
   flex: 1;
   display: flex;
@@ -79,6 +90,8 @@ main {
   gap: 0;
 }
 
+/* REGULAR PAGES */
+
 .page {
   display: block;
   width: 50%;
@@ -89,17 +102,25 @@ main {
   border: 0;
 }
 
+/* SINGLE PAGE */
+
 .page.single {
   width: auto;
   max-width: 100%;
   max-height: calc(100vh - 180px);
 }
 
+/* 44-45 DOUBLE PAGE IMAGE */
+
 .page.full-spread {
-  width: 100%;
+  display: block;
+  width: auto;
+  max-width: 100%;
   max-height: calc(100vh - 180px);
   object-fit: contain;
 }
+
+/* CONTROLS */
 
 .controls {
   width: 100%;
@@ -140,6 +161,8 @@ main {
   letter-spacing: 2px;
 }
 
+/* FOOTER */
+
 footer {
   text-align: center;
   padding: 12px;
@@ -149,7 +172,10 @@ footer {
   letter-spacing: 2px;
 }
 
+/* MOBILE */
+
 @media (max-width: 700px) {
+
   header {
     padding: 10px 14px;
   }
@@ -196,83 +222,186 @@ footer {
   .page-counter {
     font-size: 19px;
   }
+
 }
+
 </style>
+
 </head>
+
 
 <body>
 
 <header>
-  <a class="logo" href="../index.html">SK6</a>
-  <div class="header-title">FINDING MY VOICE</div>
+
+<a class="logo" href="../index.html">
+  SK6
+</a>
+
+<div class="header-title">
+  FINDING MY VOICE
+</div>
+
 </header>
 
-<main>
-  <div class="reader">
-    <div class="spread" id="spread"></div>
-  </div>
 
-  <div class="controls">
-    <button class="nav-button" id="previous">PREVIOUS</button>
-    <div class="page-counter" id="counter"></div>
-    <button class="nav-button" id="next">NEXT</button>
-  </div>
+<main>
+
+<div class="reader">
+
+<div class="spread" id="spread"></div>
+
+</div>
+
+
+<div class="controls">
+
+<button class="nav-button" id="previous">
+  PREVIOUS
+</button>
+
+<div class="page-counter" id="counter"></div>
+
+<button class="nav-button" id="next">
+  NEXT
+</button>
+
+</div>
+
 </main>
+
 
 <footer>
   SK6 STUDIO — COMICS / ART / CHAOS
 </footer>
 
-<script>
-const pages = [
-  { type: "cover", image: "../00-cover Large.jpeg", label: "COVER" },
 
-  ...Array.from({ length: 42 }, (_, i) => ({
+<script>
+
+/* ========================= */
+/* PAGE SEQUENCE */
+/* ========================= */
+
+const pages = [
+
+  // COVER
+  {
+    type: "cover",
+    image: "../00-cover Large.jpeg",
+    label: "COVER"
+  },
+
+  // PAGES 1–42: 21 DOUBLE-PAGE SPREADS
+  ...Array.from({ length: 21 }, (_, i) => ({
     type: "spread",
     firstPage: 1 + i * 2,
     secondPage: 2 + i * 2
   })),
 
-  { type: "single", page: 43 },
+  // PAGE 43: SINGLE PAGE
+  {
+    type: "single",
+    page: 43
+  },
 
-  { type: "special", image: "../44-45 Large.jpeg", label: "44–45" },
+  // PAGES 44–45: ONE SINGLE IMAGE
+  {
+    type: "special",
+    image: "../44-45 Large.jpeg",
+    label: "44–45"
+  },
 
+  // PAGES 46–51: THREE DOUBLE-PAGE SPREADS
   ...Array.from({ length: 3 }, (_, i) => ({
     type: "spread",
     firstPage: 46 + i * 2,
     secondPage: 47 + i * 2
   }))
+
 ];
+
+
+/* ========================= */
+/* READER ELEMENTS */
+/* ========================= */
 
 let current = 0;
 
 const spread = document.getElementById("spread");
 const counter = document.getElementById("counter");
+
 const previousButton = document.getElementById("previous");
 const nextButton = document.getElementById("next");
 
+
+/* ========================= */
+/* IMAGE CREATION */
+/* ========================= */
+
 function makeImage(src, alt, className) {
+
   const img = document.createElement("img");
+
   img.src = src;
   img.alt = alt;
   img.className = className;
+
   return img;
+
 }
 
+
+/* ========================= */
+/* PAGE LABEL */
+/* ========================= */
+
+function getPageLabel(item) {
+
+  if (item.type === "spread") {
+    return `${item.firstPage}–${item.secondPage}`;
+  }
+
+  if (item.type === "single") {
+    return `${item.page}`;
+  }
+
+  return "";
+
+}
+
+
+/* ========================= */
+/* RENDER READER */
+/* ========================= */
+
 function render() {
+
   spread.innerHTML = "";
 
   const item = pages[current];
 
+
+  // COVER
   if (item.type === "cover") {
+
     spread.appendChild(
-      makeImage(item.image, "Finding My Voice cover", "page single")
+      makeImage(
+        item.image,
+        "Finding My Voice cover",
+        "page single"
+      )
     );
+
   }
 
+
+  // REGULAR DOUBLE-PAGE SPREAD
   else if (item.type === "spread") {
-    // Manga reading order: first page on the RIGHT,
-    // second page on the LEFT.
+
+    // Manga reading order:
+    // First page on the RIGHT.
+    // Second page on the LEFT.
+
     const left = makeImage(
       `../${String(item.secondPage).padStart(2, "0")} Large.jpeg`,
       `Page ${item.secondPage}`,
@@ -287,9 +416,13 @@ function render() {
 
     spread.appendChild(left);
     spread.appendChild(right);
+
   }
 
+
+  // PAGE 43 ALONE
   else if (item.type === "single") {
+
     spread.appendChild(
       makeImage(
         `../${String(item.page).padStart(2, "0")} Large.jpeg`,
@@ -297,50 +430,76 @@ function render() {
         "page single"
       )
     );
+
   }
 
+
+  // PAGES 44–45 AS ONE IMAGE
   else if (item.type === "special") {
+
     spread.appendChild(
-      makeImage(item.image, "Pages 44 and 45", "page full-spread")
+      makeImage(
+        item.image,
+        "Pages 44 and 45",
+        "page full-spread"
+      )
     );
+
   }
 
+
+  // UPDATE COUNTER
   counter.textContent = item.label || getPageLabel(item);
+
   previousButton.disabled = current === 0;
   nextButton.disabled = current === pages.length - 1;
+
 }
 
-function getPageLabel(item) {
-  if (item.type === "spread") {
-    return `${item.firstPage}–${item.secondPage}`;
-  }
 
-  if (item.type === "single") {
-    return `${item.page}`;
-  }
-
-  return "";
-}
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
 
 function nextPage() {
+
   if (current < pages.length - 1) {
+
     current++;
     render();
+
   }
+
 }
+
 
 function previousPage() {
+
   if (current > 0) {
+
     current--;
     render();
+
   }
+
 }
 
+
 nextButton.addEventListener("click", nextPage);
+
 previousButton.addEventListener("click", previousPage);
 
-// Manga navigation: left arrow = next, right arrow = previous.
+
+/* ========================= */
+/* KEYBOARD NAVIGATION */
+/* ========================= */
+
+// Manga reading direction:
+// LEFT arrow = NEXT
+// RIGHT arrow = PREVIOUS
+
 document.addEventListener("keydown", (event) => {
+
   if (event.key === "ArrowLeft") {
     nextPage();
   }
@@ -348,9 +507,16 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") {
     previousPage();
   }
+
 });
 
+
+/* ========================= */
+/* START */
+/* ========================= */
+
 render();
+
 </script>
 
 </body>
