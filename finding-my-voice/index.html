@@ -12,18 +12,23 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     margin: 0;
+    padding: 0;
     background: #050505;
     color: white;
     font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    min-height: 100%;
 }
 
 :root {
     --accent: #b7ff00;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
@@ -56,6 +61,7 @@ header {
 
 main {
     flex: 1;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -77,7 +83,11 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 0;
+    margin: 0;
 }
+
+/* TWO-PAGE SPREAD */
 
 .spread {
     width: 100%;
@@ -85,33 +95,50 @@ main {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     gap: 0;
+    padding: 0;
+    margin: 0;
     font-size: 0;
     line-height: 0;
+    border: 0;
 }
 
 .page {
     display: block;
     width: 50%;
+    flex: 0 0 50%;
+    height: auto;
+    max-height: 78vh;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: top;
+}
+
+/* SINGLE PAGE — ALIGNED RIGHT */
+
+.page.single {
+    width: 50%;
+    flex: 0 0 50%;
+    margin-left: auto;
+}
+
+/* DOUBLE-PAGE IMAGE */
+
+.page.full {
+    display: block;
+    width: 100%;
+    max-width: 1500px;
+    max-height: 82vh;
     height: auto;
     object-fit: contain;
-    max-height: 78vh;
     margin: 0;
     padding: 0;
 }
 
-.page.single {
-    width: 50%;
-    margin-left: auto;
-}
-
-.page.full {
-    width: 100%;
-    max-width: 1500px;
-    max-height: 82vh;
-    object-fit: contain;
-}
+/* COVER */
 
 .cover {
     display: block;
@@ -122,6 +149,8 @@ main {
     object-fit: contain;
     margin: 0 auto;
 }
+
+/* NAVIGATION */
 
 .navigation {
     width: 100%;
@@ -168,18 +197,25 @@ footer {
     letter-spacing: 2px;
 }
 
+/* MOBILE */
+
 @media (max-width: 700px) {
+
     header {
         padding: 14px;
     }
 
     main {
-        padding: 16px 6px;
+        padding: 16px 0;
     }
 
     .reader-title {
         font-size: 18px;
         margin-bottom: 14px;
+    }
+
+    .spread {
+        width: 100%;
     }
 
     .page {
@@ -226,15 +262,19 @@ footer {
     <div class="viewer" id="viewer"></div>
 
     <div class="navigation">
+
+        <!-- NEXT is on the left for manga reading direction -->
         <button class="nav-button" id="nextButton" onclick="nextPage()">
             NEXT →
         </button>
 
         <div class="counter" id="counter"></div>
 
+        <!-- PREVIOUS is on the right -->
         <button class="nav-button" id="prevButton" onclick="previousPage()">
             ← PREVIOUS
         </button>
+
     </div>
 
 </main>
@@ -245,17 +285,28 @@ footer {
 
 <script>
 
+// COVER
 const cover = "00-cover Large.jpeg";
 
+// READING ORDER
 const readingUnits = [];
 
 function addPair(firstPage) {
+
     readingUnits.push({
+
         type: "pair",
+
+        // First page appears on the RIGHT
         right: `${String(firstPage).padStart(2, "0")} Large.jpeg`,
+
+        // Second page appears on the LEFT
         left: `${String(firstPage + 1).padStart(2, "0")} Large.jpeg`,
+
         label: `PAGES ${firstPage}–${firstPage + 1} / 51`
+
     });
+
 }
 
 // Pages 01–42
@@ -270,7 +321,7 @@ readingUnits.push({
     label: "PAGE 43 / 51"
 });
 
-// Pages 44–45: full-width image
+// Pages 44–45 as one complete double-page image
 readingUnits.push({
     type: "full",
     image: "44-45 Large.jpeg",
@@ -282,6 +333,7 @@ addPair(46);
 addPair(48);
 addPair(50);
 
+// START ON COVER
 let currentSpread = -1;
 
 const viewer = document.getElementById("viewer");
@@ -289,18 +341,24 @@ const counter = document.getElementById("counter");
 const nextButton = document.getElementById("nextButton");
 const prevButton = document.getElementById("prevButton");
 
+// IMAGE CREATION
 function makeImage(filename, className, altText) {
+
     const img = document.createElement("img");
+
     img.src = encodeURIComponent(filename);
     img.className = className;
     img.alt = altText;
+
     return img;
 }
 
+// DISPLAY CURRENT PAGE
 function render() {
 
     viewer.innerHTML = "";
 
+    // COVER
     if (currentSpread === -1) {
 
         const img = makeImage(
@@ -310,6 +368,7 @@ function render() {
         );
 
         viewer.appendChild(img);
+
         counter.textContent = "COVER";
 
     } else {
@@ -317,26 +376,31 @@ function render() {
         const unit = readingUnits[currentSpread];
 
         const spread = document.createElement("div");
+
         spread.className = "spread";
 
+        // NORMAL TWO-PAGE SPREAD
         if (unit.type === "pair") {
 
             const left = makeImage(
                 unit.left,
                 "page",
-                "Left page"
+                "Left manga page"
             );
 
             const right = makeImage(
                 unit.right,
                 "page",
-                "Right page"
+                "Right manga page"
             );
 
             spread.appendChild(left);
             spread.appendChild(right);
 
-        } else if (unit.type === "single") {
+        }
+
+        // SINGLE PAGE
+        else if (unit.type === "single") {
 
             const page = makeImage(
                 unit.right,
@@ -346,7 +410,10 @@ function render() {
 
             spread.appendChild(page);
 
-        } else if (unit.type === "full") {
+        }
+
+        // FULL DOUBLE-PAGE IMAGE
+        else if (unit.type === "full") {
 
             const image = makeImage(
                 unit.image,
@@ -355,35 +422,63 @@ function render() {
             );
 
             spread.appendChild(image);
+
         }
 
         viewer.appendChild(spread);
+
         counter.textContent = unit.label;
+
     }
 
+    // BUTTON STATES
     prevButton.disabled = currentSpread === -1;
-    nextButton.disabled = currentSpread === readingUnits.length - 1;
+
+    nextButton.disabled =
+        currentSpread === readingUnits.length - 1;
+
 }
 
+// NEXT
 function nextPage() {
+
     if (currentSpread < readingUnits.length - 1) {
+
         currentSpread++;
+
         render();
+
     }
+
 }
 
+// PREVIOUS
 function previousPage() {
+
     if (currentSpread > -1) {
+
         currentSpread--;
+
         render();
+
     }
+
 }
 
+// KEYBOARD NAVIGATION
 document.addEventListener("keydown", function(event) {
-    if (event.key === "ArrowLeft") nextPage();
-    if (event.key === "ArrowRight") previousPage();
+
+    if (event.key === "ArrowLeft") {
+        nextPage();
+    }
+
+    if (event.key === "ArrowRight") {
+        previousPage();
+    }
+
 });
 
+// INITIAL DISPLAY
 render();
 
 </script>
