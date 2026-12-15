@@ -1,1 +1,236 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Finding My Voice — SK6 Comics</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #080808;
+  --white: #f2f2ee;
+  --green: #b7ff00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: rgba(8,8,8,.96);
+  border-bottom: 2px solid var(--white);
+}
+
+.logo {
+  color: var(--green);
+  font-family: Teko, sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1;
+  letter-spacing: 3px;
+}
+
+.back {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.back:hover {
+  color: var(--green);
+}
+
+header {
+  text-align: center;
+  padding: 55px 15px 35px;
+  border-bottom: 5px solid var(--green);
+}
+
+.label {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+h1 {
+  margin: 12px 0;
+  font-family: Teko, sans-serif;
+  font-size: clamp(55px, 12vw, 110px);
+  line-height: .85;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: .6;
+  margin-top: 20px;
+}
+
+.reader {
+  width: 100%;
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 15px;
+}
+
+.page {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.cover {
+  margin-bottom: 35px;
+  border-bottom: 3px solid var(--green);
+}
+
+.loading-error {
+  padding: 30px;
+  color: var(--green);
+  text-align: center;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 45px 15px;
+  border-top: 2px solid var(--white);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  opacity: .5;
+}
+
+.top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+  padding: 12px 16px;
+  background: var(--green);
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="../" class="logo">SK6</a>
+
+<a href="../#comics" class="back">
+← Back to Comics
+</a>
+
+</nav>
+
+<header>
+
+<div class="label">
+SK6 // ONE SHOT
+</div>
+
+<h1>Finding My Voice</h1>
+
+<div class="subtitle">
+52 Pages // Read from top to bottom
+</div>
+
+</header>
+
+<main class="reader" id="reader">
+
+<img
+  class="page cover"
+  src="00-cover%20Large.jpeg"
+  alt="Finding My Voice Cover"
+>
+
+<div id="comic-pages"></div>
+
+</main>
+
+<footer>
+
+SK6 © 2026
+<br><br>
+COMICS / ART / CHAOS
+
+</footer>
+
+<a href="#" class="top">↑ TOP</a>
+
+<script>
+
+const container = document.getElementById("comic-pages");
+
+for (let i = 1; i <= 52; i++) {
+
+  const number = String(i).padStart(2, "0");
+
+  const img = document.createElement("img");
+
+  img.className = "page";
+
+  img.src = `${number}%20Large.jpeg`;
+
+  img.alt = `Finding My Voice - Page ${number}`;
+
+  img.loading = i <= 2 ? "eager" : "lazy";
+
+  img.onerror = function() {
+    this.alt = `Page ${number} could not be loaded`;
+    this.style.minHeight = "40px";
+    this.style.background = "#222";
+  };
+
+  container.appendChild(img);
+
+}
+
+</script>
+
+</body>
+</html>
