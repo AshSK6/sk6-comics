@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-  
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CX7S53TFX5"></script>
 <script>
@@ -12,9 +12,8 @@
   gtag('js', new Date());
   gtag('config', 'G-CX7S53TFX5');
 </script>
-  
-<meta charset="UTF-8">
 
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>SK6 — Comics / Art / Chaos</title>
@@ -22,10 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link
-  href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
->
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -55,10 +51,7 @@ body {
   overflow-x: hidden;
 }
 
-
-/* ========================= */
 /* BACKGROUND */
-/* ========================= */
 
 body::before {
   content: "SK6  SK6  SK6  SK6  SK6";
@@ -90,10 +83,7 @@ body::after {
   z-index: 0;
 }
 
-
-/* ========================= */
 /* PAGE */
-/* ========================= */
 
 .page {
   max-width: 1250px;
@@ -103,10 +93,7 @@ body::after {
   z-index: 1;
 }
 
-
-/* ========================= */
 /* NAVIGATION */
-/* ========================= */
 
 nav {
   display: flex;
@@ -143,10 +130,7 @@ nav {
   color: var(--green);
 }
 
-
-/* ========================= */
 /* HEADER */
-/* ========================= */
 
 header {
   position: relative;
@@ -171,10 +155,7 @@ header {
   color: var(--green);
 }
 
-
-/* ========================= */
 /* CHARACTERS */
-/* ========================= */
 
 .character {
   position: absolute;
@@ -208,10 +189,7 @@ header:hover .character-vice {
   transform: translateY(-8px) rotate(4deg);
 }
 
-
-/* ========================= */
 /* SK6 LOGO */
-/* ========================= */
 
 .logo {
   position: relative;
@@ -271,10 +249,7 @@ header:hover .character-vice {
   transform: rotate(-2deg);
 }
 
-
-/* ========================= */
 /* SECTION */
-/* ========================= */
 
 .section-heading {
   display: flex;
@@ -304,10 +279,7 @@ header:hover .character-vice {
   white-space: nowrap;
 }
 
-
-/* ========================= */
 /* COMICS */
-/* ========================= */
 
 .comics {
   display: grid;
@@ -352,10 +324,7 @@ header:hover .character-vice {
   box-shadow: 15px 15px 0 var(--green);
 }
 
-
-/* ========================= */
 /* 9MM */
-/* ========================= */
 
 .comic-9mm:hover {
   box-shadow: 15px 15px 0 var(--red);
@@ -366,10 +335,7 @@ header:hover .character-vice {
   color: var(--white);
 }
 
-
-/* ========================= */
 /* FREAKY */
-/* ========================= */
 
 .comic-freaky:hover {
   box-shadow: 15px 15px 0 var(--blue);
@@ -380,10 +346,7 @@ header:hover .character-vice {
   color: var(--black);
 }
 
-
-/* ========================= */
 /* INDOCILIS */
-/* ========================= */
 
 .comic-indocilis:hover {
   box-shadow: 15px 15px 0 var(--purple);
@@ -394,10 +357,7 @@ header:hover .character-vice {
   color: var(--white);
 }
 
-
-/* ========================= */
 /* HERITAGE */
-/* ========================= */
 
 .comic-heritage {
   box-shadow: 10px 10px 0 var(--green);
@@ -412,10 +372,7 @@ header:hover .character-vice {
   color: var(--black);
 }
 
-
-/* ========================= */
 /* 18+ */
-/* ========================= */
 
 .adult-badge {
   position: absolute;
@@ -433,10 +390,7 @@ header:hover .character-vice {
   box-shadow: 4px 4px 0 var(--black);
 }
 
-
-/* ========================= */
 /* COVER */
-/* ========================= */
 
 .cover {
   width: 100%;
@@ -485,10 +439,28 @@ header:hover .character-vice {
   transform: scale(1.04);
 }
 
+/* FINDING MY VOICE — NATURAL COVER DISPLAY */
 
-/* ========================= */
+.comic-finding-voice .cover {
+  aspect-ratio: auto;
+  height: auto;
+  background: transparent;
+  overflow: visible;
+}
+
+.comic-finding-voice .cover::after {
+  display: none;
+}
+
+.comic-finding-voice .cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
 /* ISSUE LABEL */
-/* ========================= */
 
 .issue-label {
   position: absolute;
@@ -524,10 +496,7 @@ header:hover .character-vice {
   color: var(--black);
 }
 
-
-/* ========================= */
 /* INFO */
-/* ========================= */
 
 .info {
   padding: 15px 5px 8px;
@@ -561,10 +530,7 @@ header:hover .character-vice {
   text-transform: uppercase;
 }
 
-
-/* ========================= */
 /* LATEST */
-/* ========================= */
 
 .latest {
   margin-top: 100px;
@@ -642,10 +608,7 @@ header:hover .character-vice {
   opacity: .5;
 }
 
-
-/* ========================= */
 /* SUPPORT */
-/* ========================= */
 
 .support {
   margin-top: 90px;
@@ -699,10 +662,7 @@ header:hover .character-vice {
   color: var(--black);
 }
 
-
-/* ========================= */
 /* MANIFESTO */
-/* ========================= */
 
 .manifesto {
   margin-top: 90px;
@@ -722,10 +682,7 @@ header:hover .character-vice {
   text-transform: uppercase;
 }
 
-
-/* ========================= */
 /* FOOTER */
-/* ========================= */
 
 footer {
   margin-top: 70px;
@@ -737,10 +694,7 @@ footer {
   opacity: .5;
 }
 
-
-/* ========================= */
 /* MOBILE */
-/* ========================= */
 
 @media (max-width:750px) {
 
@@ -830,258 +784,169 @@ footer {
 
 </head>
 
-
 <body>
-
 
 <div class="page">
 
-
-<!-- ========================= -->
 <!-- NAVIGATION -->
-<!-- ========================= -->
 
 <nav>
 
-<a class="nav-logo" href="#">
-  SK6
-</a>
+<a class="nav-logo" href="#">SK6</a>
 
 <div class="nav-links">
-
 <a href="#comics">Comics</a>
 <a href="#latest">Latest News</a>
 <a href="about/">About</a>
 <a href="#support">Support Us</a>
 <a href="contact/">Contact Us</a>
-
 </div>
 
 </nav>
 
-
-<!-- ========================= -->
 <!-- HEADER -->
-<!-- ========================= -->
 
 <header>
 
-<div class="number">
-  // Sierra Kilo Juliett
-</div>
+<div class="number">// Sierra Kilo Juliett</div>
 
-<img
-  class="character character-ash"
-  src="images/Ash1.png"
-  alt=""
->
+<img class="character character-ash" src="images/Ash1.png" alt="">
 
-<img
-  class="character character-vice"
-  src="images/Vice1.png"
-  alt=""
->
+<img class="character character-vice" src="images/Vice1.png" alt="">
 
-<div class="logo">
-  SK6
-</div>
+<div class="logo">SK6</div>
 
 <div class="tagline">
-  Comics <span>/</span> Art <span>/</span> Chaos
+Comics <span>/</span> Art <span>/</span> Chaos
 </div>
 
-<div class="stamp">
-  No Rules. Just Comics.
-</div>
+<div class="stamp">No Rules. Just Comics.</div>
 
 </header>
 
-
-<!-- ========================= -->
 <!-- COMICS -->
-<!-- ========================= -->
 
 <main id="comics">
-
 
 <div class="section-heading">
 
 <h2>Our Comics</h2>
 
 <div class="issue">
-  Independent / Underground / SK6
+Independent / Underground / SK6
 </div>
 
 </div>
-
 
 <div class="comics">
 
-
-<!-- ========================= -->
 <!-- 9MM GIRLS -->
-<!-- ========================= -->
 
 <a class="comic comic-9mm" href="9mm-girls/">
 
 <div class="adult-badge">18+</div>
-
 <div class="issue-label">SK6-001</div>
 
 <div class="cover">
-<img
-  src="9mm-girls/Page-01%20Large.jpeg"
-  alt="9mm Girls"
->
+<img src="9mm-girls/Page-01%20Large.jpeg" alt="9mm Girls">
 </div>
 
 <div class="info">
-
 <div class="title">9mm Girls</div>
-
 <div class="description">
-  Guns. Girls. Demons. Questionable life choices.
+Guns. Girls. Demons. Questionable life choices.
 </div>
-
 <div class="read">Read →</div>
-
 </div>
 
 </a>
 
-
-<!-- ========================= -->
 <!-- FREAKY 1/2 -->
-<!-- ========================= -->
 
 <a class="comic comic-freaky" href="freaky-1-2/">
 
 <div class="issue-label">SK6-002</div>
 
 <div class="cover">
-<img
-  src="freaky-1-2/volume-1/Fr1-01.jpeg"
-  alt="Freaky 1/2"
->
+<img src="freaky-1-2/volume-1/Fr1-01.jpeg" alt="Freaky 1/2">
 </div>
 
 <div class="info">
-
 <div class="title">Freaky 1/2</div>
-
 <div class="description">
-  Monster Girls Shenanigans.
+Monster Girls Shenanigans.
 </div>
-
 <div class="read">Read →</div>
-
 </div>
 
 </a>
 
-
-<!-- ========================= -->
 <!-- INDOCILIS -->
-<!-- ========================= -->
 
 <a class="comic comic-indocilis" href="indocilis-alchima/">
 
 <div class="issue-label">SK6-003</div>
 
 <div class="cover">
-<img
-  src="indocilis-alchima/one-shot/Ia_01.jpeg"
-  alt="Indocilis Alchimia"
->
+<img src="indocilis-alchima/one-shot/Ia_01.jpeg" alt="Indocilis Alchimia">
 </div>
 
 <div class="info">
-
 <div class="title">Indocilis Alchimia</div>
-
 <div class="description">
-  One Shot about choices you need to make to reach your sweet heart.
+One Shot about choices you need to make to reach your sweet heart.
 </div>
-
 <div class="read">Read →</div>
-
 </div>
 
 </a>
 
-
-<!-- ========================= -->
 <!-- L'HÉRITAGE DE LA NUIT -->
-<!-- ========================= -->
 
 <a class="comic comic-heritage" href="lheritage-de-la-nuit/">
 
 <div class="issue-label">SK6-004</div>
 
 <div class="cover">
-<img
-  src="lheritage-de-la-nuit/Chapter1/H_c1_01%20Large.jpeg"
-  alt="L’Héritage de la Nuit"
->
+<img src="lheritage-de-la-nuit/Chapter1/H_c1_01%20Large.jpeg" alt="L’Héritage de la Nuit">
 </div>
 
 <div class="info">
-
 <div class="title">L’Héritage de la Nuit</div>
-
 <div class="description">
-  Beyond the walls, monsters rule the wild.
+Beyond the walls, monsters rule the wild.
 </div>
-
 <div class="read">Read →</div>
-
 </div>
 
 </a>
 
-
-<!-- ========================= -->
 <!-- FINDING MY VOICE -->
-<!-- ========================= -->
 
-<a class="comic" href="finding-my-voice/">
+<a class="comic comic-finding-voice" href="finding-my-voice/">
 
 <div class="issue-label">SK6-005</div>
 
 <div class="cover">
-
 <img
   src="finding-my-voice/Cover%20Large.jpeg"
   alt="Finding My Voice"
 >
-
 </div>
 
 <div class="info">
-
-<div class="title">
-  Finding My Voice
-</div>
-
+<div class="title">Finding My Voice</div>
 <div class="description">
-  A one-shot about finding your purpose in life.
+A one-shot about finding your purpose in life.
 </div>
-
-<div class="read">
-  Read →
-</div>
-
+<div class="read">Read →</div>
 </div>
 
 </a>
 
-
 </div>
 
-
-<!-- ========================= -->
 <!-- LATEST -->
-<!-- ========================= -->
 
 <section class="latest" id="latest">
 
@@ -1090,146 +955,101 @@ footer {
 <h2>Latest Transmission</h2>
 
 <div class="latest-label">
-  SK6 // NEWS // UPDATES
+SK6 // NEWS // UPDATES
 </div>
 
 </div>
-
 
 <!-- UPDATE 004 -->
 
 <div class="update">
 
-<div class="update-number">
-  UPDATE // 004
-</div>
+<div class="update-number">UPDATE // 004</div>
 
 <div class="update-content">
-
-<h3>
-  9mm Girls — Chapter 03 Is Live
-</h3>
-
+<h3>9mm Girls — Chapter 03 Is Live</h3>
 <p>
-  Chapter 03 — Division 23 — is now available
-  to read on the SK6 website.
+Chapter 03 — Division 23 — is now available
+to read on the SK6 website.
 </p>
-
 </div>
 
-<div class="update-date">
-  SEP 2026
-</div>
+<div class="update-date">SEP 2026</div>
 
 </div>
-
 
 <!-- UPDATE 003 -->
 
 <div class="update">
 
-<div class="update-number">
-  UPDATE // 003
-</div>
+<div class="update-number">UPDATE // 003</div>
 
 <div class="update-content">
-
-<h3>
-  Freaky 1/2 — Chapter 02 Is Live
-</h3>
-
+<h3>Freaky 1/2 — Chapter 02 Is Live</h3>
 <p>
-  Chapter 02 — No Snakes Allowed — is now available
-  to read on the SK6 website.
+Chapter 02 — No Snakes Allowed — is now available
+to read on the SK6 website.
 </p>
-
 </div>
 
-<div class="update-date">
-  SEP 2026
-</div>
+<div class="update-date">SEP 2026</div>
 
 </div>
-
 
 <!-- UPDATE 002 -->
 
 <div class="update">
 
-<div class="update-number">
-  UPDATE // 002
-</div>
+<div class="update-number">UPDATE // 002</div>
+
 <div class="update-content">
-
-<h3>
-  9mm Girls — Chapter 02 Is Live
-</h3>
-
+<h3>9mm Girls — Chapter 02 Is Live</h3>
 <p>
-  Chapter 02 — The Hunt — is now available
-  to read on the SK6 website.
+Chapter 02 — The Hunt — is now available
+to read on the SK6 website.
 </p>
-
 </div>
 
-<div class="update-date">
-  AUG 2026
-</div>
+<div class="update-date">AUG 2026</div>
 
 </div>
-
 
 <!-- UPDATE 001 -->
 
 <div class="update">
 
-<div class="update-number">
-  UPDATE // 001
-</div>
+<div class="update-number">UPDATE // 001</div>
 
 <div class="update-content">
-
-<h3>
-  L’Héritage de la Nuit Is Live
-</h3>
-
+<h3>L’Héritage de la Nuit Is Live</h3>
 <p>
-  Chapter 01 is now available
-  to read on the SK6 website.
+Chapter 01 is now available
+to read on the SK6 website.
 </p>
-
 </div>
 
-<div class="update-date">
-  AUG 2026
-</div>
+<div class="update-date">AUG 2026</div>
 
 </div>
-
 
 </section>
 
-
-<!-- ========================= -->
 <!-- SUPPORT -->
-<!-- ========================= -->
 
 <section class="support" id="support">
 
 <div class="support-label">
-  SK6 // SUPPORT // TRANSMISSION
+SK6 // SUPPORT // TRANSMISSION
 </div>
 
-<h2>
-  Keep The Chaos Alive
-</h2>
+<h2>Keep The Chaos Alive</h2>
 
 <p>
-  Early pages, sketches,
-  behind-the-scenes work,
-  exclusive art and whatever
-  strange idea we're working
-  on next.
+Early pages, sketches,
+behind-the-scenes work,
+exclusive art and whatever
+strange idea we're working
+on next.
 </p>
 
 <a
@@ -1238,33 +1058,26 @@ footer {
   target="_blank"
   rel="noopener noreferrer"
 >
-  Patreon →
+Patreon →
 </a>
 
 </section>
 
-
-<!-- ========================= -->
 <!-- MANIFESTO -->
-<!-- ========================= -->
 
 <section class="manifesto">
 
 <p>
-  Made by hand.<br>
-  Built from weird ideas.<br>
-  Made because we wanted to.
+Made by hand.<br>
+Built from weird ideas.<br>
+Made because we wanted to.
 </p>
 
 </section>
 
-
 </main>
 
-
-<!-- ========================= -->
 <!-- FOOTER -->
-<!-- ========================= -->
 
 <footer>
 
@@ -1276,10 +1089,7 @@ Comics / Art / Chaos
 
 </footer>
 
-
 </div>
 
-
 </body>
-
 </html>
