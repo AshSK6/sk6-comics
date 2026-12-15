@@ -1,1 +1,488 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINDING MY VOICE — SK6</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100%;
+}
+
+:root {
+    --accent: #b7ff00;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    width: 100%;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    color: var(--accent);
+    font-family: Impact, sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.back:hover {
+    color: var(--accent);
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.reader-title {
+    color: var(--accent);
+    font-family: Impact, sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.viewer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+/* TWO-PAGE SPREAD */
+
+.spread {
+    width: 100%;
+    max-width: 1500px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+    line-height: 0;
+    border: 0;
+}
+
+.page {
+    display: block;
+    width: 50%;
+    flex: 0 0 50%;
+    height: auto;
+    max-height: 78vh;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: top;
+}
+
+/* SINGLE PAGE — ALIGNED RIGHT */
+
+.page.single {
+    width: 50%;
+    flex: 0 0 50%;
+    margin-left: auto;
+}
+
+/* DOUBLE-PAGE IMAGE */
+
+.page.full {
+    display: block;
+    width: 100%;
+    max-width: 1500px;
+    max-height: 82vh;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+}
+
+/* COVER */
+
+.cover {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    width: 100%;
+    max-width: 1500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.nav-button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 24px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: var(--accent);
+    color: black;
+}
+
+.nav-button:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+.counter {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+footer {
+    padding: 14px;
+    text-align: center;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 14px;
+    }
+
+    main {
+        padding: 16px 0;
+    }
+
+    .reader-title {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .spread {
+        width: 100%;
+    }
+
+    .page {
+        max-height: 70vh;
+    }
+
+    .page.full {
+        max-height: 70vh;
+    }
+
+    .cover {
+        max-height: 70vh;
+    }
+
+    .navigation {
+        margin-top: 16px;
+        padding: 0 8px;
+    }
+
+    .nav-button {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    .counter {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="../">SK6</a>
+    <a class="back" href="../#comics">← BACK TO COMICS</a>
+</header>
+
+<main>
+
+    <div class="reader-title">FINDING MY VOICE</div>
+
+    <div class="viewer" id="viewer"></div>
+
+    <div class="navigation">
+
+        <!-- NEXT is on the left for manga reading direction -->
+        <button class="nav-button" id="nextButton" onclick="nextPage()">
+            NEXT →
+        </button>
+
+        <div class="counter" id="counter"></div>
+
+        <!-- PREVIOUS is on the right -->
+        <button class="nav-button" id="prevButton" onclick="previousPage()">
+            ← PREVIOUS
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    SK6 STUDIO — COMICS / ART / CHAOS
+</footer>
+
+<script>
+
+// COVER
+const cover = "00-cover Large.jpeg";
+
+// READING ORDER
+const readingUnits = [];
+
+function addPair(firstPage) {
+
+    readingUnits.push({
+
+        type: "pair",
+
+        // First page appears on the RIGHT
+        right: `${String(firstPage).padStart(2, "0")} Large.jpeg`,
+
+        // Second page appears on the LEFT
+        left: `${String(firstPage + 1).padStart(2, "0")} Large.jpeg`,
+
+        label: `PAGES ${firstPage}–${firstPage + 1} / 51`
+
+    });
+
+}
+
+// Pages 01–42
+for (let page = 1; page <= 41; page += 2) {
+    addPair(page);
+}
+
+// Page 43 alone
+readingUnits.push({
+    type: "single",
+    right: "43 Large.jpeg",
+    label: "PAGE 43 / 51"
+});
+
+// Pages 44–45 as one complete double-page image
+readingUnits.push({
+    type: "full",
+    image: "44-45 Large.jpeg",
+    label: "PAGES 44–45 / 51"
+});
+
+// Pages 46–51
+addPair(46);
+addPair(48);
+addPair(50);
+
+// START ON COVER
+let currentSpread = -1;
+
+const viewer = document.getElementById("viewer");
+const counter = document.getElementById("counter");
+const nextButton = document.getElementById("nextButton");
+const prevButton = document.getElementById("prevButton");
+
+// IMAGE CREATION
+function makeImage(filename, className, altText) {
+
+    const img = document.createElement("img");
+
+    img.src = encodeURIComponent(filename);
+    img.className = className;
+    img.alt = altText;
+
+    return img;
+}
+
+// DISPLAY CURRENT PAGE
+function render() {
+
+    viewer.innerHTML = "";
+
+    // COVER
+    if (currentSpread === -1) {
+
+        const img = makeImage(
+            cover,
+            "cover",
+            "Finding My Voice cover"
+        );
+
+        viewer.appendChild(img);
+
+        counter.textContent = "COVER";
+
+    } else {
+
+        const unit = readingUnits[currentSpread];
+
+        const spread = document.createElement("div");
+
+        spread.className = "spread";
+
+        // NORMAL TWO-PAGE SPREAD
+        if (unit.type === "pair") {
+
+            const left = makeImage(
+                unit.left,
+                "page",
+                "Left manga page"
+            );
+
+            const right = makeImage(
+                unit.right,
+                "page",
+                "Right manga page"
+            );
+
+            spread.appendChild(left);
+            spread.appendChild(right);
+
+        }
+
+        // SINGLE PAGE
+        else if (unit.type === "single") {
+
+            const page = makeImage(
+                unit.right,
+                "page single",
+                "Single manga page"
+            );
+
+            spread.appendChild(page);
+
+        }
+
+        // FULL DOUBLE-PAGE IMAGE
+        else if (unit.type === "full") {
+
+            const image = makeImage(
+                unit.image,
+                "page full",
+                "Full double-page spread"
+            );
+
+            spread.appendChild(image);
+
+        }
+
+        viewer.appendChild(spread);
+
+        counter.textContent = unit.label;
+
+    }
+
+    // BUTTON STATES
+    prevButton.disabled = currentSpread === -1;
+
+    nextButton.disabled =
+        currentSpread === readingUnits.length - 1;
+
+}
+
+// NEXT
+function nextPage() {
+
+    if (currentSpread < readingUnits.length - 1) {
+
+        currentSpread++;
+
+        render();
+
+    }
+
+}
+
+// PREVIOUS
+function previousPage() {
+
+    if (currentSpread > -1) {
+
+        currentSpread--;
+
+        render();
+
+    }
+
+}
+
+// KEYBOARD NAVIGATION
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "ArrowLeft") {
+        nextPage();
+    }
+
+    if (event.key === "ArrowRight") {
+        previousPage();
+    }
+
+});
+
+// INITIAL DISPLAY
+render();
+
+</script>
+
+</body>
+</html>
