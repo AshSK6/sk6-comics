@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +17,8 @@
   --black: #080808;
   --white: #f2f2ee;
   --blue: #5ecbff;
+  --green: #b7ff00;
+  --pink: #ff2d95;
 }
 
 html, body {
@@ -98,17 +99,47 @@ body {
   color: #aaa;
   font-size: 14px;
   line-height: 1.7;
+  max-width: 500px;
+}
+
+.access-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .access-button {
-  background: var(--blue);
-  color: var(--black);
+  display: block;
+  min-width: 230px;
   padding: 15px 25px;
   text-decoration: none;
+  text-align: center;
   font-weight: 900;
   letter-spacing: 2px;
   font-size: 11px;
-  margin-top: 20px;
+  transition: 0.2s ease;
+}
+
+.access-button:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.unlock-button {
+  background: var(--pink);
+  color: var(--black);
+}
+
+.login-button {
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+.refresh-button {
+  background: var(--blue);
+  color: var(--black);
 }
 
 .hidden {
@@ -246,13 +277,33 @@ body {
     Restoring your account session.
   </p>
 
-  <a
-    class="access-button hidden"
-    id="accessButton"
-    href="/account.html"
-  >
-    LOG IN / MEMBERSHIP
-  </a>
+  <div class="access-actions hidden" id="accessActions">
+
+    <a
+      class="access-button unlock-button hidden"
+      id="unlockButton"
+      href="/membership.html"
+    >
+      UNLOCK THIS CHAPTER
+    </a>
+
+    <a
+      class="access-button login-button hidden"
+      id="loginButton"
+      href="/account.html"
+    >
+      LOG IN
+    </a>
+
+    <a
+      class="access-button refresh-button hidden"
+      id="refreshButton"
+      href="#"
+    >
+      REFRESH PAGE
+    </a>
+
+  </div>
 
 </div>
 
@@ -265,17 +316,11 @@ body {
 
   <div class="controls">
 
-    <button
-      class="control next"
-      id="nextButton"
-    >
+    <button class="control next" id="nextButton">
       ← NEXT
     </button>
 
-    <button
-      class="control previous"
-      id="previousButton"
-    >
+    <button class="control previous" id="previousButton">
       PREVIOUS →
     </button>
 
@@ -319,8 +364,9 @@ const FOLDER = "freaky/chapter-3";
 
 const ACCOUNT_URL = "/account.html";
 
-const CHAPTER_URL =
-  "/freaky-1-2/volume-3/";
+const MEMBERSHIP_URL = "/membership.html";
+
+const CHAPTER_URL = "/freaky-1-2/volume-3/";
 
 let pages = [];
 
@@ -356,7 +402,13 @@ const accessTitle = $("accessTitle");
 
 const accessText = $("accessText");
 
-const accessButton = $("accessButton");
+const accessActions = $("accessActions");
+
+const unlockButton = $("unlockButton");
+
+const loginButton = $("loginButton");
+
+const refreshButton = $("refreshButton");
 
 
 /* =================================
@@ -366,8 +418,7 @@ const accessButton = $("accessButton");
 function showAccess(
   title,
   message,
-  buttonText = null,
-  buttonURL = ACCOUNT_URL
+  options = {}
 ) {
 
   authorized = false;
@@ -386,17 +437,48 @@ function showAccess(
 
   accessText.textContent = message;
 
-  if (buttonText) {
+  unlockButton.classList.add("hidden");
 
-    accessButton.textContent = buttonText;
+  loginButton.classList.add("hidden");
 
-    accessButton.href = buttonURL;
+  refreshButton.classList.add("hidden");
 
-    accessButton.classList.remove("hidden");
+  accessActions.classList.add("hidden");
 
-  } else {
+  if (options.unlock) {
 
-    accessButton.classList.add("hidden");
+    unlockButton.href = MEMBERSHIP_URL;
+
+    unlockButton.classList.remove("hidden");
+
+  }
+
+  if (options.login) {
+
+    loginButton.href =
+      ACCOUNT_URL +
+      "?next=" +
+      encodeURIComponent(CHAPTER_URL);
+
+    loginButton.classList.remove("hidden");
+
+  }
+
+  if (options.refresh) {
+
+    refreshButton.href = CHAPTER_URL;
+
+    refreshButton.classList.remove("hidden");
+
+  }
+
+  if (
+    options.unlock ||
+    options.login ||
+    options.refresh
+  ) {
+
+    accessActions.classList.remove("hidden");
 
   }
 
@@ -417,11 +499,11 @@ async function verifyAccess(session) {
 
     showAccess(
       "MEMBERS ONLY",
-      "Log in to your SK6 Studio account to read Freaky Chapter 03.",
-      "LOG IN",
-      ACCOUNT_URL +
-        "?next=" +
-        encodeURIComponent(CHAPTER_URL)
+      "This chapter is locked. Log in to your SK6 Studio account or unlock the chapter to continue reading.",
+      {
+        unlock: true,
+        login: true
+      }
     );
 
     return;
@@ -450,9 +532,11 @@ async function verifyAccess(session) {
 
       showAccess(
         "MEMBERS ONLY",
-        "Your login session could not be verified.",
-        "LOG IN",
-        ACCOUNT_URL
+        "Your login session could not be verified. Please log in again or visit the membership page.",
+        {
+          unlock: true,
+          login: true
+        }
       );
 
       return;
@@ -488,9 +572,10 @@ async function verifyAccess(session) {
 
       showAccess(
         "MEMBERS ONLY",
-        "An active SK6 Studio membership is required to read this chapter.",
-        "VIEW MY ACCOUNT",
-        ACCOUNT_URL
+        "This chapter is locked. Choose an SK6 Studio membership to unlock it and continue reading.",
+        {
+          unlock: true
+        }
       );
 
       return;
@@ -508,8 +593,9 @@ async function verifyAccess(session) {
     showAccess(
       "UNABLE TO VERIFY ACCESS",
       "We could not verify your account. Please refresh and try again.",
-      "REFRESH PAGE",
-      CHAPTER_URL
+      {
+        refresh: true
+      }
     );
 
   }
@@ -701,8 +787,9 @@ async function showSpread(
       showAccess(
         "UNABLE TO LOAD PAGES",
         "There was a problem loading the comic. Please try again.",
-        "REFRESH PAGE",
-        CHAPTER_URL
+        {
+          refresh: true
+        }
       );
 
     }
