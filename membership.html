@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -233,6 +234,11 @@ button:disabled {
   margin-top: 15px;
   text-align: center;
   letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.status.error {
+  color: #ff6b9e;
 }
 
 .account {
@@ -417,7 +423,7 @@ footer {
     </p>
 
     <div class="price">
-      Coming soon
+      $100 <span>MXN / MONTH</span>
     </div>
 
     <ul class="features">
@@ -428,14 +434,15 @@ footer {
     </ul>
 
     <button
+      id="membershipButton"
       class="button button-primary"
-      disabled
+      type="button"
     >
-      MEMBERSHIP COMING SOON
+      GET MEMBERSHIP
     </button>
 
-    <div class="status">
-      ONLINE CHECKOUT NOT ACTIVE YET
+    <div class="status" id="membershipStatus" role="status">
+      SECURE CHECKOUT BY STRIPE
     </div>
 
   </article>
@@ -455,25 +462,26 @@ footer {
     </p>
 
     <div class="price">
-      Pay per chapter
+      $200 <span>MXN / CHAPTER</span>
     </div>
 
     <ul class="features">
-      <li>Purchase individual chapters</li>
+      <li>Purchase Freaky 1/2 — Chapter 03</li>
       <li>Keep access to purchased chapters</li>
       <li>No monthly subscription required</li>
       <li>Read through your SK6 account</li>
     </ul>
 
-    <a
-      href="/index.html"
+    <button
+      id="chapterButton"
       class="button button-outline"
+      type="button"
     >
-      BROWSE COMICS
-    </a>
+      BUY CHAPTER 03
+    </button>
 
-    <div class="status">
-      INDIVIDUAL CHECKOUT COMING SOON
+    <div class="status" id="chapterStatus" role="status">
+      SECURE CHECKOUT BY STRIPE
     </div>
 
   </article>
@@ -546,11 +554,10 @@ footer {
     </summary>
 
     <p>
-      The planned membership model allows you to read
-      included chapters until the end of your paid
-      membership period. After that, only chapters
-      you have individually purchased will remain
-      available.
+      Membership is intended to give you access until
+      the end of your paid membership period. After
+      that, only chapters you have individually
+      purchased will remain available.
     </p>
 
   </details>
@@ -604,35 +611,162 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+const accountStatus =
+  document.getElementById("accountStatus");
+
+const accountLink =
+  document.getElementById("accountLink");
+
+const membershipButton =
+  document.getElementById("membershipButton");
+
+const chapterButton =
+  document.getElementById("chapterButton");
+
+const membershipStatus =
+  document.getElementById("membershipStatus");
+
+const chapterStatus =
+  document.getElementById("chapterStatus");
+
+
 client.auth.onAuthStateChange(
   (event, session) => {
 
-    const status =
-      document.getElementById("accountStatus");
-
-    const link =
-      document.getElementById("accountLink");
-
     if (session) {
 
-      status.textContent = session.user.email;
+      accountStatus.textContent =
+        session.user.email;
 
-      link.textContent = "MANAGE ACCOUNT →";
-
-      link.href = "/account.html";
+      accountLink.textContent =
+        "MANAGE ACCOUNT →";
 
     } else {
 
-      status.textContent =
+      accountStatus.textContent =
         "You are currently browsing as a guest.";
 
-      link.textContent = "LOG IN / REGISTER →";
-
-      link.href = "/account.html";
+      accountLink.textContent =
+        "LOG IN / REGISTER →";
 
     }
 
+    accountLink.href = "/account.html";
+
   }
+);
+
+
+async function startCheckout(
+  product,
+  button,
+  statusElement
+) {
+
+  button.disabled = true;
+  button.textContent = "LOADING...";
+
+  statusElement.classList.remove("error");
+
+  statusElement.textContent =
+    "CONNECTING TO SECURE CHECKOUT...";
+
+  try {
+
+    const {
+      data: { session },
+      error: sessionError
+    } = await client.auth.getSession();
+
+    if (sessionError) {
+      throw sessionError;
+    }
+
+    if (!session) {
+
+      window.location.href = "/account.html";
+
+      return;
+
+    }
+
+    const { data, error } =
+      await client.functions.invoke(
+        "create-checkout",
+        {
+          body: { product }
+        }
+      );
+
+    if (error) {
+
+      let message = error.message;
+
+      if (error.context instanceof Response) {
+
+        try {
+
+          const result =
+            await error.context.json();
+
+          message = result.error || message;
+
+        } catch (_) {}
+
+      }
+
+      throw new Error(message);
+
+    }
+
+    if (!data || !data.url) {
+
+      throw new Error(
+        "Stripe checkout URL was not returned."
+      );
+
+    }
+
+    window.location.href = data.url;
+
+  } catch (error) {
+
+    console.error("Checkout error:", error);
+
+    statusElement.classList.add("error");
+
+    statusElement.textContent =
+      error.message || "CHECKOUT FAILED. PLEASE TRY AGAIN.";
+
+    button.disabled = false;
+
+    button.textContent =
+      product === "membership"
+        ? "GET MEMBERSHIP"
+        : "BUY CHAPTER 03";
+
+  }
+
+}
+
+
+membershipButton.addEventListener(
+  "click",
+  () => startCheckout(
+    "membership",
+    membershipButton,
+    membershipStatus
+  )
+);
+
+
+chapterButton.addEventListener(
+  "click",
+  () => startCheckout(
+    "chapter-03",
+    chapterButton,
+    chapterStatus
+  )
 );
 
 </script>
