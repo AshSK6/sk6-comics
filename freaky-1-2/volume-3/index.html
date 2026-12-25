@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -211,6 +212,7 @@ body {
 }
 
 </style>
+
 </head>
 
 <body>
@@ -247,7 +249,7 @@ body {
   <a
     class="access-button hidden"
     id="accessButton"
-    href="/account/"
+    href="/account.html"
   >
     LOG IN / MEMBERSHIP
   </a>
@@ -315,7 +317,7 @@ const BUCKET = "comic-pages";
 
 const FOLDER = "freaky/chapter-3";
 
-const ACCOUNT_URL = "/account/";
+const ACCOUNT_URL = "/account.html";
 
 const CHAPTER_URL =
   "/freaky-1-2/volume-3/";
@@ -433,8 +435,6 @@ async function verifyAccess(session) {
 
   try {
 
-    // Confirm the user with Supabase Auth.
-
     const {
       data: userData,
       error: userError
@@ -458,8 +458,6 @@ async function verifyAccess(session) {
       return;
 
     }
-
-    // Check the authenticated user's membership.
 
     const {
       data: membership,
@@ -498,8 +496,6 @@ async function verifyAccess(session) {
       return;
 
     }
-
-    // Only authorized members reach this point.
 
     await loadChapter(generation);
 
@@ -562,9 +558,6 @@ async function loadChapter(generation) {
   currentSpread = 0;
 
   authorized = true;
-
-  // The reader stays hidden until the first
-  // authorized spread has loaded successfully.
 
   await showSpread(generation, true);
 
@@ -795,7 +788,7 @@ document.addEventListener(
 
 
 /* =================================
-   START — WAIT FOR SAVED SESSION
+   START
 ================================= */
 
 client.auth.onAuthStateChange(
@@ -806,9 +799,6 @@ client.auth.onAuthStateChange(
       event === "SIGNED_IN" ||
       event === "SIGNED_OUT"
     ) {
-
-      // Run outside the Supabase auth callback
-      // before making further Supabase requests.
 
       setTimeout(() => {
         verifyAccess(session);
