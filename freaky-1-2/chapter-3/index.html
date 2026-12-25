@@ -1,1 +1,1008 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Freaky 1/2 — Chapter 03 — SK6</title>
+
+<style>
+
+/* =================================
+   GLOBAL
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #080808;
+  --white: #f2f2ee;
+  --blue: #5ecbff;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* =================================
+   TOP BAR
+================================= */
+
+.topbar {
+  width: 100%;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--white);
+  position: sticky;
+  top: 0;
+  background: var(--black);
+  z-index: 100;
+}
+
+.logo {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.chapter-title {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.back {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.back:hover {
+  color: var(--blue);
+}
+
+/* =================================
+   ACCESS SCREEN
+================================= */
+
+.access {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.access h1 {
+  color: var(--blue);
+  font-size: clamp(24px, 5vw, 45px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.access p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 30px;
+}
+
+.access-button {
+  background: var(--blue);
+  color: var(--black);
+  text-decoration: none;
+  padding: 15px 25px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.access-button:hover {
+  background: var(--white);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =================================
+   READER
+================================= */
+
+.reader {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 20px 100px;
+}
+
+/* =================================
+   PAGE SPREAD
+================================= */
+
+.spread {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  direction: ltr;
+  margin: 0 auto;
+}
+
+.page {
+  width: 50%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background: var(--black);
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.controls {
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.control {
+  border: none;
+  background: var(--blue);
+  color: var(--black);
+  padding: 12px 18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform .15s ease,
+    background .15s ease;
+}
+
+.control:hover {
+  transform: translateY(-3px);
+  background: var(--white);
+}
+
+.control:disabled {
+  opacity: .25;
+  cursor: default;
+  transform: none;
+}
+
+/*
+  MANGA NAVIGATION
+
+  NEXT = LEFT
+  PREVIOUS = RIGHT
+*/
+
+.previous {
+  order: 2;
+}
+
+.next {
+  order: 1;
+}
+
+/* =================================
+   COUNTER
+================================= */
+
+.counter {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 800px) {
+
+  .topbar {
+    padding: 13px 15px;
+  }
+
+  .chapter-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .back {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .reader {
+    padding: 15px 8px 80px;
+  }
+
+  .spread {
+    gap: 4px;
+  }
+
+  .controls {
+    margin-top: 25px;
+    padding: 0 5px;
+  }
+
+  .control {
+    padding: 11px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .spread {
+    gap: 2px;
+  }
+
+  .chapter-title {
+    max-width: 120px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =================================
+     TOP BAR
+================================== -->
+
+<div class="topbar">
+
+  <a class="logo" href="../">
+    SK6
+  </a>
+
+  <div class="chapter-title">
+    FREAKY 1/2
+    //
+    CHAPTER 03
+  </div>
+
+  <a class="back" href="../">
+    Chapters
+  </a>
+
+</div>
+
+
+<!-- =================================
+     ACCESS SCREEN
+================================== -->
+
+<div class="access" id="access">
+
+  <h1 id="accessTitle">
+    LOADING CHAPTER...
+  </h1>
+
+  <p id="accessText">
+    Checking your membership.
+  </p>
+
+  <a
+    class="access-button hidden"
+    id="accessButton"
+    href="/account/"
+  >
+    LOG IN / MEMBERSHIP
+  </a>
+
+</div>
+
+
+<!-- =================================
+     READER
+================================== -->
+
+<main class="reader hidden" id="reader">
+
+  <div
+    class="spread"
+    id="spread"
+  ></div>
+
+  <div class="controls">
+
+    <!-- NEXT = LEFT -->
+
+    <button
+      class="control next"
+      id="nextButton"
+    >
+      ← NEXT
+    </button>
+
+    <!-- PREVIOUS = RIGHT -->
+
+    <button
+      class="control previous"
+      id="previousButton"
+    >
+      PREVIOUS →
+    </button>
+
+  </div>
+
+  <div
+    class="counter"
+    id="counter"
+  ></div>
+
+</main>
+
+
+<!-- =================================
+     SUPABASE LIBRARY
+================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+/* =================================
+   SUPABASE SETTINGS
+
+   COPY THESE FROM YOUR ACCOUNT PAGE
+================================= */
+
+const SUPABASE_URL =
+  https://beauzvissrurjxkewkex.supabase.co/rest/v1/;
+
+const SUPABASE_KEY =
+  sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr;
+
+const supabaseClient =
+  supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+
+/* =================================
+   COMIC STORAGE SETTINGS
+================================= */
+
+const BUCKET = "comic-pages";
+
+const FOLDER = "freaky/chapter-3";
+
+
+/* =================================
+   READER SETTINGS
+================================= */
+
+let pages = [];
+
+let currentSpread = 0;
+
+let isLoading = false;
+
+
+/* =================================
+   ELEMENTS
+================================= */
+
+const spread =
+  document.getElementById("spread");
+
+const counter =
+  document.getElementById("counter");
+
+const nextButton =
+  document.getElementById("nextButton");
+
+const previousButton =
+  document.getElementById("previousButton");
+
+const access =
+  document.getElementById("access");
+
+const reader =
+  document.getElementById("reader");
+
+const accessTitle =
+  document.getElementById("accessTitle");
+
+const accessText =
+  document.getElementById("accessText");
+
+const accessButton =
+  document.getElementById("accessButton");
+
+
+/* =================================
+   ACCESS SCREEN
+================================= */
+
+function showAccess(
+  title,
+  message,
+  showButton = false
+) {
+
+  access.classList.remove("hidden");
+
+  reader.classList.add("hidden");
+
+  accessTitle.textContent = title;
+
+  accessText.textContent = message;
+
+  accessButton.classList.toggle(
+    "hidden",
+    !showButton
+  );
+
+}
+
+
+/* =================================
+   CHECK MEMBERSHIP
+================================= */
+
+async function initializeReader() {
+
+  try {
+
+    const {
+      data: { user },
+      error: userError
+    } = await supabaseClient.auth.getUser();
+
+
+    if (userError || !user) {
+
+      showAccess(
+        "MEMBERS ONLY",
+        "Log in to access Freaky Chapter 03.",
+        true
+      );
+
+      return;
+
+    }
+
+
+    const {
+      data: membership,
+      error: membershipError
+    } = await supabaseClient
+      .from("memberships")
+      .select("status, current_period_end")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+
+    if (membershipError) {
+
+      throw membershipError;
+
+    }
+
+
+    const activeMembership =
+      membership &&
+      membership.status === "active" &&
+      (
+        !membership.current_period_end ||
+        new Date(
+          membership.current_period_end
+        ) > new Date()
+      );
+
+
+    if (!activeMembership) {
+
+      showAccess(
+        "MEMBERS ONLY",
+        "An active SK6 membership is required to read this chapter.",
+        true
+      );
+
+      return;
+
+    }
+
+
+    await loadChapter();
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    showAccess(
+      "UNABLE TO LOAD",
+      "There was a problem loading your membership or comic pages. Please refresh and try again."
+    );
+
+  }
+
+}
+
+
+/* =================================
+   FIND ALL COMIC PAGES
+
+   Automatically detects:
+   03-00.jpg
+   03-01.jpg
+   03-02.jpg
+   etc.
+================================= */
+
+async function loadChapter() {
+
+  const {
+    data,
+    error
+  } = await supabaseClient.storage
+    .from(BUCKET)
+    .list(FOLDER, {
+
+      limit: 1000
+
+    });
+
+
+  if (error) {
+
+    throw error;
+
+  }
+
+
+  pages = data
+    .filter(file =>
+
+      /\.(jpg|jpeg|png|webp)$/i
+        .test(file.name)
+
+    )
+
+    .map(file => file.name)
+
+    .sort((a, b) =>
+
+      a.localeCompare(
+        b,
+        undefined,
+        { numeric: true }
+      )
+
+    );
+
+
+  if (pages.length === 0) {
+
+    throw new Error(
+      "No comic pages found."
+    );
+
+  }
+
+
+  access.classList.add("hidden");
+
+  reader.classList.remove("hidden");
+
+
+  await showSpread();
+
+}
+
+
+/* =================================
+   GET SECURE IMAGE URL
+
+   Each image link expires
+   after 10 minutes.
+================================= */
+
+async function getPageURL(filename) {
+
+  const {
+    data,
+    error
+  } = await supabaseClient.storage
+    .from(BUCKET)
+    .createSignedUrl(
+
+      FOLDER + "/" + filename,
+
+      600
+
+    );
+
+
+  if (error) {
+
+    throw error;
+
+  }
+
+
+  return data.signedUrl;
+
+}
+
+
+/* =================================
+   SHOW SPREAD
+
+   Page 1 = RIGHT
+   Page 2 = LEFT
+================================= */
+
+async function showSpread() {
+
+  if (isLoading) {
+
+    return;
+
+  }
+
+  isLoading = true;
+
+  nextButton.disabled = true;
+
+  previousButton.disabled = true;
+
+
+  const firstIndex =
+    currentSpread * 2;
+
+  const secondIndex =
+    firstIndex + 1;
+
+
+  try {
+
+    const firstPage =
+      pages[firstIndex];
+
+    const secondPage =
+      pages[secondIndex];
+
+
+    /*
+      Get secure image links
+      simultaneously.
+    */
+
+    const urls = await Promise.all([
+
+      firstPage
+        ? getPageURL(firstPage)
+        : Promise.resolve(null),
+
+      secondPage
+        ? getPageURL(secondPage)
+        : Promise.resolve(null)
+
+    ]);
+
+
+    spread.innerHTML = "";
+
+
+    /*
+      SECOND PAGE
+
+      Appears on the LEFT.
+    */
+
+    if (urls[1]) {
+
+      const leftPage =
+        document.createElement("img");
+
+      leftPage.className = "page";
+
+      leftPage.src = urls[1];
+
+      leftPage.alt =
+        "Freaky Chapter 3 Page " +
+        (secondIndex + 1);
+
+      spread.appendChild(leftPage);
+
+    }
+
+
+    /*
+      FIRST PAGE
+
+      Appears on the RIGHT.
+    */
+
+    if (urls[0]) {
+
+      const rightPage =
+        document.createElement("img");
+
+      rightPage.className = "page";
+
+      rightPage.src = urls[0];
+
+      rightPage.alt =
+        "Freaky Chapter 3 Page " +
+        (firstIndex + 1);
+
+      spread.appendChild(rightPage);
+
+    }
+
+
+    /*
+      PAGE COUNTER
+    */
+
+    const firstNumber =
+      firstIndex + 1;
+
+    const lastNumber =
+      Math.min(
+        secondIndex + 1,
+        pages.length
+      );
+
+
+    if (firstNumber === lastNumber) {
+
+      counter.textContent =
+
+        "PAGE " +
+        firstNumber +
+        " / " +
+        pages.length;
+
+    } else {
+
+      counter.textContent =
+
+        "PAGES " +
+        firstNumber +
+        "–" +
+        lastNumber +
+        " / " +
+        pages.length;
+
+    }
+
+
+    /*
+      BUTTON STATES
+    */
+
+    previousButton.disabled =
+      currentSpread === 0;
+
+    nextButton.disabled =
+      secondIndex >= pages.length - 1;
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    showAccess(
+
+      "UNABLE TO LOAD PAGES",
+
+      "Please refresh the page and try again."
+
+    );
+
+
+  } finally {
+
+    isLoading = false;
+
+  }
+
+}
+
+
+/* =================================
+   NEXT SPREAD
+================================= */
+
+async function nextSpread() {
+
+  if (isLoading) {
+
+    return;
+
+  }
+
+
+  if (
+
+    currentSpread <
+    Math.ceil(pages.length / 2) - 1
+
+  ) {
+
+    currentSpread++;
+
+
+    await showSpread();
+
+
+    window.scrollTo({
+
+      top: 0,
+
+      behavior: "smooth"
+
+    });
+
+  }
+
+}
+
+
+/* =================================
+   PREVIOUS SPREAD
+================================= */
+
+async function previousSpread() {
+
+  if (isLoading) {
+
+    return;
+
+  }
+
+
+  if (currentSpread > 0) {
+
+    currentSpread--;
+
+
+    await showSpread();
+
+
+    window.scrollTo({
+
+      top: 0,
+
+      behavior: "smooth"
+
+    });
+
+  }
+
+}
+
+
+/* =================================
+   BUTTON CONTROLS
+================================= */
+
+nextButton.addEventListener(
+
+  "click",
+
+  nextSpread
+
+);
+
+
+previousButton.addEventListener(
+
+  "click",
+
+  previousSpread
+
+);
+
+
+/* =================================
+   KEYBOARD CONTROLS
+
+   LEFT ARROW = NEXT
+
+   RIGHT ARROW = PREVIOUS
+================================= */
+
+document.addEventListener(
+
+  "keydown",
+
+  function(event) {
+
+    if (event.key === "ArrowLeft") {
+
+      nextSpread();
+
+    }
+
+
+    if (event.key === "ArrowRight") {
+
+      previousSpread();
+
+    }
+
+  }
+
+);
+
+
+/* =================================
+   START READER
+================================= */
+
+initializeReader();
+
+
+</script>
+
+</body>
+
+</html>
