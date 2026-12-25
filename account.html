@@ -1,216 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Account — SK6 Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Account — SK6 Studio</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --green: #b7ff00;
-      --black: #090909;
-      --panel: #121212;
-      --border: #292929;
-      --muted: #929292;
-    }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    * {
-      box-sizing: border-box;
-    }
+<style>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--black);
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+:root {
+  --green:#b7ff00;
+  --black:#090909;
+  --panel:#121212;
+  --border:#292929;
+  --muted:#929292;
+}
 
-    header {
-      padding: 25px 8%;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+* { box-sizing:border-box; }
 
-    .logo {
-      font-family: Teko, sans-serif;
-      font-size: 42px;
-      line-height: 1;
-      color: var(--green);
-      text-decoration: none;
-    }
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
+}
 
-    header a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
+header {
+  padding:25px 8%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-    main {
-      width: min(420px, 90%);
-      margin: 90px auto;
-    }
+.logo {
+  font-family:Teko,sans-serif;
+  font-size:42px;
+  line-height:1;
+  color:var(--green);
+  text-decoration:none;
+}
 
-    .tag {
-      color: var(--green);
-      letter-spacing: 4px;
-      font-size: 11px;
-    }
+header a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:2px;
+}
 
-    h1 {
-      font-family: Teko, sans-serif;
-      font-size: 68px;
-      font-weight: 600;
-      line-height: .95;
-      margin: 18px 0 8px;
-      text-transform: uppercase;
-    }
+main {
+  width:min(420px,90%);
+  margin:90px auto;
+}
 
-    .description {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 35px;
-    }
+.tag {
+  color:var(--green);
+  letter-spacing:4px;
+  font-size:11px;
+}
 
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 28px;
-    }
+h1 {
+  font-family:Teko,sans-serif;
+  font-size:68px;
+  font-weight:600;
+  line-height:.95;
+  margin:18px 0 8px;
+  text-transform:uppercase;
+}
 
-    .tabs {
-      display: flex;
-      margin-bottom: 28px;
-    }
+.description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:35px;
+}
 
-    .tabs button {
-      flex: 1;
-      background: none;
-      color: var(--muted);
-      border: none;
-      border-bottom: 1px solid var(--border);
-      padding: 12px;
-      cursor: pointer;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:28px;
+}
 
-    .tabs button.active {
-      color: var(--green);
-      border-bottom: 2px solid var(--green);
-    }
+.tabs {
+  display:flex;
+  margin-bottom:28px;
+}
 
-    label {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin: 18px 0 8px;
-    }
+.tabs button {
+  flex:1;
+  background:none;
+  color:var(--muted);
+  border:none;
+  border-bottom:1px solid var(--border);
+  padding:12px;
+  cursor:pointer;
+  font-size:12px;
+  letter-spacing:2px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px;
-      color: white;
-      background: #080808;
-      border: 1px solid var(--border);
-      font-size: 15px;
-    }
+.tabs button.active {
+  color:var(--green);
+  border-bottom:2px solid var(--green);
+}
 
-    input:focus {
-      outline: 1px solid var(--green);
-    }
+label {
+  display:block;
+  font-size:11px;
+  letter-spacing:2px;
+  margin:18px 0 8px;
+}
 
-    .primary {
-      width: 100%;
-      margin-top: 25px;
-      padding: 13px;
-      background: var(--green);
-      color: black;
-      border: none;
-      font-family: Teko, sans-serif;
-      font-size: 26px;
-      line-height: 1;
-      cursor: pointer;
-    }
+input {
+  width:100%;
+  padding:14px;
+  color:white;
+  background:#080808;
+  border:1px solid var(--border);
+  font-size:15px;
+}
 
-    .primary:hover {
-      background: white;
-    }
+input:focus {
+  outline:1px solid var(--green);
+}
 
-    .primary:disabled {
-      opacity: .5;
-      cursor: wait;
-    }
+.primary {
+  width:100%;
+  margin-top:25px;
+  padding:13px;
+  background:var(--green);
+  color:black;
+  border:none;
+  font-family:Teko,sans-serif;
+  font-size:26px;
+  line-height:1;
+  cursor:pointer;
+}
 
-    .link {
-      display: block;
-      background: none;
-      border: none;
-      color: var(--muted);
-      margin: 20px auto 0;
-      cursor: pointer;
-      font-size: 12px;
-    }
+.primary:hover {
+  background:white;
+}
 
-    .link:hover {
-      color: var(--green);
-    }
+.primary:disabled {
+  opacity:.5;
+  cursor:wait;
+}
 
-    #message {
-      display: none;
-      margin-top: 20px;
-      padding: 12px;
-      border-left: 3px solid var(--green);
-      background: #1a1a1a;
-      font-size: 13px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
+.link {
+  display:block;
+  background:none;
+  border:none;
+  color:var(--muted);
+  margin:20px auto 0;
+  cursor:pointer;
+  font-size:12px;
+}
 
-    #message.error {
-      border-color: #ff4545;
-      color: #ff7777;
-    }
+.link:hover {
+  color:var(--green);
+}
 
-    .hidden {
-      display: none !important;
-    }
+#message {
+  display:none;
+  margin-top:20px;
+  padding:12px;
+  border-left:3px solid var(--green);
+  background:#1a1a1a;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
 
-    .member-tag {
-      color: var(--green);
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
+#message.error {
+  border-color:#ff4545;
+  color:#ff7777;
+}
 
-    #accountEmail {
-      overflow-wrap: anywhere;
-      color: var(--muted);
-    }
+.hidden {
+  display:none!important;
+}
 
-    footer {
-      text-align: center;
-      color: #555;
-      font-size: 11px;
-      letter-spacing: 3px;
-      margin: 60px 0 30px;
-    }
-  </style>
+.member-tag {
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+#accountEmail {
+  overflow-wrap:anywhere;
+  color:var(--muted);
+}
+
+footer {
+  text-align:center;
+  color:#555;
+  font-size:11px;
+  letter-spacing:3px;
+  margin:60px 0 30px;
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
-  <a class="logo" href="index.html">SK6.</a>
-  <a href="index.html">BACK TO COMICS</a>
+  <a class="logo" href="/index.html">SK6.</a>
+  <a href="/index.html">BACK TO COMICS</a>
 </header>
 
 <main>
@@ -225,11 +226,10 @@
 
   <section class="panel">
 
-    <!-- LOGIN / REGISTRATION -->
-
     <div id="authArea">
 
       <div class="tabs">
+
         <button type="button" id="loginTab" class="active">
           LOG IN
         </button>
@@ -237,11 +237,13 @@
         <button type="button" id="registerTab">
           REGISTER
         </button>
+
       </div>
 
       <form id="authForm">
 
         <label for="email">EMAIL</label>
+
         <input
           id="email"
           type="email"
@@ -250,6 +252,7 @@
         >
 
         <label for="password">PASSWORD</label>
+
         <input
           id="password"
           type="password"
@@ -270,21 +273,25 @@
 
     </div>
 
-    <!-- SIGNED-IN ACCOUNT -->
-
     <div id="accountArea" class="hidden">
 
       <div class="member-tag">● SK6 READER</div>
 
       <p id="accountEmail"></p>
 
+      <a
+        id="continueButton"
+        class="primary hidden"
+        style="display:block;text-align:center;text-decoration:none"
+      >
+        CONTINUE READING
+      </a>
+
       <button class="primary" id="logoutButton">
         LOG OUT
       </button>
 
     </div>
-
-    <!-- PASSWORD RECOVERY -->
 
     <div id="recoveryArea" class="hidden">
 
@@ -320,234 +327,511 @@
 
 <script>
 
-  // SK6 STUDIO — SUPABASE CONNECTION
+// SK6 STUDIO — SUPABASE CONNECTION
 
-  const SUPABASE_URL =
-    "https://beauzvissrurjxkewkex.supabase.co";
+const SUPABASE_URL =
+  "https://beauzvissrurjxkewkex.supabase.co";
 
-  const SUPABASE_KEY =
-    "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
+const SUPABASE_KEY =
+  "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
 
-  const client = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-  const accountURL =
-    window.location.origin +
-    window.location.pathname;
+const $ = id => document.getElementById(id);
 
-  const $ = id => document.getElementById(id);
+const params = new URLSearchParams(
+  window.location.search
+);
 
-  let mode = "login";
+const hashParams = new URLSearchParams(
+  window.location.hash.slice(1)
+);
 
-  let recoveryMode =
-    new URLSearchParams(
-      window.location.hash.slice(1)
-    ).get("type") === "recovery";
+const STORAGE_KEY = "sk6_return_path";
 
-  function showMessage(text, isError = false) {
-    $("message").textContent = text;
-    $("message").className = isError ? "error" : "";
-    $("message").style.display = "block";
-  }
+let mode = "login";
 
-  function clearMessage() {
-    $("message").style.display = "none";
-  }
+let recoveryMode =
+  params.get("type") === "recovery" ||
+  hashParams.get("type") === "recovery";
 
-  function setMode(nextMode) {
-    mode = nextMode;
-    clearMessage();
+let redirectStarted = false;
 
-    $("loginTab").classList.toggle(
-      "active", mode === "login"
-    );
 
-    $("registerTab").classList.toggle(
-      "active", mode === "register"
-    );
+// ----------------------------------------
+// SAFE RETURN DESTINATION
+// ----------------------------------------
 
-    $("submitButton").textContent =
-      mode === "login" ? "LOG IN" : "CREATE ACCOUNT";
+function safeDestination(path) {
 
-    $("password").autocomplete =
-      mode === "login"
-        ? "current-password"
-        : "new-password";
+  if (!path) return null;
 
-    $("resetButton").classList.toggle(
-      "hidden", mode !== "login"
-    );
-  }
+  try {
 
-  function showScreen(screen, email = "") {
-    $("authArea").classList.toggle(
-      "hidden", screen !== "auth"
-    );
+    const url = new URL(path, window.location.origin);
 
-    $("accountArea").classList.toggle(
-      "hidden", screen !== "account"
-    );
-
-    $("recoveryArea").classList.toggle(
-      "hidden", screen !== "recovery"
-    );
-
-    $("accountEmail").textContent = email;
-
-    $("pageTitle").textContent =
-      screen === "account"
-        ? "WELCOME BACK."
-        : screen === "recovery"
-          ? "NEW PASSWORD."
-          : "JOIN THE CHAOS.";
-  }
-
-  $("loginTab").onclick = () => setMode("login");
-  $("registerTab").onclick = () => setMode("register");
-
-  $("authForm").addEventListener(
-    "submit",
-    async event => {
-      event.preventDefault();
-      clearMessage();
-
-      const email = $("email").value.trim();
-      const password = $("password").value;
-
-      $("submitButton").disabled = true;
-
-      try {
-
-        if (mode === "register") {
-
-          const { data, error } =
-            await client.auth.signUp({
-              email,
-              password,
-              options: {
-                emailRedirectTo: accountURL
-              }
-            });
-
-          if (error) throw error;
-
-          if (data.user && !data.session) {
-            showMessage(
-              "Check your email to confirm your SK6 account."
-            );
-          } else if (data.session) {
-            showScreen("account", email);
-          }
-
-        } else {
-
-          const { error } =
-            await client.auth.signInWithPassword({
-              email,
-              password
-            });
-
-          if (error) throw error;
-
-          showScreen("account", email);
-
-        }
-
-      } catch (error) {
-        showMessage(error.message, true);
-
-      } finally {
-        $("submitButton").disabled = false;
-      }
+    // Only allow local SK6 Studio pages.
+    if (url.origin !== window.location.origin) {
+      return null;
     }
+
+    // Prevent redirecting back to account.html.
+    if (url.pathname === window.location.pathname) {
+      return null;
+    }
+
+    return url.pathname + url.search + url.hash;
+
+  } catch {
+    return null;
+  }
+}
+
+
+// Remember the chapter even if the reader
+// leaves the site to confirm their email.
+
+const incomingDestination = safeDestination(
+  params.get("next")
+);
+
+if (incomingDestination) {
+  localStorage.setItem(
+    STORAGE_KEY,
+    incomingDestination
+  );
+}
+
+function getDestination() {
+
+  return (
+    incomingDestination ||
+    safeDestination(
+      localStorage.getItem(STORAGE_KEY)
+    )
   );
 
-  $("resetButton").onclick = async () => {
+}
+
+
+// Account URL used by Supabase email links.
+
+const accountURL = new URL(
+  window.location.origin +
+  window.location.pathname
+);
+
+if (getDestination()) {
+  accountURL.searchParams.set(
+    "next",
+    getDestination()
+  );
+}
+
+
+// ----------------------------------------
+// AUTOMATIC RETURN TO CHAPTER
+// ----------------------------------------
+
+function continueReading() {
+
+  if (redirectStarted || recoveryMode) return;
+
+  const destination = getDestination();
+
+  if (!destination) return;
+
+  redirectStarted = true;
+
+  localStorage.removeItem(STORAGE_KEY);
+
+  window.location.replace(destination);
+
+}
+
+
+// ----------------------------------------
+// MESSAGES
+// ----------------------------------------
+
+function showMessage(text, isError = false) {
+
+  $("message").textContent = text;
+
+  $("message").className =
+    isError ? "error" : "";
+
+  $("message").style.display = "block";
+
+}
+
+function clearMessage() {
+
+  $("message").style.display = "none";
+
+}
+
+
+// ----------------------------------------
+// LOGIN / REGISTER TABS
+// ----------------------------------------
+
+function setMode(nextMode) {
+
+  mode = nextMode;
+
+  clearMessage();
+
+  $("loginTab").classList.toggle(
+    "active",
+    mode === "login"
+  );
+
+  $("registerTab").classList.toggle(
+    "active",
+    mode === "register"
+  );
+
+  $("submitButton").textContent =
+    mode === "login"
+      ? "LOG IN"
+      : "CREATE ACCOUNT";
+
+  $("password").autocomplete =
+    mode === "login"
+      ? "current-password"
+      : "new-password";
+
+  $("resetButton").classList.toggle(
+    "hidden",
+    mode !== "login"
+  );
+
+}
+
+
+// ----------------------------------------
+// ACCOUNT SCREENS
+// ----------------------------------------
+
+function showScreen(screen, email = "") {
+
+  $("authArea").classList.toggle(
+    "hidden",
+    screen !== "auth"
+  );
+
+  $("accountArea").classList.toggle(
+    "hidden",
+    screen !== "account"
+  );
+
+  $("recoveryArea").classList.toggle(
+    "hidden",
+    screen !== "recovery"
+  );
+
+  $("accountEmail").textContent = email;
+
+  $("pageTitle").textContent =
+    screen === "account"
+      ? "WELCOME BACK."
+      : screen === "recovery"
+        ? "NEW PASSWORD."
+        : "JOIN THE CHAOS.";
+
+  $("pageDescription").textContent =
+    screen === "account"
+      ? "Your SK6 Studio reader account."
+      : screen === "recovery"
+        ? "Choose a new password for your account."
+        : "Create your SK6 Studio account or log in to continue reading.";
+
+  const destination = getDestination();
+
+  $("continueButton").classList.toggle(
+    "hidden",
+    !destination
+  );
+
+  if (destination) {
+    $("continueButton").href = destination;
+  }
+
+}
+
+$("loginTab").onclick = () => setMode("login");
+
+$("registerTab").onclick = () => setMode("register");
+
+
+// ----------------------------------------
+// LOGIN AND REGISTRATION
+// ----------------------------------------
+
+$("authForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    clearMessage();
 
     const email = $("email").value.trim();
 
-    if (!email) {
-      showMessage("Enter your email first.", true);
-      return;
+    const password = $("password").value;
+
+    $("submitButton").disabled = true;
+
+    try {
+
+      if (mode === "register") {
+
+        const { data, error } =
+          await client.auth.signUp({
+
+            email,
+
+            password,
+
+            options: {
+
+              emailRedirectTo: accountURL.toString()
+
+            }
+
+          });
+
+        if (error) throw error;
+
+        if (data.session) {
+
+          showScreen("account", email);
+
+          continueReading();
+
+        } else {
+
+          showMessage(
+            "Check your email to confirm your SK6 account. After confirmation, you will return to your comic."
+          );
+
+        }
+
+      } else {
+
+        const { data, error } =
+          await client.auth.signInWithPassword({
+
+            email,
+
+            password
+
+          });
+
+        if (error) throw error;
+
+        showScreen(
+          "account",
+          data.user?.email || email
+        );
+
+        // Automatically return to the comic.
+
+        continueReading();
+
+      }
+
+    } catch (error) {
+
+      showMessage(error.message, true);
+
+    } finally {
+
+      $("submitButton").disabled = false;
+
     }
+
+  }
+);
+
+
+// ----------------------------------------
+// PASSWORD RESET
+// ----------------------------------------
+
+$("resetButton").onclick = async () => {
+
+  const email = $("email").value.trim();
+
+  if (!email) {
+
+    showMessage(
+      "Enter your email first.",
+      true
+    );
+
+    return;
+
+  }
+
+  try {
 
     const { error } =
       await client.auth.resetPasswordForEmail(
+
         email,
-        { redirectTo: accountURL }
+
+        {
+          redirectTo: accountURL.toString()
+        }
+
       );
 
-    if (error) {
-      showMessage(error.message, true);
-      return;
-    }
+    if (error) throw error;
 
     showMessage(
       "Check your email for the password reset link."
     );
-  };
 
-  $("recoveryForm").onsubmit = async event => {
+  } catch (error) {
 
-    event.preventDefault();
+    showMessage(error.message, true);
 
-    const { error } = await client.auth.updateUser({
-      password: $("newPassword").value
-    });
+  }
 
-    if (error) {
-      showMessage(error.message, true);
-      return;
-    }
+};
+
+
+// ----------------------------------------
+// UPDATE PASSWORD
+// ----------------------------------------
+
+$("recoveryForm").onsubmit = async event => {
+
+  event.preventDefault();
+
+  clearMessage();
+
+  try {
+
+    const { error } =
+      await client.auth.updateUser({
+
+        password: $("newPassword").value
+
+      });
+
+    if (error) throw error;
 
     recoveryMode = false;
 
     const { data } = await client.auth.getUser();
 
-    showScreen("account", data.user?.email);
+    showScreen(
+      "account",
+      data.user?.email
+    );
 
-    showMessage("Password updated successfully.");
-  };
+    showMessage(
+      "Password updated successfully."
+    );
 
-  $("logoutButton").onclick = async () => {
+    // Return to the chapter after password reset.
 
-    const { error } = await client.auth.signOut();
+    if (getDestination()) {
 
-    if (error) {
-      showMessage(error.message, true);
-      return;
+      continueReading();
+
     }
+
+  } catch (error) {
+
+    showMessage(error.message, true);
+
+  }
+
+};
+
+
+// ----------------------------------------
+// LOG OUT
+// ----------------------------------------
+
+$("logoutButton").onclick = async () => {
+
+  try {
+
+    const { error } =
+      await client.auth.signOut();
+
+    if (error) throw error;
+
+    localStorage.removeItem(STORAGE_KEY);
 
     showScreen("auth");
+
     setMode("login");
-  };
 
-  client.auth.onAuthStateChange(
-    (event, session) => {
+  } catch (error) {
 
-      if (event === "PASSWORD_RECOVERY") {
-        recoveryMode = true;
-        showScreen("recovery");
-        return;
-      }
+    showMessage(error.message, true);
 
-      if (recoveryMode && session) {
-        showScreen("recovery");
-        return;
-      }
+  }
 
-      if (session) {
-        showScreen(
-          "account",
-          session.user.email
-        );
-      } else {
-        showScreen("auth");
-      }
+};
+
+
+// ----------------------------------------
+// SUPABASE SESSION LISTENER
+// ----------------------------------------
+
+client.auth.onAuthStateChange(
+  (event, session) => {
+
+    if (event === "PASSWORD_RECOVERY") {
+
+      recoveryMode = true;
+
+      showScreen("recovery");
+
+      return;
+
     }
-  );
+
+    if (recoveryMode && session) {
+
+      showScreen("recovery");
+
+      return;
+
+    }
+
+    if (session) {
+
+      showScreen(
+
+        "account",
+
+        session.user.email
+
+      );
+
+      // Covers existing sessions and confirmed emails.
+
+      continueReading();
+
+    } else {
+
+      showScreen("auth");
+
+    }
+
+  }
+);
 
 </script>
 
