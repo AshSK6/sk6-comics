@@ -16,6 +16,7 @@
 
 :root {
   --green: #b7ff00;
+  --pink: #ff2d95;
   --black: #090909;
   --panel: #121212;
   --border: #292929;
@@ -54,6 +55,10 @@ header {
   color: var(--green);
 }
 
+.logo span {
+  color: var(--pink);
+}
+
 nav {
   display: flex;
   gap: 25px;
@@ -66,7 +71,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--green);
+  color: var(--pink);
 }
 
 .hero {
@@ -92,7 +97,7 @@ h1 {
 }
 
 .hero h1 span {
-  color: var(--green);
+  color: var(--pink);
 }
 
 .hero p {
@@ -112,19 +117,22 @@ h1 {
 }
 
 .plan {
+  --accent: var(--pink);
   background: var(--panel);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   padding: 40px;
   display: flex;
   flex-direction: column;
 }
 
 .plan.featured {
+  --accent: var(--green);
   border-color: var(--green);
 }
 
 .plan-label {
-  color: var(--green);
+  color: var(--accent);
   font-size: 12px;
   letter-spacing: 3px;
 }
@@ -136,6 +144,10 @@ h1 {
   margin: 25px 0 10px;
   text-transform: uppercase;
   font-weight: 600;
+}
+
+.plan h2 span {
+  color: var(--accent);
 }
 
 .plan-description {
@@ -173,7 +185,7 @@ h1 {
 
 .features li::before {
   content: "✓";
-  color: var(--green);
+  color: var(--accent);
   margin-right: 12px;
 }
 
@@ -185,13 +197,13 @@ h1 {
   font-family: Teko, sans-serif;
   font-size: 27px;
   line-height: 1;
-  border: 1px solid var(--green);
+  border: 1px solid var(--accent);
   cursor: pointer;
   margin-top: auto;
 }
 
 .button-primary {
-  background: var(--green);
+  background: var(--accent);
   color: black;
 }
 
@@ -201,17 +213,17 @@ h1 {
 }
 
 .button-outline {
-  color: var(--green);
+  color: var(--accent);
   background: transparent;
 }
 
 .button-outline:hover {
-  background: var(--green);
+  background: var(--accent);
   color: black;
 }
 
 button:disabled {
-  opacity: .45;
+  opacity: .65;
   cursor: not-allowed;
 }
 
@@ -228,6 +240,7 @@ button:disabled {
   margin: 0 auto 70px;
   padding: 25px;
   border: 1px solid var(--border);
+  border-left: 3px solid var(--pink);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -249,9 +262,13 @@ button:disabled {
 }
 
 .account-link {
-  color: var(--green);
+  color: var(--pink);
   font-size: 12px;
   letter-spacing: 2px;
+}
+
+.account-link:hover {
+  color: var(--green);
 }
 
 .faq {
@@ -280,6 +297,14 @@ details:last-child {
 summary {
   cursor: pointer;
   font-size: 15px;
+}
+
+summary:hover {
+  color: var(--pink);
+}
+
+details[open] summary {
+  color: var(--green);
 }
 
 details p {
@@ -346,7 +371,9 @@ footer {
 
 <header>
 
-  <a href="/index.html" class="logo">SK6.</a>
+  <a href="/index.html" class="logo">
+    SK6<span>.</span>
+  </a>
 
   <nav>
     <a href="/index.html">COMICS</a>
@@ -376,15 +403,13 @@ footer {
 
 <section class="plans">
 
-  <!-- MONTHLY MEMBERSHIP -->
-
   <article class="plan featured">
 
     <div class="plan-label">
       01 / MONTHLY MEMBERSHIP
     </div>
 
-    <h2>ALL<br>ACCESS.</h2>
+    <h2>ALL<br><span>ACCESS.</span></h2>
 
     <p class="plan-description">
       Unlock the full SK6 Studio reading experience
@@ -416,15 +441,13 @@ footer {
   </article>
 
 
-  <!-- INDIVIDUAL PURCHASES -->
-
   <article class="plan">
 
     <div class="plan-label">
       02 / INDIVIDUAL PURCHASE
     </div>
 
-    <h2>YOUR<br>COMICS.</h2>
+    <h2>YOUR<br><span>COMICS.</span></h2>
 
     <p class="plan-description">
       Choose the stories you want to own access to,
@@ -458,8 +481,6 @@ footer {
 </section>
 
 
-<!-- ACCOUNT STATUS -->
-
 <section class="account">
 
   <div class="account-info">
@@ -483,13 +504,11 @@ footer {
 </section>
 
 
-<!-- FREQUENTLY ASKED QUESTIONS -->
-
 <section class="faq">
 
   <div class="tag">THE DETAILS</div>
 
-  <h2>QUESTIONS.</h2>
+  <h2>QUESTIONS<span style="color:var(--pink)">.</span></h2>
 
   <details>
 
@@ -574,8 +593,6 @@ footer {
 
 <script>
 
-// SK6 STUDIO — SUPABASE CONNECTION
-
 const SUPABASE_URL =
   "https://beauzvissrurjxkewkex.supabase.co";
 
@@ -586,9 +603,6 @@ const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
-
-// ACCOUNT STATUS
 
 client.auth.onAuthStateChange(
   (event, session) => {
