@@ -1,7 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -38,6 +38,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
   border-bottom: 2px solid var(--white);
   position: sticky;
   top: 0;
@@ -137,6 +138,10 @@ body {
   object-fit: contain;
 }
 
+.page:only-child {
+  width: 100%;
+}
+
 .controls {
   width: 100%;
   max-width: 900px;
@@ -198,17 +203,21 @@ body {
     font-size: 9px;
   }
 
+  .chapter-title {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="topbar">
 
-  <a class="logo" href="../">
+  <a class="logo" href="/freaky-1-2/">
     SK6
   </a>
 
@@ -216,7 +225,7 @@ body {
     FREAKY 1/2 // CHAPTER 03
   </div>
 
-  <a class="back" href="../">
+  <a class="back" href="/freaky-1-2/">
     Chapters
   </a>
 
@@ -232,7 +241,7 @@ body {
   </h1>
 
   <p id="accessText">
-    Checking your account.
+    Restoring your account session.
   </p>
 
   <a
@@ -282,17 +291,17 @@ body {
 <script>
 
 /* =================================
-   YOUR SUPABASE SETTINGS
+   SUPABASE SETTINGS
 ================================= */
 
- const SUPABASE_URL =
-    "https://beauzvissrurjxkewkex.supabase.co";
+const SUPABASE_URL =
+  "https://beauzvissrurjxkewkex.supabase.co";
 
-  const SUPABASE_KEY =
-    "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
+const SUPABASE_KEY =
+  "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
 
-const supabaseClient =
-  supabase.createClient(
+const client =
+  window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
   );
@@ -306,121 +315,162 @@ const BUCKET = "comic-pages";
 
 const FOLDER = "freaky/chapter-3";
 
+const ACCOUNT_URL = "/account/";
+
+const CHAPTER_URL =
+  "/freaky-1-2/volume-3/";
+
 let pages = [];
 
 let currentSpread = 0;
 
 let isLoading = false;
 
+let authorized = false;
+
+let authGeneration = 0;
+
 
 /* =================================
    ELEMENTS
 ================================= */
 
-const spread =
-  document.getElementById("spread");
+const $ = id =>
+  document.getElementById(id);
 
-const counter =
-  document.getElementById("counter");
+const spread = $("spread");
 
-const nextButton =
-  document.getElementById("nextButton");
+const counter = $("counter");
 
-const previousButton =
-  document.getElementById("previousButton");
+const nextButton = $("nextButton");
 
-const access =
-  document.getElementById("access");
+const previousButton = $("previousButton");
 
-const reader =
-  document.getElementById("reader");
+const access = $("access");
 
-const accessTitle =
-  document.getElementById("accessTitle");
+const reader = $("reader");
 
-const accessText =
-  document.getElementById("accessText");
+const accessTitle = $("accessTitle");
 
-const accessButton =
-  document.getElementById("accessButton");
+const accessText = $("accessText");
+
+const accessButton = $("accessButton");
 
 
 /* =================================
-   ACCESS MESSAGE
+   ACCESS SCREEN
 ================================= */
 
 function showAccess(
   title,
   message,
-  showButton = false
+  buttonText = null,
+  buttonURL = ACCOUNT_URL
 ) {
+
+  authorized = false;
 
   access.classList.remove("hidden");
 
   reader.classList.add("hidden");
 
+  spread.replaceChildren();
+
+  pages = [];
+
+  counter.textContent = "";
+
   accessTitle.textContent = title;
 
   accessText.textContent = message;
 
-  accessButton.classList.toggle(
-    "hidden",
-    !showButton
-  );
+  if (buttonText) {
+
+    accessButton.textContent = buttonText;
+
+    accessButton.href = buttonURL;
+
+    accessButton.classList.remove("hidden");
+
+  } else {
+
+    accessButton.classList.add("hidden");
+
+  }
 
 }
 
 
 /* =================================
-   CHECK LOGIN AND MEMBERSHIP
+   VERIFY SESSION AND MEMBERSHIP
 ================================= */
 
-async function initializeReader() {
+async function verifyAccess(session) {
+
+  const generation = ++authGeneration;
+
+  authorized = false;
+
+  if (!session) {
+
+    showAccess(
+      "MEMBERS ONLY",
+      "Log in to your SK6 Studio account to read Freaky Chapter 03.",
+      "LOG IN",
+      ACCOUNT_URL +
+        "?next=" +
+        encodeURIComponent(CHAPTER_URL)
+    );
+
+    return;
+
+  }
+
+  showAccess(
+    "CHECKING MEMBERSHIP...",
+    "Verifying your SK6 Studio access."
+  );
 
   try {
 
+    // Confirm the user with Supabase Auth.
+
     const {
-      data: { user },
+      data: userData,
       error: userError
-    } = await supabaseClient.auth.getUser();
+    } = await client.auth.getUser();
 
+    if (generation !== authGeneration) return;
 
-    if (userError || !user) {
+    if (userError) throw userError;
 
-      alert(
-        "DEBUG: No authenticated user found."
-      );
+    const user = userData.user;
+
+    if (!user) {
 
       showAccess(
         "MEMBERS ONLY",
-        "Log in to access Freaky Chapter 03.",
-        true
+        "Your login session could not be verified.",
+        "LOG IN",
+        ACCOUNT_URL
       );
 
       return;
 
     }
 
+    // Check the authenticated user's membership.
 
     const {
       data: membership,
       error: membershipError
-    } = await supabaseClient
+    } = await client
       .from("memberships")
       .select("status, current_period_end")
       .eq("user_id", user.id)
       .maybeSingle();
 
-
-    /* TEMPORARY DEBUG POP-UP */
-
-    alert(
-      "Membership: " +
-      JSON.stringify(membership) +
-      "\nError: " +
-      JSON.stringify(membershipError)
-    );
-
+    if (generation !== authGeneration) return;
 
     if (membershipError) {
 
@@ -428,41 +478,42 @@ async function initializeReader() {
 
     }
 
-
-    const activeMembership =
-      membership &&
-      membership.status === "active" &&
+    const hasAccess =
+      membership?.status === "active" &&
       (
         !membership.current_period_end ||
-        new Date(
-          membership.current_period_end
-        ) > new Date()
+        new Date(membership.current_period_end)
+          > new Date()
       );
 
-
-    if (!activeMembership) {
+    if (!hasAccess) {
 
       showAccess(
         "MEMBERS ONLY",
-        "An active SK6 membership is required to read this chapter.",
-        true
+        "An active SK6 Studio membership is required to read this chapter.",
+        "VIEW MY ACCOUNT",
+        ACCOUNT_URL
       );
 
       return;
 
     }
 
+    // Only authorized members reach this point.
 
-    await loadChapter();
-
+    await loadChapter(generation);
 
   } catch (error) {
 
-    console.error(error);
+    if (generation !== authGeneration) return;
+
+    console.error("SK6 access error:", error);
 
     showAccess(
-      "UNABLE TO LOAD",
-      "There was a problem loading your membership or comic pages."
+      "UNABLE TO VERIFY ACCESS",
+      "We could not verify your account. Please refresh and try again.",
+      "REFRESH PAGE",
+      CHAPTER_URL
     );
 
   }
@@ -471,70 +522,57 @@ async function initializeReader() {
 
 
 /* =================================
-   FIND COMIC PAGES
+   LOAD PRIVATE COMIC FILES
 ================================= */
 
-async function loadChapter() {
+async function loadChapter(generation) {
 
   const {
     data,
     error
-  } = await supabaseClient.storage
+  } = await client.storage
     .from(BUCKET)
     .list(FOLDER, {
       limit: 1000
     });
 
+  if (generation !== authGeneration) return;
 
-  if (error) {
-
-    throw error;
-
-  }
-
+  if (error) throw error;
 
   pages = data
-
     .filter(file =>
-
-      /\.(jpg|jpeg|png|webp)$/i
-        .test(file.name)
-
+      /\.(jpg|jpeg|png|webp)$/i.test(file.name)
     )
-
     .map(file => file.name)
-
     .sort((a, b) =>
-
       a.localeCompare(
         b,
         undefined,
         { numeric: true }
       )
-
     );
 
+  if (!pages.length) {
 
-  if (pages.length === 0) {
-
-    throw new Error(
-      "No comic pages found."
-    );
+    throw new Error("No comic pages found.");
 
   }
 
+  currentSpread = 0;
 
-  access.classList.add("hidden");
+  authorized = true;
 
-  reader.classList.remove("hidden");
+  // The reader stays hidden until the first
+  // authorized spread has loaded successfully.
 
-  await showSpread();
+  await showSpread(generation, true);
 
 }
 
 
 /* =================================
-   SECURE IMAGE LINKS
+   TEMPORARY SIGNED IMAGE LINKS
 ================================= */
 
 async function getPageURL(filename) {
@@ -542,22 +580,14 @@ async function getPageURL(filename) {
   const {
     data,
     error
-  } = await supabaseClient.storage
+  } = await client.storage
     .from(BUCKET)
     .createSignedUrl(
-
       FOLDER + "/" + filename,
-
       600
-
     );
 
-
-  if (error) {
-
-    throw error;
-
-  }
+  if (error) throw error;
 
   return data.signedUrl;
 
@@ -565,12 +595,15 @@ async function getPageURL(filename) {
 
 
 /* =================================
-   DISPLAY MANGA SPREAD
+   DISPLAY RIGHT-TO-LEFT SPREAD
 ================================= */
 
-async function showSpread() {
+async function showSpread(
+  generation = authGeneration,
+  initial = false
+) {
 
-  if (isLoading) return;
+  if (!authorized || isLoading) return;
 
   isLoading = true;
 
@@ -578,12 +611,9 @@ async function showSpread() {
 
   previousButton.disabled = true;
 
-  const firstIndex =
-    currentSpread * 2;
+  const firstIndex = currentSpread * 2;
 
-  const secondIndex =
-    firstIndex + 1;
-
+  const secondIndex = firstIndex + 1;
 
   try {
 
@@ -599,11 +629,14 @@ async function showSpread() {
 
     ]);
 
+    if (
+      generation !== authGeneration ||
+      !authorized
+    ) return;
 
-    spread.innerHTML = "";
+    spread.replaceChildren();
 
-
-    /* SECOND PAGE = LEFT */
+    // Second page appears on the left.
 
     if (urls[1]) {
 
@@ -621,8 +654,7 @@ async function showSpread() {
 
     }
 
-
-    /* FIRST PAGE = RIGHT */
+    // First page appears on the right.
 
     if (urls[0]) {
 
@@ -640,36 +672,18 @@ async function showSpread() {
 
     }
 
+    const firstPage = firstIndex + 1;
 
-    /* PAGE COUNTER */
-
-    const firstPage =
-      firstIndex + 1;
-
-    const lastPage =
-      Math.min(
-        secondIndex + 1,
-        pages.length
-      );
+    const lastPage = Math.min(
+      secondIndex + 1,
+      pages.length
+    );
 
     counter.textContent =
-
       firstPage === lastPage
-
-        ? "PAGE " +
-          firstPage +
-          " / " +
-          pages.length
-
-        : "PAGES " +
-          firstPage +
-          "–" +
-          lastPage +
-          " / " +
-          pages.length;
-
-
-    /* BUTTON STATES */
+        ? "PAGE " + firstPage + " / " + pages.length
+        : "PAGES " + firstPage + "–" +
+          lastPage + " / " + pages.length;
 
     previousButton.disabled =
       currentSpread === 0;
@@ -677,15 +691,28 @@ async function showSpread() {
     nextButton.disabled =
       secondIndex >= pages.length - 1;
 
+    if (initial) {
+
+      access.classList.add("hidden");
+
+      reader.classList.remove("hidden");
+
+    }
 
   } catch (error) {
 
-    console.error(error);
+    console.error("SK6 page error:", error);
 
-    showAccess(
-      "UNABLE TO LOAD PAGES",
-      "Please refresh and try again."
-    );
+    if (generation === authGeneration) {
+
+      showAccess(
+        "UNABLE TO LOAD PAGES",
+        "There was a problem loading the comic. Please try again.",
+        "REFRESH PAGE",
+        CHAPTER_URL
+      );
+
+    }
 
   } finally {
 
@@ -697,12 +724,12 @@ async function showSpread() {
 
 
 /* =================================
-   NEXT
+   NAVIGATION
 ================================= */
 
 async function nextSpread() {
 
-  if (isLoading) return;
+  if (!authorized || isLoading) return;
 
   if (
     currentSpread <
@@ -722,14 +749,9 @@ async function nextSpread() {
 
 }
 
-
-/* =================================
-   PREVIOUS
-================================= */
-
 async function previousSpread() {
 
-  if (isLoading) return;
+  if (!authorized || isLoading) return;
 
   if (currentSpread > 0) {
 
@@ -746,11 +768,6 @@ async function previousSpread() {
 
 }
 
-
-/* =================================
-   CONTROLS
-================================= */
-
 nextButton.addEventListener(
   "click",
   nextSpread
@@ -761,10 +778,9 @@ previousButton.addEventListener(
   previousSpread
 );
 
-
 document.addEventListener(
   "keydown",
-  function(event) {
+  event => {
 
     if (event.key === "ArrowLeft") {
       nextSpread();
@@ -779,10 +795,29 @@ document.addEventListener(
 
 
 /* =================================
-   START
+   START — WAIT FOR SAVED SESSION
 ================================= */
 
-initializeReader();
+client.auth.onAuthStateChange(
+  (event, session) => {
+
+    if (
+      event === "INITIAL_SESSION" ||
+      event === "SIGNED_IN" ||
+      event === "SIGNED_OUT"
+    ) {
+
+      // Run outside the Supabase auth callback
+      // before making further Supabase requests.
+
+      setTimeout(() => {
+        verifyAccess(session);
+      }, 0);
+
+    }
+
+  }
+);
 
 </script>
 
