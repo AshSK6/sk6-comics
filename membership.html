@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Membership — SK6 Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+:root {
+  --green: #b7ff00;
+  --black: #090909;
+  --panel: #121212;
+  --border: #292929;
+  --muted: #929292;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: Teko, sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--green);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 30px 50px;
+}
+
+.tag {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: Teko, sans-serif;
+  font-size: clamp(75px, 13vw, 150px);
+  line-height: .8;
+  margin: 25px 0;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.plans {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 30px 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.plan {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan.featured {
+  border-color: var(--green);
+}
+
+.plan-label {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.plan h2 {
+  font-family: Teko, sans-serif;
+  font-size: 62px;
+  line-height: .9;
+  margin: 25px 0 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.plan-description {
+  color: var(--muted);
+  line-height: 1.6;
+  min-height: 65px;
+}
+
+.price {
+  font-family: Teko, sans-serif;
+  font-size: 44px;
+  margin: 20px 0;
+  line-height: 1;
+}
+
+.price span {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 35px;
+  border-top: 1px solid var(--border);
+}
+
+.features li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: #dddddd;
+}
+
+.features li::before {
+  content: "✓";
+  color: var(--green);
+  margin-right: 12px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  text-align: center;
+  font-family: Teko, sans-serif;
+  font-size: 27px;
+  line-height: 1;
+  border: 1px solid var(--green);
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.button-primary {
+  background: var(--green);
+  color: black;
+}
+
+.button-primary:hover {
+  background: white;
+  border-color: white;
+}
+
+.button-outline {
+  color: var(--green);
+  background: transparent;
+}
+
+.button-outline:hover {
+  background: var(--green);
+  color: black;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.status {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 15px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.account {
+  max-width: 1040px;
+  margin: 0 auto 70px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.account-info {
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.account-info strong {
+  color: var(--green);
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.account-link {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.faq {
+  max-width: 1040px;
+  margin: auto;
+  padding: 0 0 90px;
+}
+
+.faq h2 {
+  font-family: Teko, sans-serif;
+  font-size: 65px;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+details {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+}
+
+details:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+summary {
+  cursor: pointer;
+  font-size: 15px;
+}
+
+details p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: #555;
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 35px;
+}
+
+@media (max-width: 700px) {
+
+  header {
+    padding: 20px 6%;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    padding: 65px 20px 35px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+    padding: 20px 20px 60px;
+  }
+
+  .plan {
+    padding: 30px;
+  }
+
+  .account,
+  .faq {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .account {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <a href="/index.html" class="logo">SK6.</a>
+
+  <nav>
+    <a href="/index.html">COMICS</a>
+    <a href="/account.html">ACCOUNT</a>
+  </nav>
+
+</header>
+
+
+<section class="hero">
+
+  <div class="tag">NO RULES. JUST COMICS.</div>
+
+  <h1>
+    SUPPORT<br>
+    THE <span>CHAOS.</span>
+  </h1>
+
+  <p>
+    Independent comics. No compromises.
+    Choose how you want to read and support
+    the worlds we're building.
+  </p>
+
+</section>
+
+
+<section class="plans">
+
+  <!-- MONTHLY MEMBERSHIP -->
+
+  <article class="plan featured">
+
+    <div class="plan-label">
+      01 / MONTHLY MEMBERSHIP
+    </div>
+
+    <h2>ALL<br>ACCESS.</h2>
+
+    <p class="plan-description">
+      Unlock the full SK6 Studio reading experience
+      with a monthly membership.
+    </p>
+
+    <div class="price">
+      Coming soon
+    </div>
+
+    <ul class="features">
+      <li>Access to all membership-locked chapters</li>
+      <li>Read new releases included in membership</li>
+      <li>Access while your membership is active</li>
+      <li>No need to purchase chapters separately</li>
+    </ul>
+
+    <button
+      class="button button-primary"
+      disabled
+    >
+      MEMBERSHIP COMING SOON
+    </button>
+
+    <div class="status">
+      ONLINE CHECKOUT NOT ACTIVE YET
+    </div>
+
+  </article>
+
+
+  <!-- INDIVIDUAL PURCHASES -->
+
+  <article class="plan">
+
+    <div class="plan-label">
+      02 / INDIVIDUAL PURCHASE
+    </div>
+
+    <h2>YOUR<br>COMICS.</h2>
+
+    <p class="plan-description">
+      Choose the stories you want to own access to,
+      without a monthly subscription.
+    </p>
+
+    <div class="price">
+      Pay per chapter
+    </div>
+
+    <ul class="features">
+      <li>Purchase individual chapters</li>
+      <li>Keep access to purchased chapters</li>
+      <li>No monthly subscription required</li>
+      <li>Read through your SK6 account</li>
+    </ul>
+
+    <a
+      href="/index.html"
+      class="button button-outline"
+    >
+      BROWSE COMICS
+    </a>
+
+    <div class="status">
+      INDIVIDUAL CHECKOUT COMING SOON
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- ACCOUNT STATUS -->
+
+<section class="account">
+
+  <div class="account-info">
+
+    <strong>YOUR SK6 ACCOUNT</strong>
+
+    <span id="accountStatus">
+      Checking your account...
+    </span>
+
+  </div>
+
+  <a
+    class="account-link"
+    id="accountLink"
+    href="/account.html"
+  >
+    GO TO ACCOUNT →
+  </a>
+
+</section>
+
+
+<!-- FREQUENTLY ASKED QUESTIONS -->
+
+<section class="faq">
+
+  <div class="tag">THE DETAILS</div>
+
+  <h2>QUESTIONS.</h2>
+
+  <details>
+
+    <summary>
+      What's the difference between membership and purchasing?
+    </summary>
+
+    <p>
+      Membership gives you access to included chapters
+      while your subscription is active. Individual
+      purchases are intended to give you ongoing access
+      to the chapters you buy without a subscription.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Do I need an account?
+    </summary>
+
+    <p>
+      Yes. Your access is linked to your SK6 Studio
+      account so you can read your unlocked comics
+      whenever you log in.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      What happens if I cancel my membership?
+    </summary>
+
+    <p>
+      The planned membership model allows you to read
+      included chapters until the end of your paid
+      membership period. After that, only chapters
+      you have individually purchased will remain
+      available.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Can I read on my phone or tablet?
+    </summary>
+
+    <p>
+      Yes. The SK6 Studio reader is designed to work
+      directly in your browser on phones, tablets
+      and computers.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Can I download the comics?
+    </summary>
+
+    <p>
+      Purchases are intended to provide access through
+      the SK6 Studio online reader. They are not
+      currently planned as downloadable files.
+    </p>
+
+  </details>
+
+</section>
+
+
+<footer>
+  SK6 STUDIO © 2026
+</footer>
+
+
+<script>
+
+// SK6 STUDIO — SUPABASE CONNECTION
+
+const SUPABASE_URL =
+  "https://beauzvissrurjxkewkex.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+// ACCOUNT STATUS
+
+client.auth.onAuthStateChange(
+  (event, session) => {
+
+    const status =
+      document.getElementById("accountStatus");
+
+    const link =
+      document.getElementById("accountLink");
+
+    if (session) {
+
+      status.textContent = session.user.email;
+
+      link.textContent = "MANAGE ACCOUNT →";
+
+      link.href = "/account.html";
+
+    } else {
+
+      status.textContent =
+        "You are currently browsing as a guest.";
+
+      link.textContent = "LOG IN / REGISTER →";
+
+      link.href = "/account.html";
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
