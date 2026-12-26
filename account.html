@@ -19,6 +19,8 @@
   --panel:#121212;
   --border:#292929;
   --muted:#929292;
+  --blue:#5ecbff;
+  --pink:#ff2d95;
 }
 
 * { box-sizing:border-box; }
@@ -55,8 +57,8 @@ header a {
 }
 
 main {
-  width:min(420px,90%);
-  margin:90px auto;
+  width:min(520px,90%);
+  margin:80px auto;
 }
 
 .tag {
@@ -130,6 +132,7 @@ input:focus {
 }
 
 .primary {
+  display:block;
   width:100%;
   margin-top:25px;
   padding:13px;
@@ -139,6 +142,8 @@ input:focus {
   font-family:Teko,sans-serif;
   font-size:26px;
   line-height:1;
+  text-align:center;
+  text-decoration:none;
   cursor:pointer;
 }
 
@@ -194,6 +199,130 @@ input:focus {
 #accountEmail {
   overflow-wrap:anywhere;
   color:var(--muted);
+  font-size:14px;
+}
+
+.dashboard-section {
+  border-top:1px solid var(--border);
+  margin-top:30px;
+  padding-top:25px;
+}
+
+.dashboard-title {
+  font-family:Teko,sans-serif;
+  font-size:32px;
+  line-height:1;
+  margin:0 0 18px;
+  font-weight:500;
+  letter-spacing:1px;
+}
+
+.membership-card {
+  border:1px solid var(--border);
+  background:#0b0b0b;
+  padding:20px;
+}
+
+.status {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.status.active {
+  color:var(--green);
+}
+
+.membership-name {
+  font-family:Teko,sans-serif;
+  font-size:38px;
+  line-height:1;
+  margin:12px 0;
+}
+
+.membership-info {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.chapter-card {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px;
+  background:#0b0b0b;
+  border:1px solid var(--border);
+  margin-bottom:12px;
+  text-decoration:none;
+  color:white;
+  transition:.2s;
+}
+
+.chapter-card:hover {
+  border-color:var(--blue);
+}
+
+.chapter-name {
+  font-family:Teko,sans-serif;
+  font-size:28px;
+  line-height:1;
+  color:var(--blue);
+}
+
+.chapter-status {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:8px;
+}
+
+.chapter-arrow {
+  color:var(--blue);
+  font-size:24px;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.secondary {
+  display:block;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-decoration:none;
+  text-align:center;
+  padding:14px;
+  margin-top:20px;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.secondary:hover {
+  background:var(--green);
+  color:black;
+}
+
+.logout {
+  display:block;
+  width:100%;
+  margin-top:25px;
+  padding:12px;
+  border:1px solid var(--border);
+  background:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.logout:hover {
+  border-color:var(--pink);
+  color:var(--pink);
 }
 
 footer {
@@ -202,6 +331,30 @@ footer {
   font-size:11px;
   letter-spacing:3px;
   margin:60px 0 30px;
+}
+
+@media(max-width:500px) {
+
+  header {
+    padding:20px 5%;
+  }
+
+  header a {
+    font-size:10px;
+    letter-spacing:1px;
+  }
+
+  main {
+    margin:60px auto;
+  }
+
+  h1 {
+    font-size:58px;
+  }
+
+  .panel {
+    padding:20px;
+  }
 }
 
 </style>
@@ -225,6 +378,8 @@ footer {
   </p>
 
   <section class="panel">
+
+    <!-- LOGIN / REGISTER -->
 
     <div id="authArea">
 
@@ -273,6 +428,9 @@ footer {
 
     </div>
 
+
+    <!-- ACCOUNT DASHBOARD -->
+
     <div id="accountArea" class="hidden">
 
       <div class="member-tag">● SK6 READER</div>
@@ -282,16 +440,77 @@ footer {
       <a
         id="continueButton"
         class="primary hidden"
-        style="display:block;text-align:center;text-decoration:none"
       >
         CONTINUE READING
       </a>
 
-      <button class="primary" id="logoutButton">
+
+      <!-- MEMBERSHIP -->
+
+      <div class="dashboard-section">
+
+        <h2 class="dashboard-title">
+          MEMBERSHIP
+        </h2>
+
+        <div class="membership-card">
+
+          <div class="status" id="membershipStatus">
+            CHECKING STATUS...
+          </div>
+
+          <div class="membership-name" id="membershipName">
+            SK6 STUDIO
+          </div>
+
+          <div class="membership-info" id="membershipInfo">
+            Loading your membership information.
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PURCHASED COMICS -->
+
+      <div class="dashboard-section">
+
+        <h2 class="dashboard-title">
+          MY COMICS
+        </h2>
+
+        <div id="purchasedChapters">
+
+          <p class="empty">
+            Loading your comic library...
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- UNLOCK MORE -->
+
+      <a
+        href="/membership.html"
+        class="secondary"
+      >
+        UNLOCK MORE COMICS
+      </a>
+
+
+      <!-- LOGOUT -->
+
+      <button class="logout" id="logoutButton">
         LOG OUT
       </button>
 
     </div>
+
+
+    <!-- PASSWORD RECOVERY -->
 
     <div id="recoveryArea" class="hidden">
 
@@ -325,9 +544,12 @@ footer {
   SK6 STUDIO © 2026
 </footer>
 
+
 <script>
 
-// SK6 STUDIO — SUPABASE CONNECTION
+/* =================================
+   SUPABASE CONNECTION
+================================= */
 
 const SUPABASE_URL =
   "https://beauzvissrurjxkewkex.supabase.co";
@@ -360,10 +582,29 @@ let recoveryMode =
 
 let redirectStarted = false;
 
+let dashboardGeneration = 0;
 
-// ----------------------------------------
-// SAFE RETURN DESTINATION
-// ----------------------------------------
+
+/* =================================
+   CHAPTER CATALOG
+================================= */
+
+const chapters = {
+
+  "chapter-3": {
+
+    title: "FREAKY 1/2 — CHAPTER 03",
+
+    url: "/freaky-1-2/volume-3/"
+
+  }
+
+};
+
+
+/* =================================
+   SAFE RETURN DESTINATION
+================================= */
 
 function safeDestination(path) {
 
@@ -371,14 +612,15 @@ function safeDestination(path) {
 
   try {
 
-    const url = new URL(path, window.location.origin);
+    const url = new URL(
+      path,
+      window.location.origin
+    );
 
-    // Only allow local SK6 Studio pages.
     if (url.origin !== window.location.origin) {
       return null;
     }
 
-    // Prevent redirecting back to account.html.
     if (url.pathname === window.location.pathname) {
       return null;
     }
@@ -386,38 +628,39 @@ function safeDestination(path) {
     return url.pathname + url.search + url.hash;
 
   } catch {
+
     return null;
+
   }
+
 }
-
-
-// Remember the chapter even if the reader
-// leaves the site to confirm their email.
 
 const incomingDestination = safeDestination(
   params.get("next")
 );
 
 if (incomingDestination) {
+
   localStorage.setItem(
     STORAGE_KEY,
     incomingDestination
   );
+
 }
 
 function getDestination() {
 
   return (
+
     incomingDestination ||
+
     safeDestination(
       localStorage.getItem(STORAGE_KEY)
     )
+
   );
 
 }
-
-
-// Account URL used by Supabase email links.
 
 const accountURL = new URL(
   window.location.origin +
@@ -425,16 +668,18 @@ const accountURL = new URL(
 );
 
 if (getDestination()) {
+
   accountURL.searchParams.set(
     "next",
     getDestination()
   );
+
 }
 
 
-// ----------------------------------------
-// AUTOMATIC RETURN TO CHAPTER
-// ----------------------------------------
+/* =================================
+   AUTOMATIC RETURN TO COMIC
+================================= */
 
 function continueReading() {
 
@@ -453,9 +698,9 @@ function continueReading() {
 }
 
 
-// ----------------------------------------
-// MESSAGES
-// ----------------------------------------
+/* =================================
+   MESSAGES
+================================= */
 
 function showMessage(text, isError = false) {
 
@@ -475,9 +720,9 @@ function clearMessage() {
 }
 
 
-// ----------------------------------------
-// LOGIN / REGISTER TABS
-// ----------------------------------------
+/* =================================
+   LOGIN / REGISTER TABS
+================================= */
 
 function setMode(nextMode) {
 
@@ -512,10 +757,14 @@ function setMode(nextMode) {
 
 }
 
+$("loginTab").onclick = () => setMode("login");
 
-// ----------------------------------------
-// ACCOUNT SCREENS
-// ----------------------------------------
+$("registerTab").onclick = () => setMode("register");
+
+
+/* =================================
+   ACCOUNT SCREENS
+================================= */
 
 function showScreen(screen, email = "") {
 
@@ -534,7 +783,7 @@ function showScreen(screen, email = "") {
     screen !== "recovery"
   );
 
-  $("accountEmail").textContent = email;
+  $("accountEmail").textContent = email || "";
 
   $("pageTitle").textContent =
     screen === "account"
@@ -545,7 +794,7 @@ function showScreen(screen, email = "") {
 
   $("pageDescription").textContent =
     screen === "account"
-      ? "Your SK6 Studio reader account."
+      ? "Your SK6 Studio reader dashboard."
       : screen === "recovery"
         ? "Choose a new password for your account."
         : "Create your SK6 Studio account or log in to continue reading.";
@@ -558,19 +807,285 @@ function showScreen(screen, email = "") {
   );
 
   if (destination) {
+
     $("continueButton").href = destination;
+
   }
 
 }
 
-$("loginTab").onclick = () => setMode("login");
 
-$("registerTab").onclick = () => setMode("register");
+/* =================================
+   MEMBERSHIP STATUS
+================================= */
+
+function displayMembership(membership) {
+
+  const active =
+    membership?.status === "active" &&
+    (
+      !membership.current_period_end ||
+      new Date(membership.current_period_end) >
+        new Date()
+    );
+
+  if (active) {
+
+    $("membershipStatus").textContent =
+      "● ACTIVE MEMBERSHIP";
+
+    $("membershipStatus").classList.add("active");
+
+    $("membershipName").textContent =
+      "SK6 MEMBER";
+
+    if (membership.current_period_end) {
+
+      const expiration = new Date(
+        membership.current_period_end
+      ).toLocaleDateString("en-US", {
+
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+
+      });
+
+      $("membershipInfo").textContent =
+        "Access valid until " + expiration + ".";
+
+    } else {
+
+      $("membershipInfo").textContent =
+        "Your membership is currently active.";
+
+    }
+
+  } else {
+
+    $("membershipStatus").textContent =
+      "● NO ACTIVE MEMBERSHIP";
+
+    $("membershipStatus").classList.remove("active");
+
+    $("membershipName").textContent =
+      "FREE READER";
+
+    $("membershipInfo").textContent =
+      "Subscribe to unlock members-only comics, or purchase individual chapters.";
+
+  }
+
+}
 
 
-// ----------------------------------------
-// LOGIN AND REGISTRATION
-// ----------------------------------------
+/* =================================
+   DISPLAY PURCHASED CHAPTERS
+================================= */
+
+function displayPurchases(purchases) {
+
+  const container = $("purchasedChapters");
+
+  container.replaceChildren();
+
+  const ownedChapters = purchases.filter(
+    purchase => chapters[purchase.chapter_id]
+  );
+
+  if (!ownedChapters.length) {
+
+    const message = document.createElement("p");
+
+    message.className = "empty";
+
+    message.textContent =
+      "You haven't purchased any individual chapters yet.";
+
+    container.appendChild(message);
+
+    return;
+
+  }
+
+  ownedChapters.forEach(purchase => {
+
+    const chapter = chapters[purchase.chapter_id];
+
+    const card = document.createElement("a");
+
+    card.className = "chapter-card";
+
+    card.href = chapter.url;
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("div");
+
+    title.className = "chapter-name";
+
+    title.textContent = chapter.title;
+
+    const status = document.createElement("div");
+
+    status.className = "chapter-status";
+
+    status.textContent = "● OWNED";
+
+    details.appendChild(title);
+
+    details.appendChild(status);
+
+    const arrow = document.createElement("div");
+
+    arrow.className = "chapter-arrow";
+
+    arrow.textContent = "→";
+
+    card.appendChild(details);
+
+    card.appendChild(arrow);
+
+    container.appendChild(card);
+
+  });
+
+}
+
+
+/* =================================
+   LOAD ACCOUNT DASHBOARD
+================================= */
+
+async function loadDashboard(user) {
+
+  const generation = ++dashboardGeneration;
+
+  $("membershipStatus").textContent =
+    "CHECKING STATUS...";
+
+  $("membershipName").textContent =
+    "SK6 STUDIO";
+
+  $("membershipInfo").textContent =
+    "Loading your membership information.";
+
+  $("purchasedChapters").replaceChildren();
+
+  try {
+
+    const membershipRequest = client
+      .from("memberships")
+      .select("status, current_period_end")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    const purchasesRequest = client
+      .from("chapter_purchases")
+      .select("chapter_id, created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending:false });
+
+    const [
+      membershipResult,
+      purchasesResult
+    ] = await Promise.all([
+
+      membershipRequest,
+      purchasesRequest
+
+    ]);
+
+    if (generation !== dashboardGeneration) {
+      return;
+    }
+
+    if (membershipResult.error) {
+
+      console.error(
+        "Membership error:",
+        membershipResult.error
+      );
+
+      $("membershipStatus").textContent =
+        "STATUS UNAVAILABLE";
+
+      $("membershipStatus").classList.remove("active");
+
+      $("membershipName").textContent =
+        "SK6 STUDIO";
+
+      $("membershipInfo").textContent =
+        "Unable to load your membership status.";
+
+    } else {
+
+      displayMembership(membershipResult.data);
+
+    }
+
+    if (purchasesResult.error) {
+
+      console.error(
+        "Purchase error:",
+        purchasesResult.error
+      );
+
+      const message = document.createElement("p");
+
+      message.className = "empty";
+
+      message.textContent =
+        "Unable to load your comic library.";
+
+      $("purchasedChapters").appendChild(message);
+
+    } else {
+
+      displayPurchases(
+        purchasesResult.data || []
+      );
+
+    }
+
+  } catch (error) {
+
+    if (generation !== dashboardGeneration) {
+      return;
+    }
+
+    console.error("Dashboard error:", error);
+
+    $("membershipStatus").textContent =
+      "STATUS UNAVAILABLE";
+
+    $("membershipStatus").classList.remove("active");
+
+    $("membershipName").textContent =
+      "SK6 STUDIO";
+
+    $("membershipInfo").textContent =
+      "Please refresh to load your account.";
+
+    $("purchasedChapters").replaceChildren();
+
+    const message = document.createElement("p");
+
+    message.className = "empty";
+
+    message.textContent =
+      "Unable to load your comic library.";
+
+    $("purchasedChapters").appendChild(message);
+
+  }
+
+}
+
+
+/* =================================
+   LOGIN AND REGISTRATION
+================================= */
 
 $("authForm").addEventListener(
   "submit",
@@ -594,12 +1109,12 @@ $("authForm").addEventListener(
           await client.auth.signUp({
 
             email,
-
             password,
 
             options: {
 
-              emailRedirectTo: accountURL.toString()
+              emailRedirectTo:
+                accountURL.toString()
 
             }
 
@@ -610,6 +1125,8 @@ $("authForm").addEventListener(
         if (data.session) {
 
           showScreen("account", email);
+
+          loadDashboard(data.user);
 
           continueReading();
 
@@ -627,7 +1144,6 @@ $("authForm").addEventListener(
           await client.auth.signInWithPassword({
 
             email,
-
             password
 
           });
@@ -639,7 +1155,11 @@ $("authForm").addEventListener(
           data.user?.email || email
         );
 
-        // Automatically return to the comic.
+        if (data.user) {
+
+          loadDashboard(data.user);
+
+        }
 
         continueReading();
 
@@ -659,9 +1179,9 @@ $("authForm").addEventListener(
 );
 
 
-// ----------------------------------------
-// PASSWORD RESET
-// ----------------------------------------
+/* =================================
+   PASSWORD RESET
+================================= */
 
 $("resetButton").onclick = async () => {
 
@@ -706,9 +1226,9 @@ $("resetButton").onclick = async () => {
 };
 
 
-// ----------------------------------------
-// UPDATE PASSWORD
-// ----------------------------------------
+/* =================================
+   UPDATE PASSWORD
+================================= */
 
 $("recoveryForm").onsubmit = async event => {
 
@@ -729,18 +1249,23 @@ $("recoveryForm").onsubmit = async event => {
 
     recoveryMode = false;
 
-    const { data } = await client.auth.getUser();
+    const { data } =
+      await client.auth.getUser();
 
     showScreen(
       "account",
       data.user?.email
     );
 
+    if (data.user) {
+
+      loadDashboard(data.user);
+
+    }
+
     showMessage(
       "Password updated successfully."
     );
-
-    // Return to the chapter after password reset.
 
     if (getDestination()) {
 
@@ -757,9 +1282,9 @@ $("recoveryForm").onsubmit = async event => {
 };
 
 
-// ----------------------------------------
-// LOG OUT
-// ----------------------------------------
+/* =================================
+   LOG OUT
+================================= */
 
 $("logoutButton").onclick = async () => {
 
@@ -769,6 +1294,8 @@ $("logoutButton").onclick = async () => {
       await client.auth.signOut();
 
     if (error) throw error;
+
+    dashboardGeneration++;
 
     localStorage.removeItem(STORAGE_KEY);
 
@@ -785,9 +1312,9 @@ $("logoutButton").onclick = async () => {
 };
 
 
-// ----------------------------------------
-// SUPABASE SESSION LISTENER
-// ----------------------------------------
+/* =================================
+   SUPABASE SESSION LISTENER
+================================= */
 
 client.auth.onAuthStateChange(
   (event, session) => {
@@ -813,18 +1340,21 @@ client.auth.onAuthStateChange(
     if (session) {
 
       showScreen(
-
         "account",
-
         session.user.email
-
       );
 
-      // Covers existing sessions and confirmed emails.
+      setTimeout(() => {
+
+        loadDashboard(session.user);
+
+      }, 0);
 
       continueReading();
 
     } else {
+
+      dashboardGeneration++;
 
       showScreen("auth");
 
