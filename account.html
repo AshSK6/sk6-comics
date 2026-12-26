@@ -12,7 +12,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
 :root {
   --green:#b7ff00;
   --black:#090909;
@@ -147,9 +146,7 @@ input:focus {
   cursor:pointer;
 }
 
-.primary:hover {
-  background:white;
-}
+.primary:hover { background:white; }
 
 .primary:disabled {
   opacity:.5;
@@ -166,9 +163,7 @@ input:focus {
   font-size:12px;
 }
 
-.link:hover {
-  color:var(--green);
-}
+.link:hover { color:var(--green); }
 
 #message {
   display:none;
@@ -186,9 +181,7 @@ input:focus {
   color:#ff7777;
 }
 
-.hidden {
-  display:none!important;
-}
+.hidden { display:none!important; }
 
 .member-tag {
   color:var(--green);
@@ -229,9 +222,7 @@ input:focus {
   letter-spacing:2px;
 }
 
-.status.active {
-  color:var(--green);
-}
+.status.active { color:var(--green); }
 
 .membership-name {
   font-family:Teko,sans-serif;
@@ -244,6 +235,39 @@ input:focus {
   color:var(--muted);
   font-size:13px;
   line-height:1.7;
+}
+
+/* MANAGE MEMBERSHIP */
+
+.manage-button {
+  width:100%;
+  margin-top:20px;
+  padding:13px;
+  border:1px solid var(--green);
+  background:transparent;
+  color:var(--green);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.manage-button:hover {
+  background:var(--green);
+  color:black;
+}
+
+.manage-button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
+.portal-error {
+  color:#ff7777;
+  font-size:12px;
+  line-height:1.5;
+  margin:12px 0 0;
 }
 
 .chapter-card {
@@ -260,9 +284,7 @@ input:focus {
   transition:.2s;
 }
 
-.chapter-card:hover {
-  border-color:var(--blue);
-}
+.chapter-card:hover { border-color:var(--blue); }
 
 .chapter-name {
   font-family:Teko,sans-serif;
@@ -334,29 +356,12 @@ footer {
 }
 
 @media(max-width:500px) {
-
-  header {
-    padding:20px 5%;
-  }
-
-  header a {
-    font-size:10px;
-    letter-spacing:1px;
-  }
-
-  main {
-    margin:60px auto;
-  }
-
-  h1 {
-    font-size:58px;
-  }
-
-  .panel {
-    padding:20px;
-  }
+  header { padding:20px 5%; }
+  header a { font-size:10px; letter-spacing:1px; }
+  main { margin:60px auto; }
+  h1 { font-size:58px; }
+  .panel { padding:20px; }
 }
-
 </style>
 </head>
 
@@ -384,7 +389,6 @@ footer {
     <div id="authArea">
 
       <div class="tabs">
-
         <button type="button" id="loginTab" class="active">
           LOG IN
         </button>
@@ -392,7 +396,6 @@ footer {
         <button type="button" id="registerTab">
           REGISTER
         </button>
-
       </div>
 
       <form id="authForm">
@@ -428,7 +431,6 @@ footer {
 
     </div>
 
-
     <!-- ACCOUNT DASHBOARD -->
 
     <div id="accountArea" class="hidden">
@@ -437,21 +439,15 @@ footer {
 
       <p id="accountEmail"></p>
 
-      <a
-        id="continueButton"
-        class="primary hidden"
-      >
+      <a id="continueButton" class="primary hidden">
         CONTINUE READING
       </a>
-
 
       <!-- MEMBERSHIP -->
 
       <div class="dashboard-section">
 
-        <h2 class="dashboard-title">
-          MEMBERSHIP
-        </h2>
+        <h2 class="dashboard-title">MEMBERSHIP</h2>
 
         <div class="membership-card">
 
@@ -467,18 +463,29 @@ footer {
             Loading your membership information.
           </div>
 
+          <button
+            type="button"
+            id="manageMembership"
+            class="manage-button hidden"
+          >
+            MANAGE MEMBERSHIP
+          </button>
+
+          <p
+            id="portalError"
+            class="portal-error hidden"
+            role="alert"
+          ></p>
+
         </div>
 
       </div>
-
 
       <!-- PURCHASED COMICS -->
 
       <div class="dashboard-section">
 
-        <h2 class="dashboard-title">
-          MY COMICS
-        </h2>
+        <h2 class="dashboard-title">MY COMICS</h2>
 
         <div id="purchasedChapters">
 
@@ -490,25 +497,15 @@ footer {
 
       </div>
 
-
-      <!-- UNLOCK MORE -->
-
-      <a
-        href="/membership.html"
-        class="secondary"
-      >
+      <a href="/membership.html" class="secondary">
         UNLOCK MORE COMICS
       </a>
-
-
-      <!-- LOGOUT -->
 
       <button class="logout" id="logoutButton">
         LOG OUT
       </button>
 
     </div>
-
 
     <!-- PASSWORD RECOVERY -->
 
@@ -540,16 +537,9 @@ footer {
 
 </main>
 
-<footer>
-  SK6 STUDIO © 2026
-</footer>
-
+<footer>SK6 STUDIO © 2026</footer>
 
 <script>
-
-/* =================================
-   SUPABASE CONNECTION
-================================= */
 
 const SUPABASE_URL =
   "https://beauzvissrurjxkewkex.supabase.co";
@@ -581,13 +571,7 @@ let recoveryMode =
   hashParams.get("type") === "recovery";
 
 let redirectStarted = false;
-
 let dashboardGeneration = 0;
-
-
-/* =================================
-   CHAPTER CATALOG
-================================= */
 
 const chapters = {
 
@@ -601,10 +585,7 @@ const chapters = {
 
 };
 
-
-/* =================================
-   SAFE RETURN DESTINATION
-================================= */
+/* SAFE RETURN DESTINATION */
 
 function safeDestination(path) {
 
@@ -650,15 +631,10 @@ if (incomingDestination) {
 
 function getDestination() {
 
-  return (
-
-    incomingDestination ||
-
+  return incomingDestination ||
     safeDestination(
       localStorage.getItem(STORAGE_KEY)
-    )
-
-  );
+    );
 
 }
 
@@ -676,11 +652,6 @@ if (getDestination()) {
 
 }
 
-
-/* =================================
-   AUTOMATIC RETURN TO COMIC
-================================= */
-
 function continueReading() {
 
   if (redirectStarted || recoveryMode) return;
@@ -697,10 +668,7 @@ function continueReading() {
 
 }
 
-
-/* =================================
-   MESSAGES
-================================= */
+/* MESSAGES */
 
 function showMessage(text, isError = false) {
 
@@ -719,10 +687,7 @@ function clearMessage() {
 
 }
 
-
-/* =================================
-   LOGIN / REGISTER TABS
-================================= */
+/* LOGIN / REGISTER */
 
 function setMode(nextMode) {
 
@@ -758,13 +723,9 @@ function setMode(nextMode) {
 }
 
 $("loginTab").onclick = () => setMode("login");
-
 $("registerTab").onclick = () => setMode("register");
 
-
-/* =================================
-   ACCOUNT SCREENS
-================================= */
+/* ACCOUNT SCREENS */
 
 function showScreen(screen, email = "") {
 
@@ -814,10 +775,7 @@ function showScreen(screen, email = "") {
 
 }
 
-
-/* =================================
-   MEMBERSHIP STATUS
-================================= */
+/* MEMBERSHIP STATUS */
 
 function displayMembership(membership) {
 
@@ -828,6 +786,13 @@ function displayMembership(membership) {
       new Date(membership.current_period_end) >
         new Date()
     );
+
+  $("manageMembership").classList.toggle(
+    "hidden",
+    !active
+  );
+
+  $("portalError").classList.add("hidden");
 
   if (active) {
 
@@ -878,10 +843,108 @@ function displayMembership(membership) {
 
 }
 
+/* STRIPE CUSTOMER PORTAL */
 
-/* =================================
-   DISPLAY PURCHASED CHAPTERS
-================================= */
+$("manageMembership").onclick = async () => {
+
+  const button = $("manageMembership");
+  const errorBox = $("portalError");
+
+  button.disabled = true;
+
+  button.textContent = "OPENING STRIPE...";
+
+  errorBox.classList.add("hidden");
+
+  try {
+
+    const { data: sessionData, error: sessionError } =
+      await client.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+
+      throw new Error(
+        "Please log in again to manage your membership."
+      );
+
+    }
+
+    const { data, error } =
+      await client.functions.invoke(
+        "customer-portal",
+        {
+          body: {},
+          headers: {
+            Authorization:
+              "Bearer " +
+              sessionData.session.access_token
+          }
+        }
+      );
+
+    if (error) {
+
+      let message = "Unable to open the billing portal.";
+
+      if (error.context) {
+
+        try {
+
+          const details =
+            await error.context.json();
+
+          if (details.error) {
+
+            message = details.error;
+
+          }
+
+        } catch {}
+
+      }
+
+      throw new Error(message);
+
+    }
+
+    if (data?.error) {
+
+      throw new Error(data.error);
+
+    }
+
+    const portalURL = new URL(data.url);
+
+    if (
+      portalURL.protocol !== "https:" ||
+      portalURL.hostname !== "billing.stripe.com"
+    ) {
+
+      throw new Error("Invalid billing portal link.");
+
+    }
+
+    window.location.assign(portalURL.href);
+
+  } catch (error) {
+
+    console.error("Portal error:", error);
+
+    errorBox.textContent =
+      error.message ||
+      "Something went wrong. Please try again.";
+
+    errorBox.classList.remove("hidden");
+
+    button.disabled = false;
+
+    button.textContent = "MANAGE MEMBERSHIP";
+
+  }
+
+};
+
+/* DISPLAY PURCHASED CHAPTERS */
 
 function displayPurchases(purchases) {
 
@@ -915,7 +978,6 @@ function displayPurchases(purchases) {
     const card = document.createElement("a");
 
     card.className = "chapter-card";
-
     card.href = chapter.url;
 
     const details = document.createElement("div");
@@ -923,27 +985,22 @@ function displayPurchases(purchases) {
     const title = document.createElement("div");
 
     title.className = "chapter-name";
-
     title.textContent = chapter.title;
 
     const status = document.createElement("div");
 
     status.className = "chapter-status";
-
     status.textContent = "● OWNED";
 
     details.appendChild(title);
-
     details.appendChild(status);
 
     const arrow = document.createElement("div");
 
     arrow.className = "chapter-arrow";
-
     arrow.textContent = "→";
 
     card.appendChild(details);
-
     card.appendChild(arrow);
 
     container.appendChild(card);
@@ -952,14 +1009,13 @@ function displayPurchases(purchases) {
 
 }
 
-
-/* =================================
-   LOAD ACCOUNT DASHBOARD
-================================= */
+/* LOAD DASHBOARD */
 
 async function loadDashboard(user) {
 
   const generation = ++dashboardGeneration;
+
+  $("manageMembership").classList.add("hidden");
 
   $("membershipStatus").textContent =
     "CHECKING STATUS...";
@@ -1056,6 +1112,8 @@ async function loadDashboard(user) {
 
     console.error("Dashboard error:", error);
 
+    $("manageMembership").classList.add("hidden");
+
     $("membershipStatus").textContent =
       "STATUS UNAVAILABLE";
 
@@ -1082,10 +1140,7 @@ async function loadDashboard(user) {
 
 }
 
-
-/* =================================
-   LOGIN AND REGISTRATION
-================================= */
+/* LOGIN AND REGISTRATION */
 
 $("authForm").addEventListener(
   "submit",
@@ -1096,7 +1151,6 @@ $("authForm").addEventListener(
     clearMessage();
 
     const email = $("email").value.trim();
-
     const password = $("password").value;
 
     $("submitButton").disabled = true;
@@ -1178,10 +1232,7 @@ $("authForm").addEventListener(
   }
 );
 
-
-/* =================================
-   PASSWORD RESET
-================================= */
+/* PASSWORD RESET */
 
 $("resetButton").onclick = async () => {
 
@@ -1189,10 +1240,7 @@ $("resetButton").onclick = async () => {
 
   if (!email) {
 
-    showMessage(
-      "Enter your email first.",
-      true
-    );
+    showMessage("Enter your email first.", true);
 
     return;
 
@@ -1225,10 +1273,7 @@ $("resetButton").onclick = async () => {
 
 };
 
-
-/* =================================
-   UPDATE PASSWORD
-================================= */
+/* UPDATE PASSWORD */
 
 $("recoveryForm").onsubmit = async event => {
 
@@ -1263,9 +1308,7 @@ $("recoveryForm").onsubmit = async event => {
 
     }
 
-    showMessage(
-      "Password updated successfully."
-    );
+    showMessage("Password updated successfully.");
 
     if (getDestination()) {
 
@@ -1281,10 +1324,7 @@ $("recoveryForm").onsubmit = async event => {
 
 };
 
-
-/* =================================
-   LOG OUT
-================================= */
+/* LOG OUT */
 
 $("logoutButton").onclick = async () => {
 
@@ -1311,10 +1351,7 @@ $("logoutButton").onclick = async () => {
 
 };
 
-
-/* =================================
-   SUPABASE SESSION LISTENER
-================================= */
+/* SUPABASE SESSION LISTENER */
 
 client.auth.onAuthStateChange(
   (event, session) => {
