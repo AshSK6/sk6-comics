@@ -9,9 +9,7 @@
 
 <style>
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
   --black: #080808;
@@ -30,9 +28,7 @@ html, body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-body {
-  overflow-x: hidden;
-}
+body { overflow-x: hidden; }
 
 .topbar {
   width: 100%;
@@ -73,9 +69,7 @@ body {
   text-transform: uppercase;
 }
 
-.back:hover {
-  color: var(--blue);
-}
+.back:hover { color: var(--blue); }
 
 .access {
   min-height: 70vh;
@@ -142,9 +136,7 @@ body {
   color: var(--black);
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 .reader {
   width: 100%;
@@ -170,9 +162,7 @@ body {
   object-fit: contain;
 }
 
-.page:only-child {
-  width: 100%;
-}
+.page:only-child { width: 100%; }
 
 .controls {
   width: 100%;
@@ -194,22 +184,15 @@ body {
   cursor: pointer;
 }
 
-.control:hover {
-  background: var(--white);
-}
+.control:hover { background: var(--white); }
 
 .control:disabled {
   opacity: .25;
   cursor: default;
 }
 
-.previous {
-  order: 2;
-}
-
-.next {
-  order: 1;
-}
+.previous { order: 2; }
+.next { order: 1; }
 
 .counter {
   text-align: center;
@@ -221,14 +204,8 @@ body {
 }
 
 @media (max-width: 800px) {
-
-  .reader {
-    padding: 15px 8px 80px;
-  }
-
-  .spread {
-    gap: 4px;
-  }
+  .reader { padding: 15px 8px 80px; }
+  .spread { gap: 4px; }
 
   .control {
     padding: 11px 12px;
@@ -239,20 +216,15 @@ body {
     font-size: 9px;
     letter-spacing: 1px;
   }
-
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="topbar">
-
-  <a class="logo" href="/freaky-1-2/">
-    SK6
-  </a>
+  <a class="logo" href="/freaky-1-2/">SK6</a>
 
   <div class="chapter-title">
     FREAKY 1/2 // CHAPTER 03
@@ -261,7 +233,6 @@ body {
   <a class="back" href="/freaky-1-2/">
     Chapters
   </a>
-
 </div>
 
 
@@ -269,9 +240,7 @@ body {
 
 <div class="access" id="access">
 
-  <h1 id="accessTitle">
-    LOADING CHAPTER...
-  </h1>
+  <h1 id="accessTitle">LOADING CHAPTER...</h1>
 
   <p id="accessText">
     Restoring your account session.
@@ -304,7 +273,6 @@ body {
     </a>
 
   </div>
-
 </div>
 
 
@@ -315,7 +283,6 @@ body {
   <div class="spread" id="spread"></div>
 
   <div class="controls">
-
     <button class="control next" id="nextButton">
       ← NEXT
     </button>
@@ -323,15 +290,12 @@ body {
     <button class="control previous" id="previousButton">
       PREVIOUS →
     </button>
-
   </div>
 
   <div class="counter" id="counter"></div>
 
 </main>
 
-
-<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -347,11 +311,10 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
 
-const client =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 
 /* =================================
@@ -359,23 +322,16 @@ const client =
 ================================= */
 
 const BUCKET = "comic-pages";
-
 const FOLDER = "freaky/chapter-3";
 
 const ACCOUNT_URL = "/account.html";
-
 const MEMBERSHIP_URL = "/membership.html";
-
 const CHAPTER_URL = "/freaky-1-2/volume-3/";
 
 let pages = [];
-
 let currentSpread = 0;
-
 let isLoading = false;
-
 let authorized = false;
-
 let authGeneration = 0;
 
 
@@ -383,31 +339,19 @@ let authGeneration = 0;
    ELEMENTS
 ================================= */
 
-const $ = id =>
-  document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 const spread = $("spread");
-
 const counter = $("counter");
-
 const nextButton = $("nextButton");
-
 const previousButton = $("previousButton");
-
 const access = $("access");
-
 const reader = $("reader");
-
 const accessTitle = $("accessTitle");
-
 const accessText = $("accessText");
-
 const accessActions = $("accessActions");
-
 const unlockButton = $("unlockButton");
-
 const loginButton = $("loginButton");
-
 const refreshButton = $("refreshButton");
 
 
@@ -415,61 +359,42 @@ const refreshButton = $("refreshButton");
    ACCESS SCREEN
 ================================= */
 
-function showAccess(
-  title,
-  message,
-  options = {}
-) {
+function showAccess(title, message, options = {}) {
 
   authorized = false;
 
   access.classList.remove("hidden");
-
   reader.classList.add("hidden");
 
   spread.replaceChildren();
-
   pages = [];
-
   counter.textContent = "";
 
   accessTitle.textContent = title;
-
   accessText.textContent = message;
 
   unlockButton.classList.add("hidden");
-
   loginButton.classList.add("hidden");
-
   refreshButton.classList.add("hidden");
-
   accessActions.classList.add("hidden");
 
   if (options.unlock) {
-
     unlockButton.href = MEMBERSHIP_URL;
-
     unlockButton.classList.remove("hidden");
-
   }
 
   if (options.login) {
-
     loginButton.href =
       ACCOUNT_URL +
       "?next=" +
       encodeURIComponent(CHAPTER_URL);
 
     loginButton.classList.remove("hidden");
-
   }
 
   if (options.refresh) {
-
     refreshButton.href = CHAPTER_URL;
-
     refreshButton.classList.remove("hidden");
-
   }
 
   if (
@@ -477,16 +402,13 @@ function showAccess(
     options.login ||
     options.refresh
   ) {
-
     accessActions.classList.remove("hidden");
-
   }
-
 }
 
 
 /* =================================
-   VERIFY SESSION AND MEMBERSHIP
+   VERIFY MEMBERSHIP OR PURCHASE
 ================================= */
 
 async function verifyAccess(session) {
@@ -498,8 +420,8 @@ async function verifyAccess(session) {
   if (!session) {
 
     showAccess(
-      "MEMBERS ONLY",
-      "This chapter is locked. Log in to your SK6 Studio account or unlock the chapter to continue reading.",
+      "CHAPTER LOCKED",
+      "Log in to your SK6 Studio account or unlock Chapter 03 to continue reading.",
       {
         unlock: true,
         login: true
@@ -507,12 +429,11 @@ async function verifyAccess(session) {
     );
 
     return;
-
   }
 
   showAccess(
-    "CHECKING MEMBERSHIP...",
-    "Verifying your SK6 Studio access."
+    "CHECKING YOUR ACCESS...",
+    "Verifying your membership or chapter purchase."
   );
 
   try {
@@ -526,13 +447,11 @@ async function verifyAccess(session) {
 
     if (userError) throw userError;
 
-    const user = userData.user;
-
-    if (!user) {
+    if (!userData.user) {
 
       showAccess(
-        "MEMBERS ONLY",
-        "Your login session could not be verified. Please log in again or visit the membership page.",
+        "CHAPTER LOCKED",
+        "Please log in to your SK6 Studio account.",
         {
           unlock: true,
           login: true
@@ -540,46 +459,33 @@ async function verifyAccess(session) {
       );
 
       return;
-
     }
 
+
+    /* Secure database access check */
+
     const {
-      data: membership,
-      error: membershipError
-    } = await client
-      .from("memberships")
-      .select("status, current_period_end")
-      .eq("user_id", user.id)
-      .maybeSingle();
+      data: hasAccess,
+      error: accessError
+    } = await client.rpc(
+      "can_read_chapter_03"
+    );
 
     if (generation !== authGeneration) return;
 
-    if (membershipError) {
+    if (accessError) throw accessError;
 
-      throw membershipError;
-
-    }
-
-    const hasAccess =
-      membership?.status === "active" &&
-      (
-        !membership.current_period_end ||
-        new Date(membership.current_period_end)
-          > new Date()
-      );
-
-    if (!hasAccess) {
+    if (hasAccess !== true) {
 
       showAccess(
-        "MEMBERS ONLY",
-        "This chapter is locked. Choose an SK6 Studio membership to unlock it and continue reading.",
+        "CHAPTER LOCKED",
+        "This chapter is locked. Unlock it with an SK6 Studio membership or purchase Chapter 03 individually.",
         {
           unlock: true
         }
       );
 
       return;
-
     }
 
     await loadChapter(generation);
@@ -597,9 +503,7 @@ async function verifyAccess(session) {
         refresh: true
       }
     );
-
   }
-
 }
 
 
@@ -609,14 +513,9 @@ async function verifyAccess(session) {
 
 async function loadChapter(generation) {
 
-  const {
-    data,
-    error
-  } = await client.storage
+  const { data, error } = await client.storage
     .from(BUCKET)
-    .list(FOLDER, {
-      limit: 1000
-    });
+    .list(FOLDER, { limit: 1000 });
 
   if (generation !== authGeneration) return;
 
@@ -636,17 +535,13 @@ async function loadChapter(generation) {
     );
 
   if (!pages.length) {
-
     throw new Error("No comic pages found.");
-
   }
 
   currentSpread = 0;
-
   authorized = true;
 
   await showSpread(generation, true);
-
 }
 
 
@@ -656,10 +551,7 @@ async function loadChapter(generation) {
 
 async function getPageURL(filename) {
 
-  const {
-    data,
-    error
-  } = await client.storage
+  const { data, error } = await client.storage
     .from(BUCKET)
     .createSignedUrl(
       FOLDER + "/" + filename,
@@ -669,12 +561,11 @@ async function getPageURL(filename) {
   if (error) throw error;
 
   return data.signedUrl;
-
 }
 
 
 /* =================================
-   DISPLAY RIGHT-TO-LEFT SPREAD
+   RIGHT-TO-LEFT MANGA READER
 ================================= */
 
 async function showSpread(
@@ -687,11 +578,9 @@ async function showSpread(
   isLoading = true;
 
   nextButton.disabled = true;
-
   previousButton.disabled = true;
 
   const firstIndex = currentSpread * 2;
-
   const secondIndex = firstIndex + 1;
 
   try {
@@ -715,41 +604,36 @@ async function showSpread(
 
     spread.replaceChildren();
 
+
     // Second page appears on the left.
 
     if (urls[1]) {
 
-      const leftPage =
-        document.createElement("img");
+      const leftPage = document.createElement("img");
 
       leftPage.className = "page";
-
       leftPage.src = urls[1];
-
       leftPage.alt =
         "Freaky Page " + (secondIndex + 1);
 
       spread.appendChild(leftPage);
-
     }
+
 
     // First page appears on the right.
 
     if (urls[0]) {
 
-      const rightPage =
-        document.createElement("img");
+      const rightPage = document.createElement("img");
 
       rightPage.className = "page";
-
       rightPage.src = urls[0];
-
       rightPage.alt =
         "Freaky Page " + (firstIndex + 1);
 
       spread.appendChild(rightPage);
-
     }
+
 
     const firstPage = firstIndex + 1;
 
@@ -773,9 +657,7 @@ async function showSpread(
     if (initial) {
 
       access.classList.add("hidden");
-
       reader.classList.remove("hidden");
-
     }
 
   } catch (error) {
@@ -791,15 +673,12 @@ async function showSpread(
           refresh: true
         }
       );
-
     }
 
   } finally {
 
     isLoading = false;
-
   }
-
 }
 
 
@@ -824,9 +703,7 @@ async function nextSpread() {
       top: 0,
       behavior: "smooth"
     });
-
   }
-
 }
 
 async function previousSpread() {
@@ -843,35 +720,26 @@ async function previousSpread() {
       top: 0,
       behavior: "smooth"
     });
-
   }
-
 }
 
-nextButton.addEventListener(
-  "click",
-  nextSpread
-);
+nextButton.addEventListener("click", nextSpread);
 
 previousButton.addEventListener(
   "click",
   previousSpread
 );
 
-document.addEventListener(
-  "keydown",
-  event => {
+document.addEventListener("keydown", event => {
 
-    if (event.key === "ArrowLeft") {
-      nextSpread();
-    }
-
-    if (event.key === "ArrowRight") {
-      previousSpread();
-    }
-
+  if (event.key === "ArrowLeft") {
+    nextSpread();
   }
-);
+
+  if (event.key === "ArrowRight") {
+    previousSpread();
+  }
+});
 
 
 /* =================================
@@ -890,9 +758,7 @@ client.auth.onAuthStateChange(
       setTimeout(() => {
         verifyAccess(session);
       }, 0);
-
     }
-
   }
 );
 
