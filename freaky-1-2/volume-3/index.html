@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -235,7 +236,6 @@ body { overflow-x: hidden; }
   </a>
 </div>
 
-
 <!-- ACCESS SCREEN -->
 
 <div class="access" id="access">
@@ -275,7 +275,6 @@ body { overflow-x: hidden; }
   </div>
 </div>
 
-
 <!-- COMIC READER -->
 
 <main class="reader hidden" id="reader">
@@ -296,7 +295,6 @@ body { overflow-x: hidden; }
 
 </main>
 
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -316,7 +314,6 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-
 /* =================================
    COMIC SETTINGS
 ================================= */
@@ -333,7 +330,6 @@ let currentSpread = 0;
 let isLoading = false;
 let authorized = false;
 let authGeneration = 0;
-
 
 /* =================================
    ELEMENTS
@@ -353,7 +349,6 @@ const accessActions = $("accessActions");
 const unlockButton = $("unlockButton");
 const loginButton = $("loginButton");
 const refreshButton = $("refreshButton");
-
 
 /* =================================
    ACCESS SCREEN
@@ -405,7 +400,6 @@ function showAccess(title, message, options = {}) {
     accessActions.classList.remove("hidden");
   }
 }
-
 
 /* =================================
    VERIFY MEMBERSHIP OR PURCHASE
@@ -461,7 +455,6 @@ async function verifyAccess(session) {
       return;
     }
 
-
     /* Secure database access check */
 
     const {
@@ -506,7 +499,6 @@ async function verifyAccess(session) {
   }
 }
 
-
 /* =================================
    LOAD PRIVATE COMIC FILES
 ================================= */
@@ -523,7 +515,7 @@ async function loadChapter(generation) {
 
   pages = data
     .filter(file =>
-      /\.(jpg|jpeg|png|webp)$/i.test(file.name)
+      /\.jpeg$/i.test(file.name)
     )
     .map(file => file.name)
     .sort((a, b) =>
@@ -544,7 +536,6 @@ async function loadChapter(generation) {
   await showSpread(generation, true);
 }
 
-
 /* =================================
    TEMPORARY SIGNED IMAGE LINKS
 ================================= */
@@ -562,7 +553,6 @@ async function getPageURL(filename) {
 
   return data.signedUrl;
 }
-
 
 /* =================================
    RIGHT-TO-LEFT MANGA READER
@@ -604,7 +594,6 @@ async function showSpread(
 
     spread.replaceChildren();
 
-
     // Second page appears on the left.
 
     if (urls[1]) {
@@ -619,7 +608,6 @@ async function showSpread(
       spread.appendChild(leftPage);
     }
 
-
     // First page appears on the right.
 
     if (urls[0]) {
@@ -633,7 +621,6 @@ async function showSpread(
 
       spread.appendChild(rightPage);
     }
-
 
     const firstPage = firstIndex + 1;
 
@@ -680,7 +667,6 @@ async function showSpread(
     isLoading = false;
   }
 }
-
 
 /* =================================
    NAVIGATION
@@ -740,7 +726,6 @@ document.addEventListener("keydown", event => {
     previousSpread();
   }
 });
-
 
 /* =================================
    START
