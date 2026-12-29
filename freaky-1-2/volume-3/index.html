@@ -19,247 +19,272 @@
   --black: #080808;
   --white: #f2f2ee;
   --blue: #5ecbff;
-  --green: #b7ff00;
-  --pink: #ff2d95;
-  --gray: #999;
 }
 
-html {
-  background: var(--black);
-}
-
+html,
 body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
   background: var(--black);
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+body {
+  overflow-x: hidden;
 }
 
+/* TOP BAR */
+
 .topbar {
-  min-height: 65px;
-  padding: 14px 22px;
+  width: 100%;
+  padding: 15px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid #242424;
-}
-
-.topbar a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  border-bottom: 2px solid var(--white);
+  position: sticky;
+  top: 0;
+  background: var(--black);
+  z-index: 100;
 }
 
 .logo {
-  font-size: 30px !important;
-  font-weight: 900 !important;
-  letter-spacing: -2px !important;
-}
-
-.logo span {
-  color: var(--green);
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 4px;
 }
 
 .chapter-title {
-  text-align: center;
-  padding: 35px 15px 20px;
-}
-
-.chapter-title h1 {
-  margin: 0;
-  font-size: clamp(30px, 7vw, 65px);
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: -2px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
 }
 
-.chapter-title p {
-  margin: 8px 0 0;
-  color: var(--blue);
-  font-size: 13px;
+.back {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-#access-screen {
-  min-height: 55vh;
-  padding: 45px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+.back:hover {
+  color: var(--blue);
 }
 
-.access-box {
+/* READER */
+
+.reader {
   width: 100%;
-  max-width: 480px;
-  padding: 35px 24px;
-  border: 1px solid #292929;
-  background: #101010;
-}
-
-.access-box h2 {
-  margin: 0 0 15px;
-  font-size: 32px;
-  letter-spacing: -1px;
-}
-
-.access-box p {
-  color: var(--gray);
-  line-height: 1.6;
-}
-
-.access-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 25px;
-}
-
-.access-actions a,
-.access-actions button {
-  display: block;
-  padding: 14px 18px;
-  border: 1px solid var(--blue);
-  background: transparent;
-  color: var(--blue);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.access-actions a:first-child {
-  background: var(--blue);
-  color: var(--black);
-}
-
-#reader {
-  display: none;
-  max-width: 1200px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 0 12px 35px;
+  padding: 30px 20px 100px;
 }
 
-.reader-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 15px 0;
-}
-
-.reader-controls button {
-  min-width: 100px;
-  padding: 12px 18px;
-  border: 1px solid #333;
-  background: #141414;
-  color: var(--white);
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.reader-controls button:hover:not(:disabled) {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.reader-controls button:disabled {
-  opacity: .3;
-  cursor: default;
-}
-
-#page-counter {
-  min-width: 95px;
-  text-align: center;
-  color: var(--gray);
-  font-size: 12px;
-}
+/* PAGE SPREAD */
 
 .spread {
+  width: 100%;
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
   justify-content: center;
-  width: 100%;
-  min-height: 40vh;
-  background: #050505;
+  align-items: flex-start;
+  gap: 12px;
+  direction: ltr;
+  margin: 0 auto;
 }
 
 .page {
-  display: block;
   width: 50%;
+  display: block;
+  max-width: 700px;
   height: auto;
-  min-width: 0;
-  user-select: none;
+  object-fit: contain;
+  background: var(--black);
+  border: none;
+  margin: 0;
+  padding: 0;
 }
 
-.page:only-child {
-  width: 50%;
+/* NAVIGATION */
+
+.controls {
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.control {
+  border: none;
+  background: var(--blue);
+  color: var(--black);
+  padding: 12px 18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.control:hover {
+  transform: translateY(-3px);
+  background: var(--white);
+}
+
+.control:disabled {
+  opacity: .25;
+  cursor: default;
+  transform: none;
+}
+
+/* MANGA NAVIGATION */
+
+.previous {
+  order: 2;
+}
+
+.next {
+  order: 1;
+}
+
+/* PAGE COUNTER */
+
+.counter {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+/* ACCESS SCREEN */
+
+.access {
+  display: none;
+  width: 100%;
+  max-width: 700px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.access h1 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.access p {
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.access-button {
+  display: inline-block;
+  margin: 5px;
+  padding: 12px 18px;
+  border: none;
+  background: var(--blue);
+  color: var(--black);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.access-button:hover {
+  background: var(--white);
 }
 
 .reader-message {
   width: 100%;
-  padding: 70px 15px;
   text-align: center;
-  color: var(--gray);
+  padding: 80px 20px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.reader-footer {
-  margin-top: 30px;
-  text-align: center;
-}
+/* MOBILE */
 
-.reader-footer a {
-  color: var(--blue);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-@media (max-width: 600px) {
+@media (max-width: 800px) {
 
   .topbar {
-    padding: 12px;
+    padding: 13px 15px;
   }
 
-  .topbar a {
-    font-size: 10px;
+  .chapter-title {
+    font-size: 9px;
+    letter-spacing: 2px;
   }
 
-  .logo {
-    font-size: 26px !important;
+  .back {
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
-  #reader {
-    padding: 0 3px 25px;
+  .reader {
+    padding: 15px 8px 80px;
   }
 
-  .reader-controls {
-    gap: 6px;
+  .spread {
+    gap: 4px;
   }
 
-  .reader-controls button {
-    min-width: 78px;
-    padding: 11px 10px;
-    font-size: 12px;
+  .page {
+    width: 50%;
   }
 
-  #page-counter {
-    min-width: 75px;
-    font-size: 11px;
+  .controls {
+    margin-top: 25px;
+    padding: 0 5px;
   }
 
-  .page:only-child {
-    width: 100%;
+  .control {
+    padding: 11px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 500px) {
+
+  .spread {
+    gap: 2px;
+  }
+
+  .page {
+    width: 50%;
+  }
+
+  .chapter-title {
+    max-width: 120px;
   }
 
 }
@@ -269,47 +294,67 @@ a {
 
 <body>
 
-<header class="topbar">
-  <a class="logo" href="/">SK6<span>.</span></a>
-  <a href="/freaky-1-2/">BACK TO FREAKY</a>
-  <a href="/account.html">ACCOUNT</a>
-</header>
+<!-- TOP BAR -->
 
-<div class="chapter-title">
-  <h1>FREAKY 1/2</h1>
-  <p>Chapter 03</p>
+<div class="topbar">
+
+  <a class="logo" href="../">
+    SK6
+  </a>
+
+  <div class="chapter-title">
+    FREAKY 1/2
+    //
+    CHAPTER 03
+  </div>
+
+  <a class="back" href="../">
+    Chapters
+  </a>
+
 </div>
 
-<section id="access-screen">
-  <div class="access-box">
-    <h2>CHECKING ACCESS...</h2>
-    <p>Please wait while we verify your reader account.</p>
-  </div>
+<!-- ACCESS SCREEN -->
+
+<section class="access" id="accessScreen" aria-live="polite">
+
+  <h1 id="accessTitle">Checking access...</h1>
+
+  <p id="accessMessage">
+    Please wait while we verify your reader account.
+  </p>
+
+  <div id="accessActions"></div>
+
 </section>
 
-<main id="reader">
+<!-- READER -->
 
-  <div class="reader-controls">
-    <button class="previous-button">← PREVIOUS</button>
-    <span id="page-counter">0 / 0</span>
-    <button class="next-button">NEXT →</button>
-  </div>
+<main class="reader" id="reader" style="display:none">
 
   <div class="spread" id="spread"></div>
 
-  <div class="reader-controls">
-    <button class="previous-button">← PREVIOUS</button>
-    <span class="bottom-counter">0 / 0</span>
-    <button class="next-button">NEXT →</button>
+  <div class="controls">
+
+    <button class="control next" id="nextButton" disabled>
+      ← NEXT
+    </button>
+
+    <button class="control previous" id="previousButton" disabled>
+      PREVIOUS →
+    </button>
+
   </div>
 
-  <div class="reader-footer">
-    <a href="/freaky-1-2/">BACK TO FREAKY 1/2</a>
+  <div class="counter" id="counter">
+    LOADING PAGES...
   </div>
 
 </main>
 
 <script>
+
+/* LIVE SUPABASE SETTINGS */
 
 const SUPABASE_URL =
   "https://rampzwzrrntcgrkdzixw.supabase.co";
@@ -329,20 +374,44 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-const accessScreen = document.getElementById("access-screen");
-const reader = document.getElementById("reader");
-const spread = document.getElementById("spread");
-const counter = document.getElementById("page-counter");
-const bottomCounter = document.querySelector(".bottom-counter");
-const previousButtons = document.querySelectorAll(".previous-button");
-const nextButtons = document.querySelectorAll(".next-button");
+/* READER SETTINGS */
 
-let authorized = false;
 let pages = [];
-let currentPage = 0;
-let isLoading = false;
+let currentSpread = 0;
+let authorized = false;
+let loading = false;
 let authGeneration = 0;
 let renderGeneration = 0;
+
+const pagesPerSpread = 2;
+
+/* ELEMENTS */
+
+const spread = document.getElementById("spread");
+const counter = document.getElementById("counter");
+
+const nextButton =
+  document.getElementById("nextButton");
+
+const previousButton =
+  document.getElementById("previousButton");
+
+const reader =
+  document.getElementById("reader");
+
+const accessScreen =
+  document.getElementById("accessScreen");
+
+const accessTitle =
+  document.getElementById("accessTitle");
+
+const accessMessage =
+  document.getElementById("accessMessage");
+
+const accessActions =
+  document.getElementById("accessActions");
+
+/* ACCESS SCREEN */
 
 function showAccess(title, message, type = "loading") {
 
@@ -350,81 +419,65 @@ function showAccess(title, message, type = "loading") {
   renderGeneration++;
 
   reader.style.display = "none";
-  accessScreen.style.display = "flex";
+  accessScreen.style.display = "block";
 
-  const box = document.createElement("div");
-  box.className = "access-box";
+  accessTitle.textContent = title;
+  accessMessage.textContent = message;
+  accessActions.replaceChildren();
 
-  const heading = document.createElement("h2");
-  heading.textContent = title;
+  function addButton(label, url) {
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
+    const button = document.createElement("a");
 
-  box.append(heading, paragraph);
+    button.className = "access-button";
+    button.href = url;
+    button.textContent = label;
+
+    accessActions.appendChild(button);
+
+  }
 
   if (type === "login") {
 
-    const actions = document.createElement("div");
-    actions.className = "access-actions";
+    addButton(
+      "LOG IN / CREATE ACCOUNT",
+      ACCOUNT_URL + "?redirect=" + encodeURIComponent(CHAPTER_URL)
+    );
 
-    const login = document.createElement("a");
-    login.href =
-      ACCOUNT_URL + "?redirect=" + encodeURIComponent(CHAPTER_URL);
-    login.textContent = "LOG IN / CREATE ACCOUNT";
-
-    const membership = document.createElement("a");
-    membership.href = MEMBERSHIP_URL;
-    membership.textContent = "VIEW MEMBERSHIP";
-
-    actions.append(login, membership);
-    box.append(actions);
+    addButton("MEMBERSHIP", MEMBERSHIP_URL);
 
   }
 
   if (type === "locked") {
 
-    const actions = document.createElement("div");
-    actions.className = "access-actions";
-
-    const unlock = document.createElement("a");
-    unlock.href = MEMBERSHIP_URL;
-    unlock.textContent = "UNLOCK CHAPTER";
-
-    const account = document.createElement("a");
-    account.href = ACCOUNT_URL;
-    account.textContent = "MY ACCOUNT";
-
-    actions.append(unlock, account);
-    box.append(actions);
+    addButton("UNLOCK CHAPTER", MEMBERSHIP_URL);
+    addButton("MY ACCOUNT", ACCOUNT_URL);
 
   }
 
   if (type === "error") {
 
-    const actions = document.createElement("div");
-    actions.className = "access-actions";
+    const button = document.createElement("button");
 
-    const retry = document.createElement("button");
-    retry.textContent = "TRY AGAIN";
-    retry.onclick = verifyAccess;
+    button.className = "access-button";
+    button.textContent = "TRY AGAIN";
+    button.onclick = verifyAccess;
 
-    actions.append(retry);
-    box.append(actions);
+    accessActions.appendChild(button);
 
   }
 
-  accessScreen.replaceChildren(box);
-
 }
+
+/* VERIFY LIVE ACCESS */
 
 async function verifyAccess() {
 
   const generation = ++authGeneration;
 
   pages = [];
-  currentPage = 0;
-  isLoading = false;
+  currentSpread = 0;
+  loading = false;
 
   showAccess(
     "CHECKING ACCESS...",
@@ -482,11 +535,11 @@ async function verifyAccess() {
 
     if (generation !== authGeneration) return;
 
-    console.error("Access verification error:", error);
+    console.error("Access error:", error);
 
     showAccess(
       "SOMETHING WENT WRONG",
-      "We could not verify your access. Please try again.",
+      "We could not verify your access.",
       "error"
     );
 
@@ -494,15 +547,15 @@ async function verifyAccess() {
 
 }
 
+/* LOAD PAGE LIST FROM PRIVATE STORAGE */
+
 async function loadPages(generation) {
 
   try {
 
     const { data, error } = await client.storage
       .from(BUCKET)
-      .list(FOLDER, {
-        limit: 1000
-      });
+      .list(FOLDER, { limit: 1000 });
 
     if (generation !== authGeneration) return;
 
@@ -510,7 +563,7 @@ async function loadPages(generation) {
 
     pages = (data || [])
       .filter(file =>
-        /\.(jpg|jpeg|png|webp)$/i.test(file.name)
+        /\.(jpeg|jpg|png|webp)$/i.test(file.name)
       )
       .sort((a, b) =>
         a.name.localeCompare(b.name, undefined, {
@@ -523,10 +576,9 @@ async function loadPages(generation) {
     if (!pages.length) {
 
       spread.innerHTML =
-        '<div class="reader-message">No chapter pages found.</div>';
+        '<div class="reader-message">NO CHAPTER PAGES FOUND.</div>';
 
       updateControls();
-
       return;
 
     }
@@ -535,17 +587,21 @@ async function loadPages(generation) {
 
   } catch (error) {
 
+    if (generation !== authGeneration) return;
+
     console.error("Page loading error:", error);
 
     showAccess(
       "COULD NOT LOAD CHAPTER",
-      "Your access could not be verified for these pages.",
+      "Please try again.",
       "error"
     );
 
   }
 
 }
+
+/* CREATE TEMPORARY PRIVATE IMAGE LINKS */
 
 async function signedPage(filename) {
 
@@ -562,22 +618,28 @@ async function signedPage(filename) {
 
 }
 
+/* SHOW SPREAD */
+
 async function showSpread() {
 
-  if (!authorized || isLoading || !pages.length) return;
+  if (!authorized || loading || !pages.length) return;
 
   const generation = ++renderGeneration;
 
-  isLoading = true;
-
-  previousButtons.forEach(button => button.disabled = true);
-  nextButtons.forEach(button => button.disabled = true);
+  loading = true;
+  updateControls();
 
   try {
 
+    const firstIndex =
+      currentSpread * pagesPerSpread;
+
+    const secondIndex =
+      firstIndex + 1;
+
     const filenames = pages.slice(
-      currentPage,
-      currentPage + 2
+      firstIndex,
+      firstIndex + pagesPerSpread
     );
 
     const urls = await Promise.all(
@@ -589,44 +651,56 @@ async function showSpread() {
       !authorized
     ) return;
 
-    const images = urls.map((url, index) => {
+    const fragment = document.createDocumentFragment();
 
-      const image = document.createElement("img");
+    /* SECOND PAGE / LEFT */
 
-      image.className = "page";
-      image.alt = `Freaky Chapter 03 — Page ${currentPage + index + 1}`;
-      image.src = url;
-      image.draggable = false;
-      image.decoding = "async";
+    if (urls[1]) {
 
-      return image;
+      const leftPage = document.createElement("img");
 
-    });
+      leftPage.className = "page";
+      leftPage.src = urls[1];
+      leftPage.alt = "Freaky 1/2 Page " + (secondIndex + 1);
+      leftPage.loading = "eager";
+      leftPage.draggable = false;
 
-    /*
-      Manga reading direction:
-      first page on the right,
-      second page on the left.
-    */
+      fragment.appendChild(leftPage);
 
-    spread.replaceChildren(...images.reverse());
+    }
 
-    updateControls();
+    /* FIRST PAGE / RIGHT */
+
+    if (urls[0]) {
+
+      const rightPage = document.createElement("img");
+
+      rightPage.className = "page";
+      rightPage.src = urls[0];
+      rightPage.alt = "Freaky 1/2 Page " + (firstIndex + 1);
+      rightPage.loading = "eager";
+      rightPage.draggable = false;
+
+      fragment.appendChild(rightPage);
+
+    }
+
+    spread.replaceChildren(fragment);
 
   } catch (error) {
 
     if (generation !== renderGeneration) return;
 
-    console.error("Signed URL error:", error);
+    console.error("Image loading error:", error);
 
     spread.innerHTML =
-      '<div class="reader-message">Could not load these pages. Please try again.</div>';
+      '<div class="reader-message">COULD NOT LOAD THESE PAGES.</div>';
 
   } finally {
 
     if (generation === renderGeneration) {
 
-      isLoading = false;
+      loading = false;
       updateControls();
 
     }
@@ -635,65 +709,100 @@ async function showSpread() {
 
 }
 
+/* COUNTER AND BUTTON STATES */
+
 function updateControls() {
 
-  const totalSpreads = Math.ceil(pages.length / 2);
+  const totalPages = pages.length;
 
-  const currentSpread = pages.length
-    ? Math.floor(currentPage / 2) + 1
-    : 0;
+  const firstPage =
+    currentSpread * pagesPerSpread + 1;
 
-  const label = `${currentSpread} / ${totalSpreads}`;
+  const secondPage =
+    firstPage + 1;
 
-  counter.textContent = label;
-  bottomCounter.textContent = label;
+  if (!totalPages) {
 
-  previousButtons.forEach(button => {
-    button.disabled = isLoading || currentPage === 0;
-  });
+    counter.textContent = "NO PAGES";
 
-  nextButtons.forEach(button => {
-    button.disabled =
-      isLoading || currentPage + 2 >= pages.length;
-  });
+  } else if (secondPage <= totalPages) {
+
+    counter.textContent =
+      "PAGES " +
+      firstPage +
+      "–" +
+      secondPage +
+      " / " +
+      totalPages;
+
+  } else {
+
+    counter.textContent =
+      "PAGE " +
+      firstPage +
+      " / " +
+      totalPages;
+
+  }
+
+  previousButton.disabled =
+    loading || currentSpread === 0;
+
+  nextButton.disabled =
+    loading ||
+    currentSpread >= Math.ceil(totalPages / pagesPerSpread) - 1;
 
 }
 
-function nextSpread() {
+/* NEXT */
+
+async function nextSpread() {
 
   if (
-    isLoading ||
     !authorized ||
-    currentPage + 2 >= pages.length
+    loading ||
+    currentSpread >= Math.ceil(pages.length / pagesPerSpread) - 1
   ) return;
 
-  currentPage += 2;
-  showSpread();
+  currentSpread++;
+
+  await showSpread();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
 }
 
-function previousSpread() {
+/* PREVIOUS */
+
+async function previousSpread() {
 
   if (
-    isLoading ||
     !authorized ||
-    currentPage === 0
+    loading ||
+    currentSpread === 0
   ) return;
 
-  currentPage = Math.max(0, currentPage - 2);
-  showSpread();
+  currentSpread--;
+
+  await showSpread();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
 }
 
-nextButtons.forEach(button =>
-  button.addEventListener("click", nextSpread)
-);
+nextButton.addEventListener("click", nextSpread);
 
-previousButtons.forEach(button =>
-  button.addEventListener("click", previousSpread)
-);
+previousButton.addEventListener("click", previousSpread);
 
-document.addEventListener("keydown", event => {
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", function(event) {
 
   if (!authorized) return;
 
@@ -707,12 +816,9 @@ document.addEventListener("keydown", event => {
 
 });
 
-client.auth.onAuthStateChange(() => {
+/* AUTH STATE */
 
-  /*
-    Schedule verification outside the auth callback.
-    This avoids blocking the Supabase auth lock.
-  */
+client.auth.onAuthStateChange(() => {
 
   setTimeout(verifyAccess, 0);
 
