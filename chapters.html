@@ -1,1 +1,380 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Individual Chapters — SK6 Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+:root{
+--black:#080808;
+--panel:#111111;
+--white:#f2f2ee;
+--green:#b7ff00;
+--red:#ff3535;
+--border:#292929;
+}
+
+body{
+margin:0;
+background:var(--black);
+color:var(--white);
+font-family:Arial,sans-serif;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+header{
+max-width:1200px;
+margin:auto;
+padding:25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+font-family:'Teko',sans-serif;
+font-size:48px;
+line-height:1;
+color:var(--green);
+font-weight:700;
+}
+
+.back{
+font-family:'Teko',sans-serif;
+font-size:23px;
+}
+
+.back:hover{
+color:var(--green);
+}
+
+main{
+max-width:1200px;
+margin:auto;
+padding:65px 25px 90px;
+}
+
+.eyebrow{
+color:var(--green);
+font-size:12px;
+letter-spacing:3px;
+font-weight:bold;
+}
+
+h1{
+font-family:'Teko',sans-serif;
+font-size:clamp(55px,10vw,110px);
+line-height:.85;
+margin:20px 0;
+font-weight:700;
+}
+
+.intro{
+max-width:600px;
+color:#aaa;
+line-height:1.6;
+margin-bottom:50px;
+}
+
+.chapters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,350px));
+gap:25px;
+}
+
+.chapter{
+border:1px solid var(--border);
+background:var(--panel);
+overflow:hidden;
+}
+
+.cover{
+display:block;
+width:100%;
+aspect-ratio:2/3;
+object-fit:cover;
+object-position:top;
+}
+
+.details{
+padding:24px;
+}
+
+.series{
+color:var(--green);
+font-size:12px;
+letter-spacing:2px;
+font-weight:bold;
+}
+
+h2{
+font-family:'Teko',sans-serif;
+font-size:43px;
+line-height:.95;
+margin:12px 0;
+}
+
+.description{
+color:#aaa;
+font-size:14px;
+line-height:1.6;
+}
+
+.price{
+font-family:'Teko',sans-serif;
+font-size:45px;
+margin-top:20px;
+}
+
+.payment-type{
+color:#888;
+font-size:11px;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+
+button{
+width:100%;
+border:0;
+padding:15px;
+background:var(--green);
+color:#080808;
+font-family:'Teko',sans-serif;
+font-size:25px;
+font-weight:700;
+cursor:pointer;
+}
+
+button:hover{
+background:white;
+}
+
+button:disabled{
+opacity:.5;
+cursor:wait;
+}
+
+.read-link{
+display:block;
+text-align:center;
+margin-top:15px;
+font-size:13px;
+color:#aaa;
+}
+
+.read-link:hover{
+color:var(--green);
+}
+
+#message{
+color:var(--green);
+font-size:14px;
+margin-top:15px;
+line-height:1.5;
+}
+
+footer{
+border-top:1px solid var(--border);
+padding:35px 25px;
+text-align:center;
+color:#777;
+font-size:12px;
+letter-spacing:2px;
+}
+
+@media(max-width:600px){
+main{
+padding-top:45px;
+}
+.chapters{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a class="logo" href="/">SK6.</a>
+
+<a class="back" href="/">← BACK TO COMICS</a>
+
+</header>
+
+<main>
+
+<div class="eyebrow">
+SK6 STUDIO // COMIC STORE
+</div>
+
+<h1>
+INDIVIDUAL<br>CHAPTERS.
+</h1>
+
+<p class="intro">
+No subscription. No commitment. Just the comics you want.
+
+Purchase individual chapters once and keep access to the chapters you own. An SK6 account is required to make purchases.
+</p>
+
+<div class="chapters">
+
+<article class="chapter">
+
+<img
+class="cover"
+src="images/freaky-chapter-03.jpg"
+alt="Freaky 1/2 Chapter 03 cover">
+
+<div class="details">
+
+<div class="series">
+FREAKY 1/2
+</div>
+
+<h2>
+CHAPTER 03
+</h2>
+
+<p class="description">
+Purchase this chapter individually and unlock permanent access through your SK6 Studio account.
+</p>
+
+<div class="price">
+US$10.99
+</div>
+
+<div class="payment-type">
+ONE-TIME PURCHASE
+</div>
+
+<button id="purchase">
+PURCHASE CHAPTER →
+</button>
+
+<a class="read-link" href="/freaky-1-2/volume-3/">
+Already own this chapter? Read here →
+</a>
+
+<div id="message"></div>
+
+</div>
+
+</article>
+
+</div>
+
+</main>
+
+<footer>
+NO RULES. JUST COMICS.
+</footer>
+
+<script>
+
+const SUPABASE_URL =
+"https://rampzwzrrntcgrkdzixw.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_ZFut58mTmkJto9CexcIVlw_ObwCcXE1";
+
+const client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const button = document.getElementById("purchase");
+const message = document.getElementById("message");
+
+button.addEventListener("click", async () => {
+
+button.disabled = true;
+message.textContent = "Preparing checkout...";
+
+try{
+
+const { data, error: authError } =
+await client.auth.getSession();
+
+if(authError){
+throw authError;
+}
+
+const session = data.session;
+
+if(!session){
+
+window.location.href =
+"/account.html?next=" +
+encodeURIComponent("/chapters.html");
+
+return;
+
+}
+
+const response = await fetch(
+SUPABASE_URL + "/functions/v1/create-checkout",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer " + session.access_token,
+"apikey":SUPABASE_KEY
+},
+body:JSON.stringify({
+product:"chapter03"
+})
+}
+);
+
+const result = await response.json();
+
+if(!response.ok){
+throw new Error(
+result.error || "Checkout could not be started."
+);
+}
+
+if(!result.url){
+throw new Error("Checkout URL was not returned.");
+}
+
+window.location.href = result.url;
+
+}catch(error){
+
+message.textContent =
+error.message || "Something went wrong. Please try again.";
+
+button.disabled = false;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
