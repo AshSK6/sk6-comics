@@ -94,27 +94,19 @@ h1 {
 }
 
 .plans {
-  max-width: 1100px;
+  max-width: 650px;
   margin: auto;
   padding: 20px 30px 90px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
 }
 
 .plan {
-  --accent: var(--pink);
+  --accent: var(--green);
   background: var(--panel);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
+  border: 1px solid var(--green);
+  border-top: 3px solid var(--green);
   padding: 40px;
   display: flex;
   flex-direction: column;
-}
-
-.plan.featured {
-  --accent: var(--green);
-  border-color: var(--green);
 }
 
 .plan-label {
@@ -125,7 +117,7 @@ h1 {
 
 .plan h2 {
   font-family: Teko, sans-serif;
-  font-size: 62px;
+  font-size: 75px;
   line-height: .9;
   margin: 25px 0 10px;
   text-transform: uppercase;
@@ -137,13 +129,12 @@ h1 {
 .plan-description {
   color: var(--muted);
   line-height: 1.6;
-  min-height: 65px;
 }
 
 .price {
   font-family: Teko, sans-serif;
-  font-size: 44px;
-  margin: 20px 0 5px;
+  font-size: 55px;
+  margin: 25px 0 5px;
   line-height: 1;
 }
 
@@ -156,8 +147,7 @@ h1 {
 .price-note {
   color: var(--muted);
   font-size: 11px;
-  min-height: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .features {
@@ -186,7 +176,7 @@ h1 {
   padding: 15px;
   text-align: center;
   font-family: Teko, sans-serif;
-  font-size: 27px;
+  font-size: 29px;
   line-height: 1;
   border: 1px solid var(--accent);
   cursor: pointer;
@@ -201,16 +191,6 @@ h1 {
 .button-primary:hover {
   background: white;
   border-color: white;
-}
-
-.button-outline {
-  color: var(--accent);
-  background: transparent;
-}
-
-.button-outline:hover {
-  background: var(--accent);
-  color: black;
 }
 
 button:disabled {
@@ -312,16 +292,20 @@ footer {
   header { padding: 20px 6%; }
   nav { gap: 15px; }
   nav a { font-size: 10px; }
+
   .hero { padding: 65px 20px 35px; }
+
   .plans {
-    grid-template-columns: 1fr;
     padding: 20px 20px 60px;
   }
+
   .plan { padding: 30px; }
+
   .account, .faq {
     margin-left: 20px;
     margin-right: 20px;
   }
+
   .account {
     flex-direction: column;
     align-items: flex-start;
@@ -334,6 +318,7 @@ footer {
 
 <header>
   <a href="/index.html" class="logo">SK6<span>.</span></a>
+
   <nav>
     <a href="/index.html">COMICS</a>
     <a href="/account.html">ACCOUNT</a>
@@ -342,81 +327,61 @@ footer {
 
 <section class="hero">
   <div class="tag">NO RULES. JUST COMICS.</div>
+
   <h1>SUPPORT<br>THE <span>CHAOS.</span></h1>
+
   <p>
     Independent comics. No compromises.
-    Choose how you want to read and support
+    Become an SK6 Studio member and support
     the worlds we're building.
   </p>
 </section>
 
 <section class="plans">
 
-  <article class="plan featured">
+  <article class="plan">
+
     <div class="plan-label">01 / MONTHLY MEMBERSHIP</div>
+
     <h2>ALL<br><span>ACCESS.</span></h2>
+
     <p class="plan-description">
-      Unlock the full SK6 Studio reading experience
-      with a monthly membership.
+      Unlock the SK6 Studio membership reading experience
+      with one monthly subscription.
     </p>
 
-    <div class="price" id="membershipPrice">
-      MX$100 <span>/ MONTH</span>
+    <div class="price">
+      US$5.99 <span>/ MONTH</span>
     </div>
-    <div class="price-note" id="membershipPriceNote">
-      Original price in Mexican pesos.
+
+    <div class="price-note">
+      Billed monthly. Secure payment through Stripe.
     </div>
 
     <ul class="features">
       <li>Access to all membership-locked chapters</li>
       <li>Read new releases included in membership</li>
       <li>Access while your membership is active</li>
-      <li>No need to purchase chapters separately</li>
+      <li>No need to purchase included chapters separately</li>
     </ul>
 
-    <button id="membershipButton" class="button button-primary" type="button">
+    <button
+      id="membershipButton"
+      class="button button-primary"
+      type="button">
       GET MEMBERSHIP
     </button>
 
     <div class="status" id="membershipStatus" role="status">
       SECURE CHECKOUT BY STRIPE
     </div>
-  </article>
 
-  <article class="plan">
-    <div class="plan-label">02 / INDIVIDUAL PURCHASE</div>
-    <h2>YOUR<br><span>COMICS.</span></h2>
-    <p class="plan-description">
-      Choose the stories you want to own access to,
-      without a monthly subscription.
-    </p>
-
-    <div class="price" id="chapterPrice">
-      MX$200 <span>/ CHAPTER</span>
-    </div>
-    <div class="price-note" id="chapterPriceNote">
-      Original price in Mexican pesos.
-    </div>
-
-    <ul class="features">
-      <li>Purchase Freaky 1/2 — Chapter 03</li>
-      <li>Keep access to purchased chapters</li>
-      <li>No monthly subscription required</li>
-      <li>Read through your SK6 account</li>
-    </ul>
-
-    <button id="chapterButton" class="button button-outline" type="button">
-      BUY CHAPTER 03
-    </button>
-
-    <div class="status" id="chapterStatus" role="status">
-      SECURE CHECKOUT BY STRIPE
-    </div>
   </article>
 
 </section>
 
 <section class="account">
+
   <div class="account-info">
     <strong>YOUR SK6 ACCOUNT</strong>
     <span id="accountStatus">Checking your account...</span>
@@ -425,35 +390,38 @@ footer {
   <a class="account-link" id="accountLink" href="/account.html">
     GO TO ACCOUNT →
   </a>
+
 </section>
 
 <section class="faq">
+
   <div class="tag">THE DETAILS</div>
+
   <h2>QUESTIONS<span style="color:var(--pink)">.</span></h2>
 
   <details>
-    <summary>What's the difference between membership and purchasing?</summary>
+    <summary>What does membership include?</summary>
     <p>
-      Membership gives you access to included chapters
-      while your subscription is active. Individual
-      purchases are intended to give you ongoing access
-      to the chapters you buy without a subscription.
+      Membership gives you access to all membership-locked
+      chapters and new releases included in the membership
+      while your subscription is active.
     </p>
   </details>
 
   <details>
     <summary>Do I need an account?</summary>
     <p>
-      Yes. Your access is linked to your SK6 Studio
-      account so you can read your unlocked comics
-      whenever you log in.
+      Yes. Your membership is connected to your SK6 Studio
+      account. You must log in to access membership content.
+      Free comics and chapters remain available to everyone
+      without an account or subscription.
     </p>
   </details>
 
   <details>
     <summary>What happens if I cancel my membership?</summary>
     <p>
-      Membership gives you access until the end of your
+      You keep membership access until the end of your
       paid membership period. After that, only chapters
       you have individually purchased remain available.
     </p>
@@ -469,13 +437,14 @@ footer {
   </details>
 
   <details>
-    <summary>Can I download the comics?</summary>
+    <summary>Can I purchase individual chapters?</summary>
     <p>
-      Purchases provide access through the SK6 Studio
-      online reader. They are not currently planned
-      as downloadable files.
+      Yes. Individual chapters can be purchased separately
+      without a membership. Prices vary depending on
+      the chapter and its length.
     </p>
   </details>
+
 </section>
 
 <footer>SK6 STUDIO © 2026</footer>
@@ -502,124 +471,51 @@ const accountLink =
 const membershipButton =
   document.getElementById("membershipButton");
 
-const chapterButton =
-  document.getElementById("chapterButton");
-
 const membershipStatus =
   document.getElementById("membershipStatus");
 
-const chapterStatus =
-  document.getElementById("chapterStatus");
-
-
-// LOCAL CURRENCY DISPLAY
-
-async function updateLocalPrices() {
-
-  const membershipPrice =
-    document.getElementById("membershipPrice");
-
-  const chapterPrice =
-    document.getElementById("chapterPrice");
-
-  const membershipNote =
-    document.getElementById("membershipPriceNote");
-
-  const chapterNote =
-    document.getElementById("chapterPriceNote");
-
-  try {
-
-    const locationResponse = await fetch(
-      "https://ipapi.co/json/"
-    );
-
-    if (!locationResponse.ok) {
-      throw new Error("Location lookup failed.");
-    }
-
-    const location = await locationResponse.json();
-    const currency = location.currency;
-
-    if (!currency || !/^[A-Z]{3}$/.test(currency)) {
-      throw new Error("Currency unavailable.");
-    }
-
-    if (currency === "MXN") {
-      return;
-    }
-
-    const rateResponse = await fetch(
-      "https://open.er-api.com/v6/latest/MXN"
-    );
-
-    if (!rateResponse.ok) {
-      throw new Error("Exchange rate lookup failed.");
-    }
-
-    const rateData = await rateResponse.json();
-
-    if (
-      rateData.result !== "success" ||
-      !rateData.rates ||
-      !rateData.rates[currency]
-    ) {
-      throw new Error("Exchange rate unavailable.");
-    }
-
-    const rate = rateData.rates[currency];
-
-    const formatPrice = (amount) => {
-      return new Intl.NumberFormat(
-        navigator.language || "en",
-        {
-          style: "currency",
-          currency: currency,
-          maximumFractionDigits: 2
-        }
-      ).format(amount * rate);
-    };
-
-    membershipPrice.textContent =
-      formatPrice(100) + " ";
-
-    const membershipPeriod =
-      document.createElement("span");
-
-    membershipPeriod.textContent = "/ MONTH";
-    membershipPrice.appendChild(membershipPeriod);
-
-    chapterPrice.textContent =
-      formatPrice(200) + " ";
-
-    const chapterLabel =
-      document.createElement("span");
-
-    chapterLabel.textContent = "/ CHAPTER";
-    chapterPrice.appendChild(chapterLabel);
-
-    membershipNote.textContent =
-      "Approximate local currency. Final price at checkout.";
-
-    chapterNote.textContent =
-      "Approximate local currency. Final price at checkout.";
-
-  } catch (error) {
-
-    console.warn(
-      "Local currency display unavailable:",
-      error
-    );
-
-    // Keep the original MXN prices if lookup fails.
-
-  }
-}
-
-updateLocalPrices();
-
 
 // ACCOUNT STATUS
+
+async function updateAccountStatus() {
+
+  const {
+    data: { session },
+    error
+  } = await client.auth.getSession();
+
+  if (error) {
+    accountStatus.textContent =
+      "Unable to check account status.";
+    return;
+  }
+
+  if (session) {
+
+    accountStatus.textContent =
+      session.user.email;
+
+    accountLink.textContent =
+      "MANAGE ACCOUNT →";
+
+  } else {
+
+    accountStatus.textContent =
+      "You are currently browsing as a guest.";
+
+    accountLink.textContent =
+      "LOG IN / REGISTER →";
+
+  }
+
+  accountLink.href = "/account.html";
+}
+
+
+updateAccountStatus();
+
+
+// KEEP ACCOUNT STATUS UPDATED
 
 client.auth.onAuthStateChange(
   (event, session) => {
@@ -648,20 +544,17 @@ client.auth.onAuthStateChange(
 );
 
 
-// STRIPE CHECKOUT
+// MEMBERSHIP CHECKOUT ONLY
 
-async function startCheckout(
-  product,
-  button,
-  statusElement
-) {
+async function startMembershipCheckout() {
 
-  button.disabled = true;
-  button.textContent = "LOADING...";
+  membershipButton.disabled = true;
 
-  statusElement.classList.remove("error");
+  membershipButton.textContent = "LOADING...";
 
-  statusElement.textContent =
+  membershipStatus.classList.remove("error");
+
+  membershipStatus.textContent =
     "CONNECTING TO SECURE CHECKOUT...";
 
   try {
@@ -676,7 +569,9 @@ async function startCheckout(
     }
 
     if (!session) {
+
       window.location.href = "/account.html";
+
       return;
     }
 
@@ -684,7 +579,9 @@ async function startCheckout(
       await client.functions.invoke(
         "create-checkout",
         {
-          body: { product }
+          body: {
+            product: "membership"
+          }
         }
       );
 
@@ -695,8 +592,11 @@ async function startCheckout(
       if (error.context instanceof Response) {
 
         try {
+
           const result = await error.context.json();
+
           message = result.error || message;
+
         } catch (_) {}
 
       }
@@ -705,49 +605,37 @@ async function startCheckout(
     }
 
     if (!data || !data.url) {
+
       throw new Error(
         "Stripe checkout URL was not returned."
       );
+
     }
 
     window.location.href = data.url;
 
   } catch (error) {
 
-    console.error("Checkout error:", error);
+    console.error("Membership checkout error:", error);
 
-    statusElement.classList.add("error");
+    membershipStatus.classList.add("error");
 
-    statusElement.textContent =
+    membershipStatus.textContent =
       error.message || "CHECKOUT FAILED. PLEASE TRY AGAIN.";
 
-    button.disabled = false;
+    membershipButton.disabled = false;
 
-    button.textContent =
-      product === "membership"
-        ? "GET MEMBERSHIP"
-        : "BUY CHAPTER 03";
+    membershipButton.textContent =
+      "GET MEMBERSHIP";
 
   }
+
 }
 
 
 membershipButton.addEventListener(
   "click",
-  () => startCheckout(
-    "membership",
-    membershipButton,
-    membershipStatus
-  )
-);
-
-chapterButton.addEventListener(
-  "click",
-  () => startCheckout(
-    "chapter03",
-    chapterButton,
-    chapterStatus
-  )
+  startMembershipCheckout
 );
 
 </script>
