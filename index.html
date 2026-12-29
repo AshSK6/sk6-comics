@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,7 +23,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -53,8 +53,6 @@ body {
   overflow-x: hidden;
 }
 
-/* BACKGROUND */
-
 body::before {
   content: "SK6  SK6  SK6  SK6  SK6";
   position: fixed;
@@ -84,8 +82,6 @@ body::after {
   pointer-events: none;
   z-index: 0;
 }
-
-/* PAGE */
 
 .page {
   max-width: 1250px;
@@ -132,8 +128,6 @@ nav {
 .nav-links a:hover {
   color: var(--green);
 }
-
-/* NEW ACCOUNT BUTTON */
 
 .nav-links .account-link {
   color: var(--green);
@@ -277,6 +271,159 @@ header:hover .character-vice {
   transform: rotate(-2deg);
 }
 
+/* HOW TO READ SK6 */
+
+.how-it-works {
+  margin: 0 0 100px;
+  padding: 35px 0 40px;
+  border-top: 3px solid var(--green);
+  border-bottom: 3px solid var(--white);
+}
+
+.how-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.how-heading h2 {
+  margin: 0;
+  font-size: clamp(45px,9vw,85px);
+  line-height: .8;
+  letter-spacing: -5px;
+  text-transform: uppercase;
+}
+
+.how-label {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.reading-options {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.reading-option {
+  position: relative;
+  padding: 25px 22px;
+  min-height: 245px;
+  border: 2px solid var(--white);
+  background: rgba(255,255,255,.035);
+  transition: transform .2s, border-color .2s;
+}
+
+.reading-option:hover {
+  transform: translateY(-7px);
+  border-color: var(--green);
+}
+
+.reading-number {
+  color: var(--green);
+  font-family: "Teko", sans-serif;
+  font-size: 48px;
+  line-height: .8;
+  font-weight: 700;
+}
+
+.reading-option h3 {
+  margin: 22px 0 12px;
+  font-size: 25px;
+  line-height: .95;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.reading-option p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: rgba(242,242,238,.75);
+}
+
+.reading-price {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 7px 10px;
+  background: var(--green);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.reading-option.free .reading-number {
+  color: var(--white);
+}
+
+.reading-option.membership {
+  border-color: var(--green);
+}
+
+.reading-option.individual .reading-number {
+  color: var(--blue);
+}
+
+.reading-note {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: rgba(242,242,238,.65);
+}
+
+.reading-note strong {
+  color: var(--green);
+}
+
+.reading-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.reading-button {
+  display: inline-block;
+  padding: 12px 18px;
+  background: var(--green);
+  color: var(--black);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+
+.reading-button:hover {
+  background: var(--white);
+}
+
+.reading-button.secondary {
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--white);
+}
+
+.reading-button.secondary:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
 /* SECTION */
 
 .section-heading {
@@ -338,8 +485,6 @@ header:hover .character-vice {
   box-shadow: 15px 15px 0 var(--green);
 }
 
-/* 9MM */
-
 .comic-9mm:hover {
   box-shadow: 15px 15px 0 var(--red);
 }
@@ -348,8 +493,6 @@ header:hover .character-vice {
   background: var(--red);
   color: var(--white);
 }
-
-/* FREAKY */
 
 .comic-freaky:hover {
   box-shadow: 15px 15px 0 var(--blue);
@@ -360,8 +503,6 @@ header:hover .character-vice {
   color: var(--black);
 }
 
-/* INDOCILIS */
-
 .comic-indocilis:hover {
   box-shadow: 15px 15px 0 var(--purple);
 }
@@ -370,8 +511,6 @@ header:hover .character-vice {
   background: var(--purple);
   color: var(--white);
 }
-
-/* HERITAGE */
 
 .comic-heritage {
   box-shadow: 10px 10px 0 var(--green);
@@ -752,6 +891,29 @@ footer {
     margin-top: 30px;
   }
 
+  .how-it-works {
+    margin-bottom: 75px;
+  }
+
+  .how-heading {
+    display: block;
+  }
+
+  .how-label {
+    display: block;
+    margin-top: 15px;
+  }
+
+  .reading-options {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .reading-option {
+    min-height: auto;
+    padding: 22px;
+  }
+
   .comics {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -785,6 +947,7 @@ footer {
     grid-template-columns: 1fr;
     gap: 15px;
   }
+
 }
 
 </style>
@@ -803,13 +966,12 @@ footer {
 
 <div class="nav-links">
 
+<a href="#how-it-works">How To Read</a>
 <a href="#comics">Comics</a>
 <a href="#latest">Latest News</a>
 <a href="about/">About</a>
 <a href="#support">Support Us</a>
 <a href="contact/">Contact Us</a>
-
-<!-- NEW LOGIN / ACCOUNT BUTTON -->
 
 <a
   class="account-link"
@@ -851,9 +1013,107 @@ Comics <span>/</span> Art <span>/</span> Chaos
 
 </header>
 
+<main>
+
+<!-- HOW TO READ SK6 -->
+
+<section class="how-it-works" id="how-it-works">
+
+<div class="how-heading">
+
+<h2>How To Read SK6</h2>
+
+<div class="how-label">
+SK6 // ACCESS // EXPLAINED
+</div>
+
+</div>
+
+<div class="reading-options">
+
+<!-- FREE READING -->
+
+<div class="reading-option free">
+
+<div class="reading-number">01</div>
+
+<h3>Free To Read</h3>
+
+<p>
+Some comics and chapters are free for everyone.
+Create an account and start exploring.
+No subscription required.
+</p>
+
+<div class="reading-price">
+FREE ACCESS
+</div>
+
+</div>
+
+<!-- MEMBERSHIP -->
+
+<div class="reading-option membership">
+
+<div class="reading-number">02</div>
+
+<h3>Become A Member</h3>
+
+<p>
+Get access to members-only comics with an SK6 membership.
+One subscription. More chaos.
+</p>
+
+<div class="reading-price">
+MX$100 / MONTH
+</div>
+
+</div>
+
+<!-- INDIVIDUAL PURCHASES -->
+
+<div class="reading-option individual">
+
+<div class="reading-number">03</div>
+
+<h3>Buy Individual Chapters</h3>
+
+<p>
+Want a specific chapter without subscribing?
+Purchase individual chapters and keep access to the ones you own.
+</p>
+
+<div class="reading-price">
+MX$200 / CHAPTER
+</div>
+
+</div>
+
+</div>
+
+<p class="reading-note">
+<strong>YOUR ACCOUNT. YOUR COMICS. YOUR RULES.</strong><br>
+Access varies by comic and chapter. Each reader will indicate whether content is free, members-only, or available for individual purchase.
+Prices shown are in MXN. Your checkout may display a supported local currency.
+</p>
+
+<div class="reading-actions">
+
+<a class="reading-button" href="membership.html">
+EXPLORE MEMBERSHIP →
+</a>
+
+<a class="reading-button secondary" href="account.html">
+CREATE AN ACCOUNT →
+</a>
+
+</div>
+
+</section>
+
 <!-- COMICS -->
 
-<main id="comics">
+<section id="comics">
 
 <div class="section-heading">
 
@@ -1005,6 +1265,8 @@ A one-shot about finding your purpose in life.
 
 </div>
 
+</section>
+
 <!-- LATEST -->
 
 <section class="latest" id="latest">
@@ -1154,9 +1416,7 @@ Comics / Art / Chaos
 
 </div>
 
-<!-- ========================= -->
 <!-- SUPABASE ACCOUNT DETECTION -->
-<!-- ========================= -->
 
 <script>
 
