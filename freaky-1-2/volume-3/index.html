@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +7,13 @@
 
 <title>Freaky 1/2 — Chapter 03 — SK6</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 :root {
   --black: #080808;
@@ -18,205 +21,247 @@
   --blue: #5ecbff;
   --green: #b7ff00;
   --pink: #ff2d95;
+  --gray: #999;
 }
 
-html, body {
+html {
+  background: var(--black);
+}
+
+body {
   margin: 0;
-  width: 100%;
-  min-height: 100%;
   background: var(--black);
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-body { overflow-x: hidden; }
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
 
 .topbar {
-  width: 100%;
-  padding: 15px 20px;
+  min-height: 65px;
+  padding: 14px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  border-bottom: 2px solid var(--white);
-  position: sticky;
-  top: 0;
-  background: var(--black);
-  z-index: 100;
+  gap: 12px;
+  border-bottom: 1px solid #242424;
+}
+
+.topbar a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 .logo {
-  color: var(--blue);
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: 4px;
+  font-size: 30px !important;
+  font-weight: 900 !important;
+  letter-spacing: -2px !important;
+}
+
+.logo span {
+  color: var(--green);
 }
 
 .chapter-title {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-transform: uppercase;
   text-align: center;
+  padding: 35px 15px 20px;
 }
 
-.back {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 10px;
+.chapter-title h1 {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 65px);
   font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.chapter-title p {
+  margin: 8px 0 0;
+  color: var(--blue);
+  font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.back:hover { color: var(--blue); }
-
-.access {
-  min-height: 70vh;
+#access-screen {
+  min-height: 55vh;
+  padding: 45px 20px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 40px 20px;
 }
 
-.access h1 {
-  color: var(--blue);
-  font-size: clamp(24px, 5vw, 45px);
-  font-weight: 900;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+.access-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 24px;
+  border: 1px solid #292929;
+  background: #101010;
 }
 
-.access p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.7;
-  max-width: 500px;
+.access-box h2 {
+  margin: 0 0 15px;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.access-box p {
+  color: var(--gray);
+  line-height: 1.6;
 }
 
 .access-actions {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 25px;
 }
 
-.access-button {
+.access-actions a,
+.access-actions button {
   display: block;
-  min-width: 230px;
-  padding: 15px 25px;
+  padding: 14px 18px;
+  border: 1px solid var(--blue);
+  background: transparent;
+  color: var(--blue);
   text-decoration: none;
-  text-align: center;
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: 11px;
-  transition: 0.2s ease;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.access-button:hover {
-  background: var(--white);
-  color: var(--black);
-}
-
-.unlock-button {
-  background: var(--pink);
-  color: var(--black);
-}
-
-.login-button {
-  border: 2px solid var(--white);
-  color: var(--white);
-}
-
-.refresh-button {
+.access-actions a:first-child {
   background: var(--blue);
   color: var(--black);
 }
 
-.hidden { display: none !important; }
-
-.reader {
-  width: 100%;
-  max-width: 1500px;
+#reader {
+  display: none;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 30px 20px 100px;
+  padding: 0 12px 35px;
+}
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.reader-controls button {
+  min-width: 100px;
+  padding: 12px 18px;
+  border: 1px solid #333;
+  background: #141414;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reader-controls button:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.reader-controls button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+#page-counter {
+  min-width: 95px;
+  text-align: center;
+  color: var(--gray);
+  font-size: 12px;
 }
 
 .spread {
   display: flex;
   flex-direction: row;
-  justify-content: center;
   align-items: flex-start;
-  gap: 12px;
-  direction: ltr;
+  justify-content: center;
+  width: 100%;
+  min-height: 40vh;
+  background: #050505;
 }
 
 .page {
-  width: 50%;
-  max-width: 700px;
-  height: auto;
   display: block;
-  object-fit: contain;
+  width: 50%;
+  height: auto;
+  min-width: 0;
+  user-select: none;
 }
 
-.page:only-child { width: 100%; }
+.page:only-child {
+  width: 50%;
+}
 
-.controls {
+.reader-message {
   width: 100%;
-  max-width: 900px;
-  margin: 35px auto 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.control {
-  border: none;
-  background: var(--blue);
-  color: var(--black);
-  padding: 12px 18px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  cursor: pointer;
-}
-
-.control:hover { background: var(--white); }
-
-.control:disabled {
-  opacity: .25;
-  cursor: default;
-}
-
-.previous { order: 2; }
-.next { order: 1; }
-
-.counter {
+  padding: 70px 15px;
   text-align: center;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  color: var(--blue);
-  margin-top: 18px;
+  color: var(--gray);
 }
 
-@media (max-width: 800px) {
-  .reader { padding: 15px 8px 80px; }
-  .spread { gap: 4px; }
+.reader-footer {
+  margin-top: 30px;
+  text-align: center;
+}
 
-  .control {
-    padding: 11px 12px;
-    font-size: 9px;
+.reader-footer a {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+  .topbar {
+    padding: 12px;
   }
 
-  .chapter-title {
-    font-size: 9px;
-    letter-spacing: 1px;
+  .topbar a {
+    font-size: 10px;
   }
+
+  .logo {
+    font-size: 26px !important;
+  }
+
+  #reader {
+    padding: 0 3px 25px;
+  }
+
+  .reader-controls {
+    gap: 6px;
+  }
+
+  .reader-controls button {
+    min-width: 78px;
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+
+  #page-counter {
+    min-width: 75px;
+    font-size: 11px;
+  }
+
+  .page:only-child {
+    width: 100%;
+  }
+
 }
 
 </style>
@@ -224,499 +269,433 @@ body { overflow-x: hidden; }
 
 <body>
 
-<div class="topbar">
-  <a class="logo" href="/freaky-1-2/">SK6</a>
+<header class="topbar">
+  <a class="logo" href="/">SK6<span>.</span></a>
+  <a href="/freaky-1-2/">BACK TO FREAKY</a>
+  <a href="/account.html">ACCOUNT</a>
+</header>
 
-  <div class="chapter-title">
-    FREAKY 1/2 // CHAPTER 03
-  </div>
-
-  <a class="back" href="/freaky-1-2/">
-    Chapters
-  </a>
+<div class="chapter-title">
+  <h1>FREAKY 1/2</h1>
+  <p>Chapter 03</p>
 </div>
 
-<!-- ACCESS SCREEN -->
-
-<div class="access" id="access">
-
-  <h1 id="accessTitle">LOADING CHAPTER...</h1>
-
-  <p id="accessText">
-    Restoring your account session.
-  </p>
-
-  <div class="access-actions hidden" id="accessActions">
-
-    <a
-      class="access-button unlock-button hidden"
-      id="unlockButton"
-      href="/membership.html"
-    >
-      UNLOCK THIS CHAPTER
-    </a>
-
-    <a
-      class="access-button login-button hidden"
-      id="loginButton"
-      href="/account.html"
-    >
-      LOG IN
-    </a>
-
-    <a
-      class="access-button refresh-button hidden"
-      id="refreshButton"
-      href="#"
-    >
-      REFRESH PAGE
-    </a>
-
+<section id="access-screen">
+  <div class="access-box">
+    <h2>CHECKING ACCESS...</h2>
+    <p>Please wait while we verify your reader account.</p>
   </div>
-</div>
+</section>
 
-<!-- COMIC READER -->
+<main id="reader">
 
-<main class="reader hidden" id="reader">
+  <div class="reader-controls">
+    <button class="previous-button">← PREVIOUS</button>
+    <span id="page-counter">0 / 0</span>
+    <button class="next-button">NEXT →</button>
+  </div>
 
   <div class="spread" id="spread"></div>
 
-  <div class="controls">
-    <button class="control next" id="nextButton">
-      ← NEXT
-    </button>
-
-    <button class="control previous" id="previousButton">
-      PREVIOUS →
-    </button>
+  <div class="reader-controls">
+    <button class="previous-button">← PREVIOUS</button>
+    <span class="bottom-counter">0 / 0</span>
+    <button class="next-button">NEXT →</button>
   </div>
 
-  <div class="counter" id="counter"></div>
+  <div class="reader-footer">
+    <a href="/freaky-1-2/">BACK TO FREAKY 1/2</a>
+  </div>
 
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 
-/* =================================
-   SUPABASE SETTINGS
-================================= */
-
 const SUPABASE_URL =
-  "https://beauzvissrurjxkewkex.supabase.co";
+  "https://rampzwzrrntcgrkdzixw.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
+  "sb_publishable_ZFut58mTmkJto9CexcIVlw_ObwCcXE1";
+
+const BUCKET = "comic-pages";
+const FOLDER = "freaky/chapter-3";
+
+const CHAPTER_URL = "/freaky-1-2/volume-3/";
+const ACCOUNT_URL = "/account.html";
+const MEMBERSHIP_URL = "/membership.html";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-/* =================================
-   COMIC SETTINGS
-================================= */
+const accessScreen = document.getElementById("access-screen");
+const reader = document.getElementById("reader");
+const spread = document.getElementById("spread");
+const counter = document.getElementById("page-counter");
+const bottomCounter = document.querySelector(".bottom-counter");
+const previousButtons = document.querySelectorAll(".previous-button");
+const nextButtons = document.querySelectorAll(".next-button");
 
-const BUCKET = "comic-pages";
-const FOLDER = "freaky/chapter-3";
-
-const ACCOUNT_URL = "/account.html";
-const MEMBERSHIP_URL = "/membership.html";
-const CHAPTER_URL = "/freaky-1-2/volume-3/";
-
-let pages = [];
-let currentSpread = 0;
-let isLoading = false;
 let authorized = false;
+let pages = [];
+let currentPage = 0;
+let isLoading = false;
 let authGeneration = 0;
+let renderGeneration = 0;
 
-/* =================================
-   ELEMENTS
-================================= */
-
-const $ = id => document.getElementById(id);
-
-const spread = $("spread");
-const counter = $("counter");
-const nextButton = $("nextButton");
-const previousButton = $("previousButton");
-const access = $("access");
-const reader = $("reader");
-const accessTitle = $("accessTitle");
-const accessText = $("accessText");
-const accessActions = $("accessActions");
-const unlockButton = $("unlockButton");
-const loginButton = $("loginButton");
-const refreshButton = $("refreshButton");
-
-/* =================================
-   ACCESS SCREEN
-================================= */
-
-function showAccess(title, message, options = {}) {
+function showAccess(title, message, type = "loading") {
 
   authorized = false;
+  renderGeneration++;
 
-  access.classList.remove("hidden");
-  reader.classList.add("hidden");
+  reader.style.display = "none";
+  accessScreen.style.display = "flex";
 
-  spread.replaceChildren();
-  pages = [];
-  counter.textContent = "";
+  const box = document.createElement("div");
+  box.className = "access-box";
 
-  accessTitle.textContent = title;
-  accessText.textContent = message;
+  const heading = document.createElement("h2");
+  heading.textContent = title;
 
-  unlockButton.classList.add("hidden");
-  loginButton.classList.add("hidden");
-  refreshButton.classList.add("hidden");
-  accessActions.classList.add("hidden");
+  const paragraph = document.createElement("p");
+  paragraph.textContent = message;
 
-  if (options.unlock) {
-    unlockButton.href = MEMBERSHIP_URL;
-    unlockButton.classList.remove("hidden");
+  box.append(heading, paragraph);
+
+  if (type === "login") {
+
+    const actions = document.createElement("div");
+    actions.className = "access-actions";
+
+    const login = document.createElement("a");
+    login.href =
+      ACCOUNT_URL + "?redirect=" + encodeURIComponent(CHAPTER_URL);
+    login.textContent = "LOG IN / CREATE ACCOUNT";
+
+    const membership = document.createElement("a");
+    membership.href = MEMBERSHIP_URL;
+    membership.textContent = "VIEW MEMBERSHIP";
+
+    actions.append(login, membership);
+    box.append(actions);
+
   }
 
-  if (options.login) {
-    loginButton.href =
-      ACCOUNT_URL +
-      "?next=" +
-      encodeURIComponent(CHAPTER_URL);
+  if (type === "locked") {
 
-    loginButton.classList.remove("hidden");
+    const actions = document.createElement("div");
+    actions.className = "access-actions";
+
+    const unlock = document.createElement("a");
+    unlock.href = MEMBERSHIP_URL;
+    unlock.textContent = "UNLOCK CHAPTER";
+
+    const account = document.createElement("a");
+    account.href = ACCOUNT_URL;
+    account.textContent = "MY ACCOUNT";
+
+    actions.append(unlock, account);
+    box.append(actions);
+
   }
 
-  if (options.refresh) {
-    refreshButton.href = CHAPTER_URL;
-    refreshButton.classList.remove("hidden");
+  if (type === "error") {
+
+    const actions = document.createElement("div");
+    actions.className = "access-actions";
+
+    const retry = document.createElement("button");
+    retry.textContent = "TRY AGAIN";
+    retry.onclick = verifyAccess;
+
+    actions.append(retry);
+    box.append(actions);
+
   }
 
-  if (
-    options.unlock ||
-    options.login ||
-    options.refresh
-  ) {
-    accessActions.classList.remove("hidden");
-  }
+  accessScreen.replaceChildren(box);
+
 }
 
-/* =================================
-   VERIFY MEMBERSHIP OR PURCHASE
-================================= */
-
-async function verifyAccess(session) {
+async function verifyAccess() {
 
   const generation = ++authGeneration;
 
-  authorized = false;
-
-  if (!session) {
-
-    showAccess(
-      "CHAPTER LOCKED",
-      "Log in to your SK6 Studio account or unlock Chapter 03 to continue reading.",
-      {
-        unlock: true,
-        login: true
-      }
-    );
-
-    return;
-  }
+  pages = [];
+  currentPage = 0;
+  isLoading = false;
 
   showAccess(
-    "CHECKING YOUR ACCESS...",
-    "Verifying your membership or chapter purchase."
+    "CHECKING ACCESS...",
+    "Please wait while we verify your reader account."
   );
 
   try {
 
-    const {
-      data: userData,
-      error: userError
-    } = await client.auth.getUser();
+    const { data: sessionData, error: sessionError } =
+      await client.auth.getSession();
 
     if (generation !== authGeneration) return;
 
-    if (userError) throw userError;
+    if (sessionError) throw sessionError;
 
-    if (!userData.user) {
+    if (!sessionData.session) {
 
       showAccess(
-        "CHAPTER LOCKED",
-        "Please log in to your SK6 Studio account.",
-        {
-          unlock: true,
-          login: true
-        }
+        "MEMBERS ONLY",
+        "Log in to your SK6 Studio account to read Chapter 03.",
+        "login"
       );
 
       return;
+
     }
 
-    /* Secure database access check */
-
-    const {
-      data: hasAccess,
-      error: accessError
-    } = await client.rpc(
-      "can_read_chapter_03"
-    );
+    const { data: allowed, error: accessError } =
+      await client.rpc("can_read_chapter_03");
 
     if (generation !== authGeneration) return;
 
     if (accessError) throw accessError;
 
-    if (hasAccess !== true) {
+    if (allowed !== true) {
 
       showAccess(
-        "CHAPTER LOCKED",
-        "This chapter is locked. Unlock it with an SK6 Studio membership or purchase Chapter 03 individually.",
-        {
-          unlock: true
-        }
+        "CHAPTER 03 IS LOCKED",
+        "Purchase this chapter or subscribe to SK6 Studio to unlock it.",
+        "locked"
       );
 
       return;
+
     }
 
-    await loadChapter(generation);
+    authorized = true;
+
+    accessScreen.style.display = "none";
+    reader.style.display = "block";
+
+    await loadPages(generation);
 
   } catch (error) {
 
     if (generation !== authGeneration) return;
 
-    console.error("SK6 access error:", error);
+    console.error("Access verification error:", error);
 
     showAccess(
-      "UNABLE TO VERIFY ACCESS",
-      "We could not verify your account. Please refresh and try again.",
-      {
-        refresh: true
-      }
+      "SOMETHING WENT WRONG",
+      "We could not verify your access. Please try again.",
+      "error"
     );
+
   }
+
 }
 
-/* =================================
-   LOAD PRIVATE COMIC FILES
-================================= */
+async function loadPages(generation) {
 
-async function loadChapter(generation) {
+  try {
 
-  const { data, error } = await client.storage
-    .from(BUCKET)
-    .list(FOLDER, { limit: 1000 });
+    const { data, error } = await client.storage
+      .from(BUCKET)
+      .list(FOLDER, {
+        limit: 1000
+      });
 
-  if (generation !== authGeneration) return;
+    if (generation !== authGeneration) return;
 
-  if (error) throw error;
+    if (error) throw error;
 
-  pages = data
-    .filter(file =>
-      /\.jpeg$/i.test(file.name)
-    )
-    .map(file => file.name)
-    .sort((a, b) =>
-      a.localeCompare(
-        b,
-        undefined,
-        { numeric: true }
+    pages = (data || [])
+      .filter(file =>
+        /\.(jpg|jpeg|png|webp)$/i.test(file.name)
       )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, {
+          numeric: true,
+          sensitivity: "base"
+        })
+      )
+      .map(file => file.name);
+
+    if (!pages.length) {
+
+      spread.innerHTML =
+        '<div class="reader-message">No chapter pages found.</div>';
+
+      updateControls();
+
+      return;
+
+    }
+
+    await showSpread();
+
+  } catch (error) {
+
+    console.error("Page loading error:", error);
+
+    showAccess(
+      "COULD NOT LOAD CHAPTER",
+      "Your access could not be verified for these pages.",
+      "error"
     );
 
-  if (!pages.length) {
-    throw new Error("No comic pages found.");
   }
 
-  currentSpread = 0;
-  authorized = true;
-
-  await showSpread(generation, true);
 }
 
-/* =================================
-   TEMPORARY SIGNED IMAGE LINKS
-================================= */
-
-async function getPageURL(filename) {
+async function signedPage(filename) {
 
   const { data, error } = await client.storage
     .from(BUCKET)
     .createSignedUrl(
-      FOLDER + "/" + filename,
+      `${FOLDER}/${filename}`,
       600
     );
 
   if (error) throw error;
 
   return data.signedUrl;
+
 }
 
-/* =================================
-   RIGHT-TO-LEFT MANGA READER
-================================= */
+async function showSpread() {
 
-async function showSpread(
-  generation = authGeneration,
-  initial = false
-) {
+  if (!authorized || isLoading || !pages.length) return;
 
-  if (!authorized || isLoading) return;
+  const generation = ++renderGeneration;
 
   isLoading = true;
 
-  nextButton.disabled = true;
-  previousButton.disabled = true;
-
-  const firstIndex = currentSpread * 2;
-  const secondIndex = firstIndex + 1;
+  previousButtons.forEach(button => button.disabled = true);
+  nextButtons.forEach(button => button.disabled = true);
 
   try {
 
-    const urls = await Promise.all([
+    const filenames = pages.slice(
+      currentPage,
+      currentPage + 2
+    );
 
-      pages[firstIndex]
-        ? getPageURL(pages[firstIndex])
-        : Promise.resolve(null),
-
-      pages[secondIndex]
-        ? getPageURL(pages[secondIndex])
-        : Promise.resolve(null)
-
-    ]);
+    const urls = await Promise.all(
+      filenames.map(signedPage)
+    );
 
     if (
-      generation !== authGeneration ||
+      generation !== renderGeneration ||
       !authorized
     ) return;
 
-    spread.replaceChildren();
+    const images = urls.map((url, index) => {
 
-    // Second page appears on the left.
+      const image = document.createElement("img");
 
-    if (urls[1]) {
+      image.className = "page";
+      image.alt = `Freaky Chapter 03 — Page ${currentPage + index + 1}`;
+      image.src = url;
+      image.draggable = false;
+      image.decoding = "async";
 
-      const leftPage = document.createElement("img");
+      return image;
 
-      leftPage.className = "page";
-      leftPage.src = urls[1];
-      leftPage.alt =
-        "Freaky Page " + (secondIndex + 1);
+    });
 
-      spread.appendChild(leftPage);
-    }
+    /*
+      Manga reading direction:
+      first page on the right,
+      second page on the left.
+    */
 
-    // First page appears on the right.
+    spread.replaceChildren(...images.reverse());
 
-    if (urls[0]) {
-
-      const rightPage = document.createElement("img");
-
-      rightPage.className = "page";
-      rightPage.src = urls[0];
-      rightPage.alt =
-        "Freaky Page " + (firstIndex + 1);
-
-      spread.appendChild(rightPage);
-    }
-
-    const firstPage = firstIndex + 1;
-
-    const lastPage = Math.min(
-      secondIndex + 1,
-      pages.length
-    );
-
-    counter.textContent =
-      firstPage === lastPage
-        ? "PAGE " + firstPage + " / " + pages.length
-        : "PAGES " + firstPage + "–" +
-          lastPage + " / " + pages.length;
-
-    previousButton.disabled =
-      currentSpread === 0;
-
-    nextButton.disabled =
-      secondIndex >= pages.length - 1;
-
-    if (initial) {
-
-      access.classList.add("hidden");
-      reader.classList.remove("hidden");
-    }
+    updateControls();
 
   } catch (error) {
 
-    console.error("SK6 page error:", error);
+    if (generation !== renderGeneration) return;
 
-    if (generation === authGeneration) {
+    console.error("Signed URL error:", error);
 
-      showAccess(
-        "UNABLE TO LOAD PAGES",
-        "There was a problem loading the comic. Please try again.",
-        {
-          refresh: true
-        }
-      );
-    }
+    spread.innerHTML =
+      '<div class="reader-message">Could not load these pages. Please try again.</div>';
 
   } finally {
 
-    isLoading = false;
+    if (generation === renderGeneration) {
+
+      isLoading = false;
+      updateControls();
+
+    }
+
   }
+
 }
 
-/* =================================
-   NAVIGATION
-================================= */
+function updateControls() {
 
-async function nextSpread() {
+  const totalSpreads = Math.ceil(pages.length / 2);
 
-  if (!authorized || isLoading) return;
+  const currentSpread = pages.length
+    ? Math.floor(currentPage / 2) + 1
+    : 0;
+
+  const label = `${currentSpread} / ${totalSpreads}`;
+
+  counter.textContent = label;
+  bottomCounter.textContent = label;
+
+  previousButtons.forEach(button => {
+    button.disabled = isLoading || currentPage === 0;
+  });
+
+  nextButtons.forEach(button => {
+    button.disabled =
+      isLoading || currentPage + 2 >= pages.length;
+  });
+
+}
+
+function nextSpread() {
 
   if (
-    currentSpread <
-    Math.ceil(pages.length / 2) - 1
-  ) {
+    isLoading ||
+    !authorized ||
+    currentPage + 2 >= pages.length
+  ) return;
 
-    currentSpread++;
+  currentPage += 2;
+  showSpread();
 
-    await showSpread();
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
 }
 
-async function previousSpread() {
+function previousSpread() {
 
-  if (!authorized || isLoading) return;
+  if (
+    isLoading ||
+    !authorized ||
+    currentPage === 0
+  ) return;
 
-  if (currentSpread > 0) {
+  currentPage = Math.max(0, currentPage - 2);
+  showSpread();
 
-    currentSpread--;
-
-    await showSpread();
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
 }
 
-nextButton.addEventListener("click", nextSpread);
+nextButtons.forEach(button =>
+  button.addEventListener("click", nextSpread)
+);
 
-previousButton.addEventListener(
-  "click",
-  previousSpread
+previousButtons.forEach(button =>
+  button.addEventListener("click", previousSpread)
 );
 
 document.addEventListener("keydown", event => {
+
+  if (!authorized) return;
 
   if (event.key === "ArrowLeft") {
     nextSpread();
@@ -725,27 +704,19 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") {
     previousSpread();
   }
+
 });
 
-/* =================================
-   START
-================================= */
+client.auth.onAuthStateChange(() => {
 
-client.auth.onAuthStateChange(
-  (event, session) => {
+  /*
+    Schedule verification outside the auth callback.
+    This avoids blocking the Supabase auth lock.
+  */
 
-    if (
-      event === "INITIAL_SESSION" ||
-      event === "SIGNED_IN" ||
-      event === "SIGNED_OUT"
-    ) {
+  setTimeout(verifyAccess, 0);
 
-      setTimeout(() => {
-        verifyAccess(session);
-      }, 0);
-    }
-  }
-);
+});
 
 </script>
 
