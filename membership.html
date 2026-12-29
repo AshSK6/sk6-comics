@@ -3,18 +3,14 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Membership — SK6 Studio</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
 :root {
   --green: #b7ff00;
   --pink: #ff2d95;
@@ -25,9 +21,7 @@
   --white: #ffffff;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -36,10 +30,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+a { text-decoration: none; color: inherit; }
 
 header {
   display: flex;
@@ -56,9 +47,7 @@ header {
   color: var(--green);
 }
 
-.logo span {
-  color: var(--pink);
-}
+.logo span { color: var(--pink); }
 
 nav {
   display: flex;
@@ -71,9 +60,7 @@ nav a {
   letter-spacing: 2px;
 }
 
-nav a:hover {
-  color: var(--pink);
-}
+nav a:hover { color: var(--pink); }
 
 .hero {
   max-width: 1100px;
@@ -97,9 +84,7 @@ h1 {
   font-weight: 600;
 }
 
-.hero h1 span {
-  color: var(--pink);
-}
+.hero h1 span { color: var(--pink); }
 
 .hero p {
   color: var(--muted);
@@ -147,9 +132,7 @@ h1 {
   font-weight: 600;
 }
 
-.plan h2 span {
-  color: var(--accent);
-}
+.plan h2 span { color: var(--accent); }
 
 .plan-description {
   color: var(--muted);
@@ -160,7 +143,7 @@ h1 {
 .price {
   font-family: Teko, sans-serif;
   font-size: 44px;
-  margin: 20px 0;
+  margin: 20px 0 5px;
   line-height: 1;
 }
 
@@ -168,6 +151,13 @@ h1 {
   color: var(--muted);
   font-family: Arial, sans-serif;
   font-size: 13px;
+}
+
+.price-note {
+  color: var(--muted);
+  font-size: 11px;
+  min-height: 16px;
+  margin-bottom: 20px;
 }
 
 .features {
@@ -237,9 +227,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.status.error {
-  color: #ff6b9e;
-}
+.status.error { color: #ff6b9e; }
 
 .account {
   max-width: 1040px;
@@ -273,9 +261,7 @@ button:disabled {
   letter-spacing: 2px;
 }
 
-.account-link:hover {
-  color: var(--green);
-}
+.account-link:hover { color: var(--green); }
 
 .faq {
   max-width: 1040px;
@@ -296,22 +282,15 @@ details {
   padding: 22px 0;
 }
 
-details:last-child {
-  border-bottom: 1px solid var(--border);
-}
+details:last-child { border-bottom: 1px solid var(--border); }
 
 summary {
   cursor: pointer;
   font-size: 15px;
 }
 
-summary:hover {
-  color: var(--pink);
-}
-
-details[open] summary {
-  color: var(--green);
-}
+summary:hover { color: var(--pink); }
+details[open] summary { color: var(--green); }
 
 details p {
   color: var(--muted);
@@ -330,100 +309,62 @@ footer {
 }
 
 @media (max-width: 700px) {
-
-  header {
-    padding: 20px 6%;
-  }
-
-  nav {
-    gap: 15px;
-  }
-
-  nav a {
-    font-size: 10px;
-  }
-
-  .hero {
-    padding: 65px 20px 35px;
-  }
-
+  header { padding: 20px 6%; }
+  nav { gap: 15px; }
+  nav a { font-size: 10px; }
+  .hero { padding: 65px 20px 35px; }
   .plans {
     grid-template-columns: 1fr;
     padding: 20px 20px 60px;
   }
-
-  .plan {
-    padding: 30px;
-  }
-
-  .account,
-  .faq {
+  .plan { padding: 30px; }
+  .account, .faq {
     margin-left: 20px;
     margin-right: 20px;
   }
-
   .account {
     flex-direction: column;
     align-items: flex-start;
   }
-
 }
-
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-  <a href="/index.html" class="logo">
-    SK6<span>.</span>
-  </a>
-
+  <a href="/index.html" class="logo">SK6<span>.</span></a>
   <nav>
     <a href="/index.html">COMICS</a>
     <a href="/account.html">ACCOUNT</a>
   </nav>
-
 </header>
 
-
 <section class="hero">
-
   <div class="tag">NO RULES. JUST COMICS.</div>
-
-  <h1>
-    SUPPORT<br>
-    THE <span>CHAOS.</span>
-  </h1>
-
+  <h1>SUPPORT<br>THE <span>CHAOS.</span></h1>
   <p>
     Independent comics. No compromises.
     Choose how you want to read and support
     the worlds we're building.
   </p>
-
 </section>
-
 
 <section class="plans">
 
   <article class="plan featured">
-
-    <div class="plan-label">
-      01 / MONTHLY MEMBERSHIP
-    </div>
-
+    <div class="plan-label">01 / MONTHLY MEMBERSHIP</div>
     <h2>ALL<br><span>ACCESS.</span></h2>
-
     <p class="plan-description">
       Unlock the full SK6 Studio reading experience
       with a monthly membership.
     </p>
 
-    <div class="price">
-      $100 <span>MXN / MONTH</span>
+    <div class="price" id="membershipPrice">
+      MX$100 <span>/ MONTH</span>
+    </div>
+    <div class="price-note" id="membershipPriceNote">
+      Original price in Mexican pesos.
     </div>
 
     <ul class="features">
@@ -433,36 +374,28 @@ footer {
       <li>No need to purchase chapters separately</li>
     </ul>
 
-    <button
-      id="membershipButton"
-      class="button button-primary"
-      type="button"
-    >
+    <button id="membershipButton" class="button button-primary" type="button">
       GET MEMBERSHIP
     </button>
 
     <div class="status" id="membershipStatus" role="status">
       SECURE CHECKOUT BY STRIPE
     </div>
-
   </article>
 
-
   <article class="plan">
-
-    <div class="plan-label">
-      02 / INDIVIDUAL PURCHASE
-    </div>
-
+    <div class="plan-label">02 / INDIVIDUAL PURCHASE</div>
     <h2>YOUR<br><span>COMICS.</span></h2>
-
     <p class="plan-description">
       Choose the stories you want to own access to,
       without a monthly subscription.
     </p>
 
-    <div class="price">
-      $200 <span>MXN / CHAPTER</span>
+    <div class="price" id="chapterPrice">
+      MX$200 <span>/ CHAPTER</span>
+    </div>
+    <div class="price-note" id="chapterPriceNote">
+      Original price in Mexican pesos.
     </div>
 
     <ul class="features">
@@ -472,131 +405,80 @@ footer {
       <li>Read through your SK6 account</li>
     </ul>
 
-    <button
-      id="chapterButton"
-      class="button button-outline"
-      type="button"
-    >
+    <button id="chapterButton" class="button button-outline" type="button">
       BUY CHAPTER 03
     </button>
 
     <div class="status" id="chapterStatus" role="status">
       SECURE CHECKOUT BY STRIPE
     </div>
-
   </article>
 
 </section>
 
-
 <section class="account">
-
   <div class="account-info">
-
     <strong>YOUR SK6 ACCOUNT</strong>
-
-    <span id="accountStatus">
-      Checking your account...
-    </span>
-
+    <span id="accountStatus">Checking your account...</span>
   </div>
 
-  <a
-    class="account-link"
-    id="accountLink"
-    href="/account.html"
-  >
+  <a class="account-link" id="accountLink" href="/account.html">
     GO TO ACCOUNT →
   </a>
-
 </section>
 
-
 <section class="faq">
-
   <div class="tag">THE DETAILS</div>
-
   <h2>QUESTIONS<span style="color:var(--pink)">.</span></h2>
 
   <details>
-
-    <summary>
-      What's the difference between membership and purchasing?
-    </summary>
-
+    <summary>What's the difference between membership and purchasing?</summary>
     <p>
       Membership gives you access to included chapters
       while your subscription is active. Individual
       purchases are intended to give you ongoing access
       to the chapters you buy without a subscription.
     </p>
-
   </details>
 
   <details>
-
-    <summary>
-      Do I need an account?
-    </summary>
-
+    <summary>Do I need an account?</summary>
     <p>
       Yes. Your access is linked to your SK6 Studio
       account so you can read your unlocked comics
       whenever you log in.
     </p>
-
   </details>
 
   <details>
-
-    <summary>
-      What happens if I cancel my membership?
-    </summary>
-
+    <summary>What happens if I cancel my membership?</summary>
     <p>
-      Membership is intended to give you access until
-      the end of your paid membership period. After
-      that, only chapters you have individually
-      purchased will remain available.
+      Membership gives you access until the end of your
+      paid membership period. After that, only chapters
+      you have individually purchased remain available.
     </p>
-
   </details>
 
   <details>
-
-    <summary>
-      Can I read on my phone or tablet?
-    </summary>
-
+    <summary>Can I read on my phone or tablet?</summary>
     <p>
       Yes. The SK6 Studio reader is designed to work
       directly in your browser on phones, tablets
       and computers.
     </p>
-
   </details>
 
   <details>
-
-    <summary>
-      Can I download the comics?
-    </summary>
-
+    <summary>Can I download the comics?</summary>
     <p>
-      Purchases are intended to provide access through
-      the SK6 Studio online reader. They are not
-      currently planned as downloadable files.
+      Purchases provide access through the SK6 Studio
+      online reader. They are not currently planned
+      as downloadable files.
     </p>
-
   </details>
-
 </section>
 
-
-<footer>
-  SK6 STUDIO © 2026
-</footer>
-
+<footer>SK6 STUDIO © 2026</footer>
 
 <script>
 
@@ -630,6 +512,115 @@ const chapterStatus =
   document.getElementById("chapterStatus");
 
 
+// LOCAL CURRENCY DISPLAY
+
+async function updateLocalPrices() {
+
+  const membershipPrice =
+    document.getElementById("membershipPrice");
+
+  const chapterPrice =
+    document.getElementById("chapterPrice");
+
+  const membershipNote =
+    document.getElementById("membershipPriceNote");
+
+  const chapterNote =
+    document.getElementById("chapterPriceNote");
+
+  try {
+
+    const locationResponse = await fetch(
+      "https://ipapi.co/json/"
+    );
+
+    if (!locationResponse.ok) {
+      throw new Error("Location lookup failed.");
+    }
+
+    const location = await locationResponse.json();
+    const currency = location.currency;
+
+    if (!currency || !/^[A-Z]{3}$/.test(currency)) {
+      throw new Error("Currency unavailable.");
+    }
+
+    if (currency === "MXN") {
+      return;
+    }
+
+    const rateResponse = await fetch(
+      "https://open.er-api.com/v6/latest/MXN"
+    );
+
+    if (!rateResponse.ok) {
+      throw new Error("Exchange rate lookup failed.");
+    }
+
+    const rateData = await rateResponse.json();
+
+    if (
+      rateData.result !== "success" ||
+      !rateData.rates ||
+      !rateData.rates[currency]
+    ) {
+      throw new Error("Exchange rate unavailable.");
+    }
+
+    const rate = rateData.rates[currency];
+
+    const formatPrice = (amount) => {
+      return new Intl.NumberFormat(
+        navigator.language || "en",
+        {
+          style: "currency",
+          currency: currency,
+          maximumFractionDigits: 2
+        }
+      ).format(amount * rate);
+    };
+
+    membershipPrice.textContent =
+      formatPrice(100) + " ";
+
+    const membershipPeriod =
+      document.createElement("span");
+
+    membershipPeriod.textContent = "/ MONTH";
+    membershipPrice.appendChild(membershipPeriod);
+
+    chapterPrice.textContent =
+      formatPrice(200) + " ";
+
+    const chapterLabel =
+      document.createElement("span");
+
+    chapterLabel.textContent = "/ CHAPTER";
+    chapterPrice.appendChild(chapterLabel);
+
+    membershipNote.textContent =
+      "Approximate local currency. Final price at checkout.";
+
+    chapterNote.textContent =
+      "Approximate local currency. Final price at checkout.";
+
+  } catch (error) {
+
+    console.warn(
+      "Local currency display unavailable:",
+      error
+    );
+
+    // Keep the original MXN prices if lookup fails.
+
+  }
+}
+
+updateLocalPrices();
+
+
+// ACCOUNT STATUS
+
 client.auth.onAuthStateChange(
   (event, session) => {
 
@@ -657,6 +648,8 @@ client.auth.onAuthStateChange(
 );
 
 
+// STRIPE CHECKOUT
+
 async function startCheckout(
   product,
   button,
@@ -683,11 +676,8 @@ async function startCheckout(
     }
 
     if (!session) {
-
       window.location.href = "/account.html";
-
       return;
-
     }
 
     const { data, error } =
@@ -705,26 +695,19 @@ async function startCheckout(
       if (error.context instanceof Response) {
 
         try {
-
-          const result =
-            await error.context.json();
-
+          const result = await error.context.json();
           message = result.error || message;
-
         } catch (_) {}
 
       }
 
       throw new Error(message);
-
     }
 
     if (!data || !data.url) {
-
       throw new Error(
         "Stripe checkout URL was not returned."
       );
-
     }
 
     window.location.href = data.url;
@@ -746,7 +729,6 @@ async function startCheckout(
         : "BUY CHAPTER 03";
 
   }
-
 }
 
 
@@ -758,7 +740,6 @@ membershipButton.addEventListener(
     membershipStatus
   )
 );
-
 
 chapterButton.addEventListener(
   "click",
