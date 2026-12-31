@@ -593,6 +593,36 @@ text-transform:uppercase;
 .comic-indocilis .issue-label{background:var(--purple);color:var(--white)}
 .comic-heritage .issue-label{background:var(--gold);color:var(--black)}
 
+/* COMIC ACCESS LABELS */
+
+.access-label{
+position:absolute;
+bottom:15px;
+left:15px;
+z-index:6;
+max-width:calc(100% - 30px);
+padding:8px 11px;
+background:var(--green);
+color:var(--black);
+font-size:10px;
+font-weight:900;
+line-height:1.3;
+letter-spacing:1.5px;
+text-transform:uppercase;
+box-shadow:3px 3px 0 var(--black);
+}
+
+.access-label.premium{
+background:var(--black);
+color:var(--blue);
+border:1px solid var(--blue);
+}
+
+.access-label.chapter-free{
+background:var(--gold);
+color:var(--black);
+}
+
 .info{padding:15px 5px 8px}
 
 .title{
@@ -941,8 +971,14 @@ Independent / Underground / SK6
 <div class="issue-label">SK6-001</div>
 
 <div class="cover">
+
 <img src="9mm-girls/Page-01%20Large.jpeg"
 alt="9mm Girls">
+
+<div class="access-label premium">
+CURRENT CHAPTERS FREE
+</div>
+
 </div>
 
 <div class="info">
@@ -966,8 +1002,14 @@ Guns. Girls. Demons. Questionable life choices.
 <div class="issue-label">SK6-002</div>
 
 <div class="cover">
+
 <img src="freaky-1-2/volume-1/Fr1-01.jpeg"
 alt="Freaky 1/2">
+
+<div class="access-label premium">
+FREE + PAID CHAPTER
+</div>
+
 </div>
 
 <div class="info">
@@ -984,7 +1026,7 @@ Monster Girls Shenanigans.
 
 </a>
 
-<!-- INDOCILIS — FIXED -->
+<!-- INDOCILIS -->
 
 <a class="comic comic-indocilis"
 href="https://sk6studio.com/indocilis-alchimia/index.html">
@@ -992,8 +1034,14 @@ href="https://sk6studio.com/indocilis-alchimia/index.html">
 <div class="issue-label">SK6-003</div>
 
 <div class="cover">
+
 <img src="https://sk6studio.com/indocilis-alchima/one-shot/Ia_01.jpeg"
 alt="Indocilis Alchimia">
+
+<div class="access-label">
+FREE TO READ
+</div>
+
 </div>
 
 <div class="info">
@@ -1021,8 +1069,14 @@ href="lheritage-de-la-nuit/">
 <div class="issue-label">SK6-004</div>
 
 <div class="cover">
+
 <img src="lheritage-de-la-nuit/Chapter1/H_c1_01%20Large.jpeg"
 alt="L’Héritage de la Nuit">
+
+<div class="access-label chapter-free">
+CHAPTER 1 FREE
+</div>
+
 </div>
 
 <div class="info">
@@ -1049,8 +1103,14 @@ href="finding-my-voice/">
 <div class="issue-label">SK6-005</div>
 
 <div class="cover">
+
 <img src="finding-my-voice/Cover%20Large.jpeg"
 alt="Finding My Voice">
+
+<div class="access-label">
+FREE TO READ
+</div>
+
 </div>
 
 <div class="info">
