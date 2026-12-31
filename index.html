@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,9 +116,22 @@ font-weight:900;
 letter-spacing:2px;
 text-transform:uppercase;
 transition:color .15s ease;
+white-space:nowrap;
 }
 
-.nav-links a:hover{color:var(--green)}
+.nav-links a:hover{
+color:var(--green);
+}
+
+/* EXPLORE CHAPTERS NAV LINK */
+
+.nav-links .chapters-link{
+color:var(--blue);
+}
+
+.nav-links .chapters-link:hover{
+color:var(--white);
+}
 
 .nav-links .account-link{
 color:var(--green);
@@ -212,7 +224,9 @@ letter-spacing:-8px;
 text-align:center;
 transform:skew(-7deg) scaleX(1.05);
 color:var(--white);
-text-shadow:7px 7px 0 var(--black),-4px -4px 0 var(--black),11px 11px 0 var(--green);
+text-shadow:7px 7px 0 var(--black),
+-4px -4px 0 var(--black),
+11px 11px 0 var(--green);
 }
 
 .logo::before{
@@ -237,7 +251,9 @@ letter-spacing:7px;
 text-transform:uppercase;
 }
 
-.tagline span{color:var(--green)}
+.tagline span{
+color:var(--green);
+}
 
 .stamp{
 position:relative;
@@ -252,29 +268,6 @@ font-weight:900;
 letter-spacing:2px;
 text-transform:uppercase;
 transform:rotate(-2deg);
-}
-
-/* NEW HERO BUTTON */
-
-.hero-button{
-position:relative;
-z-index:6;
-display:inline-block;
-margin-top:30px;
-padding:13px 22px;
-background:var(--blue);
-color:var(--black);
-text-decoration:none;
-font-size:11px;
-font-weight:900;
-letter-spacing:2px;
-text-transform:uppercase;
-transition:background .2s,transform .2s;
-}
-
-.hero-button:hover{
-background:var(--white);
-transform:translateY(-4px);
 }
 
 /* HOW TO READ SK6 */
@@ -367,10 +360,21 @@ letter-spacing:1px;
 text-transform:uppercase;
 }
 
-.reading-option.free .reading-number{color:var(--white)}
-.reading-option.membership{border-color:var(--green)}
-.reading-option.individual .reading-number{color:var(--blue)}
-.reading-option.individual .reading-price{background:var(--blue)}
+.reading-option.free .reading-number{
+color:var(--white);
+}
+
+.reading-option.membership{
+border-color:var(--green);
+}
+
+.reading-option.individual .reading-number{
+color:var(--blue);
+}
+
+.reading-option.individual .reading-price{
+background:var(--blue);
+}
 
 .reading-note{
 margin:28px 0 0;
@@ -383,7 +387,9 @@ text-transform:uppercase;
 color:rgba(242,242,238,.65);
 }
 
-.reading-note strong{color:var(--green)}
+.reading-note strong{
+color:var(--green);
+}
 
 .reading-actions{
 display:flex;
@@ -406,14 +412,18 @@ text-transform:uppercase;
 transition:background .2s,color .2s;
 }
 
-.reading-button:hover{background:var(--white)}
+.reading-button:hover{
+background:var(--white);
+}
 
 .reading-button.chapters-button{
 background:var(--blue);
 color:var(--black);
 }
 
-.reading-button.chapters-button:hover{background:var(--white)}
+.reading-button.chapters-button:hover{
+background:var(--white);
+}
 
 .reading-button.secondary{
 border:1px solid var(--white);
@@ -485,18 +495,45 @@ transform:translateY(-12px) rotate(0deg);
 box-shadow:15px 15px 0 var(--green);
 }
 
-.comic-9mm:hover{box-shadow:15px 15px 0 var(--red)}
-.comic-9mm:hover .read{background:var(--red);color:var(--white)}
+.comic-9mm:hover{
+box-shadow:15px 15px 0 var(--red);
+}
 
-.comic-freaky:hover{box-shadow:15px 15px 0 var(--blue)}
-.comic-freaky:hover .read{background:var(--blue);color:var(--black)}
+.comic-9mm:hover .read{
+background:var(--red);
+color:var(--white);
+}
 
-.comic-indocilis:hover{box-shadow:15px 15px 0 var(--purple)}
-.comic-indocilis:hover .read{background:var(--purple);color:var(--white)}
+.comic-freaky:hover{
+box-shadow:15px 15px 0 var(--blue);
+}
 
-.comic-heritage{box-shadow:10px 10px 0 var(--green)}
-.comic-heritage:hover{box-shadow:15px 15px 0 var(--gold)}
-.comic-heritage:hover .read{background:var(--gold);color:var(--black)}
+.comic-freaky:hover .read{
+background:var(--blue);
+color:var(--black);
+}
+
+.comic-indocilis:hover{
+box-shadow:15px 15px 0 var(--purple);
+}
+
+.comic-indocilis:hover .read{
+background:var(--purple);
+color:var(--white);
+}
+
+.comic-heritage{
+box-shadow:10px 10px 0 var(--green);
+}
+
+.comic-heritage:hover{
+box-shadow:15px 15px 0 var(--gold);
+}
+
+.comic-heritage:hover .read{
+background:var(--gold);
+color:var(--black);
+}
 
 .adult-badge{
 position:absolute;
@@ -533,12 +570,23 @@ border:3px solid var(--green);
 pointer-events:none;
 }
 
-.comic-9mm .cover::after{border-color:var(--red)}
-.comic-freaky .cover::after{border-color:var(--blue)}
-.comic-indocilis .cover::after{border-color:var(--purple)}
-.comic-heritage .cover::after{border-color:var(--gold)}
+.comic-9mm .cover::after{
+border-color:var(--red);
+}
 
-/* FINDING MY VOICE — FIXED FRAME */
+.comic-freaky .cover::after{
+border-color:var(--blue);
+}
+
+.comic-indocilis .cover::after{
+border-color:var(--purple);
+}
+
+.comic-heritage .cover::after{
+border-color:var(--gold);
+}
+
+/* FINDING MY VOICE */
 
 .comic-finding-voice .cover{
 aspect-ratio:3/4;
@@ -560,7 +608,9 @@ object-position:top center;
 transition:transform .4s ease;
 }
 
-.comic:hover .cover img{transform:scale(1.04)}
+.comic:hover .cover img{
+transform:scale(1.04);
+}
 
 .comic-finding-voice .cover img{
 display:block;
@@ -585,12 +635,29 @@ letter-spacing:2px;
 text-transform:uppercase;
 }
 
-.comic-9mm .issue-label{background:var(--red);color:var(--white)}
-.comic-freaky .issue-label{background:var(--blue);color:var(--black)}
-.comic-indocilis .issue-label{background:var(--purple);color:var(--white)}
-.comic-heritage .issue-label{background:var(--gold);color:var(--black)}
+.comic-9mm .issue-label{
+background:var(--red);
+color:var(--white);
+}
 
-.info{padding:15px 5px 8px}
+.comic-freaky .issue-label{
+background:var(--blue);
+color:var(--black);
+}
+
+.comic-indocilis .issue-label{
+background:var(--purple);
+color:var(--white);
+}
+
+.comic-heritage .issue-label{
+background:var(--gold);
+color:var(--black);
+}
+
+.info{
+padding:15px 5px 8px;
+}
 
 .title{
 font-size:31px;
@@ -650,13 +717,33 @@ text-transform:uppercase;
 opacity:.5;
 }
 
+/* TABLET */
+
+@media(max-width:1000px){
+
+.nav-links{
+gap:18px;
+}
+
+.nav-links a{
+font-size:9px;
+letter-spacing:1.5px;
+}
+
+}
+
 /* MOBILE */
 
 @media(max-width:750px){
 
-.page{padding:15px 15px 60px}
+.page{
+padding:15px 15px 60px;
+}
 
-nav{align-items:flex-start;gap:10px}
+nav{
+align-items:flex-start;
+gap:10px;
+}
 
 .nav-links{
 gap:12px;
@@ -664,7 +751,9 @@ flex-wrap:wrap;
 justify-content:flex-end;
 }
 
-.nav-links .account-link{padding:5px 8px}
+.nav-links .account-link{
+padding:5px 8px;
+}
 
 header{
 min-height:400px;
@@ -676,9 +765,21 @@ font-size:clamp(105px,29vw,170px);
 letter-spacing:-5px;
 }
 
-.character{width:300px;max-width:48vw}
-.character-ash{left:-35px;top:55px}
-.character-vice{right:-10px;top:55px;width:270px}
+.character{
+width:300px;
+max-width:48vw;
+}
+
+.character-ash{
+left:-35px;
+top:55px;
+}
+
+.character-vice{
+right:-10px;
+top:55px;
+width:270px;
+}
 
 .tagline{
 font-size:10px;
@@ -686,9 +787,18 @@ letter-spacing:4px;
 margin-top:30px;
 }
 
-.how-it-works{margin-bottom:75px}
-.how-heading{display:block}
-.how-label{display:block;margin-top:15px}
+.how-it-works{
+margin-bottom:75px;
+}
+
+.how-heading{
+display:block;
+}
+
+.how-label{
+display:block;
+margin-top:15px;
+}
 
 .reading-options{
 grid-template-columns:1fr;
@@ -711,8 +821,14 @@ margin:auto;
 width:100%;
 }
 
-.section-heading{display:block}
-.issue{display:block;margin-top:15px}
+.section-heading{
+display:block;
+}
+
+.issue{
+display:block;
+margin-top:15px;
+}
 
 }
 
@@ -723,6 +839,8 @@ width:100%;
 
 <div class="page">
 
+<!-- NAVIGATION -->
+
 <nav>
 
 <a class="nav-logo" href="#">SK6</a>
@@ -730,9 +848,17 @@ width:100%;
 <div class="nav-links">
 
 <a href="#how-it-works">How To Read</a>
+
 <a href="#comics">Comics</a>
+
+<a class="chapters-link" href="chapters.html">
+Explore Chapters
+</a>
+
 <a href="news.html">News</a>
+
 <a href="about/">About</a>
+
 <a href="contact/">Contact Us</a>
 
 <a class="account-link" id="accountLink" href="account.html">
@@ -743,12 +869,17 @@ LOG IN
 
 </nav>
 
+<!-- HEADER -->
+
 <header>
 
 <div class="number">// Sierra Kilo Juliett</div>
 
-<img class="character character-ash" src="images/Ash1.png" alt="">
-<img class="character character-vice" src="images/Vice1.png" alt="">
+<img class="character character-ash"
+src="images/Ash1.png" alt="">
+
+<img class="character character-vice"
+src="images/Vice1.png" alt="">
 
 <div class="logo">SK6</div>
 
@@ -756,62 +887,97 @@ LOG IN
 Comics <span>/</span> Art <span>/</span> Chaos
 </div>
 
-<div class="stamp">No Rules. Just Comics.</div>
-
-<a class="hero-button" href="chapters.html">
-Explore Chapters →
-</a>
+<div class="stamp">
+No Rules. Just Comics.
+</div>
 
 </header>
 
 <main>
 
+<!-- HOW TO READ -->
+
 <section class="how-it-works" id="how-it-works">
 
 <div class="how-heading">
+
 <h2>How To Read SK6</h2>
-<div class="how-label">SK6 // ACCESS // EXPLAINED</div>
+
+<div class="how-label">
+SK6 // ACCESS // EXPLAINED
+</div>
+
 </div>
 
 <div class="reading-options">
 
 <div class="reading-option free">
+
 <div class="reading-number">01</div>
+
 <h3>Free To Read</h3>
+
 <p>
 Some comics and chapters are completely free for everyone.
 No account, no subscription, no payment. Just open and read.
 </p>
-<div class="reading-price">FREE // NO SIGN-UP REQUIRED</div>
+
+<div class="reading-price">
+FREE // NO SIGN-UP REQUIRED
+</div>
+
 </div>
 
 <div class="reading-option membership">
+
 <div class="reading-number">02</div>
+
 <h3>Become A Member</h3>
+
 <p>
 Get access to members-only comics and chapters with an SK6 membership.
 One subscription. More chaos.
 </p>
-<div class="reading-price">US$5.99 / MONTH</div>
+
+<div class="reading-price">
+US$5.99 / MONTH
+</div>
+
 </div>
 
 <div class="reading-option individual">
+
 <div class="reading-number">03</div>
+
 <h3>Buy Individual Chapters</h3>
+
 <p>
 Purchase individual chapters without a membership.
 Prices vary depending on the chapter and its length.
 Pay once and keep access to the chapters you own.
 </p>
-<div class="reading-price">ONE-TIME PURCHASE // PRICES VARY</div>
+
+<div class="reading-price">
+ONE-TIME PURCHASE // PRICES VARY
+</div>
+
 </div>
 
 </div>
 
 <p class="reading-note">
-<strong>YOUR ACCOUNT. YOUR COMICS. YOUR RULES.</strong><br>
-Free content is open to everyone. Membership unlocks members-only content.
-Individual purchases give you permanent access to the chapters you buy.
+
+<strong>
+YOUR ACCOUNT. YOUR COMICS. YOUR RULES.
+</strong>
+
+<br>
+
+Free content is open to everyone.
+Membership unlocks members-only content.
+Individual purchases give you permanent access
+to the chapters you buy.
+
 </p>
 
 <div class="reading-actions">
@@ -832,11 +998,18 @@ MANAGE YOUR ACCOUNT →
 
 </section>
 
+<!-- COMICS -->
+
 <section id="comics">
 
 <div class="section-heading">
+
 <h2>Our Comics</h2>
-<div class="issue">Independent / Underground / SK6</div>
+
+<div class="issue">
+Independent / Underground / SK6
+</div>
+
 </div>
 
 <div class="comics">
@@ -846,18 +1019,24 @@ MANAGE YOUR ACCOUNT →
 <a class="comic comic-9mm" href="9mm-girls/">
 
 <div class="adult-badge">18+</div>
+
 <div class="issue-label">SK6-001</div>
 
 <div class="cover">
-<img src="9mm-girls/Page-01%20Large.jpeg" alt="9mm Girls">
+<img src="9mm-girls/Page-01%20Large.jpeg"
+alt="9mm Girls">
 </div>
 
 <div class="info">
+
 <div class="title">9mm Girls</div>
+
 <div class="description">
 Guns. Girls. Demons. Questionable life choices.
 </div>
+
 <div class="read">Read →</div>
+
 </div>
 
 </a>
@@ -869,73 +1048,105 @@ Guns. Girls. Demons. Questionable life choices.
 <div class="issue-label">SK6-002</div>
 
 <div class="cover">
-<img src="freaky-1-2/volume-1/Fr1-01.jpeg" alt="Freaky 1/2">
+<img src="freaky-1-2/volume-1/Fr1-01.jpeg"
+alt="Freaky 1/2">
 </div>
 
 <div class="info">
+
 <div class="title">Freaky 1/2</div>
-<div class="description">Monster Girls Shenanigans.</div>
+
+<div class="description">
+Monster Girls Shenanigans.
+</div>
+
 <div class="read">Read →</div>
+
 </div>
 
 </a>
 
 <!-- INDOCILIS -->
 
-<a class="comic comic-indocilis" href="indocilis-alchima/">
+<a class="comic comic-indocilis"
+href="indocilis-alchima/">
 
 <div class="issue-label">SK6-003</div>
 
 <div class="cover">
-<img src="indocilis-alchima/one-shot/Ia_01.jpeg" alt="Indocilis Alchimia">
+<img src="indocilis-alchima/one-shot/Ia_01.jpeg"
+alt="Indocilis Alchimia">
 </div>
 
 <div class="info">
-<div class="title">Indocilis Alchimia</div>
-<div class="description">
-One Shot about choices you need to make to reach your sweet heart.
+
+<div class="title">
+Indocilis Alchimia
 </div>
+
+<div class="description">
+One Shot about choices you need to make
+to reach your sweet heart.
+</div>
+
 <div class="read">Read →</div>
+
 </div>
 
 </a>
 
 <!-- L'HÉRITAGE -->
 
-<a class="comic comic-heritage" href="lheritage-de-la-nuit/">
+<a class="comic comic-heritage"
+href="lheritage-de-la-nuit/">
 
 <div class="issue-label">SK6-004</div>
 
 <div class="cover">
-<img src="lheritage-de-la-nuit/Chapter1/H_c1_01%20Large.jpeg" alt="L’Héritage de la Nuit">
+<img src="lheritage-de-la-nuit/Chapter1/H_c1_01%20Large.jpeg"
+alt="L’Héritage de la Nuit">
 </div>
 
 <div class="info">
-<div class="title">L’Héritage de la Nuit</div>
+
+<div class="title">
+L’Héritage de la Nuit
+</div>
+
 <div class="description">
 Beyond the walls, monsters rule the wild.
 </div>
+
 <div class="read">Read →</div>
+
 </div>
 
 </a>
 
 <!-- FINDING MY VOICE -->
 
-<a class="comic comic-finding-voice" href="finding-my-voice/">
+<a class="comic comic-finding-voice"
+href="finding-my-voice/">
 
 <div class="issue-label">SK6-005</div>
 
 <div class="cover">
-<img src="finding-my-voice/Cover%20Large.jpeg" alt="Finding My Voice">
+<img src="finding-my-voice/Cover%20Large.jpeg"
+alt="Finding My Voice">
 </div>
 
 <div class="info">
-<div class="title">Finding My Voice</div>
+
+<div class="title">
+Finding My Voice
+</div>
+
 <div class="description">
 A one-shot about finding your purpose in life.
 </div>
+
 <div class="read">Read →</div>
+
 </div>
 
 </a>
@@ -944,7 +1155,7 @@ A one-shot about finding your purpose in life.
 
 </section>
 
-<!-- LATEST NEWS AND SUPPORT SECTIONS REMOVED -->
+<!-- MANIFESTO -->
 
 <section class="manifesto">
 
@@ -985,28 +1196,41 @@ SUPABASE_URL,
 SUPABASE_KEY
 );
 
-const accountLink=document.getElementById("accountLink");
+const accountLink=
+document.getElementById("accountLink");
 
 function updateAccountButton(session){
 
 if(session){
 
 accountLink.textContent="MY ACCOUNT";
+
 accountLink.classList.add("logged-in");
-accountLink.setAttribute("aria-label","Open my SK6 account");
+
+accountLink.setAttribute(
+"aria-label",
+"Open my SK6 account"
+);
 
 }else{
 
 accountLink.textContent="LOG IN";
+
 accountLink.classList.remove("logged-in");
-accountLink.setAttribute("aria-label","Log in to SK6 Studio");
+
+accountLink.setAttribute(
+"aria-label",
+"Log in to SK6 Studio"
+);
 
 }
 
 }
 
 client.auth.onAuthStateChange((event,session)=>{
+
 updateAccountButton(session);
+
 });
 
 </script>
