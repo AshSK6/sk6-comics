@@ -243,6 +243,41 @@ opacity:.5;
 white-space:nowrap;
 }
 
+/* NEW FEATURED UPDATE */
+
+.update.featured{
+border-left:8px solid var(--blue);
+box-shadow:10px 10px 0 var(--blue);
+}
+
+.update.featured:hover{
+box-shadow:14px 14px 0 var(--blue);
+}
+
+.update.featured:active{
+box-shadow:5px 5px 0 var(--blue);
+}
+
+.update.featured:focus-visible{
+outline-color:var(--blue);
+}
+
+.update.featured .update-number{
+color:var(--blue);
+}
+
+.new-label{
+display:inline-block;
+margin-bottom:10px;
+padding:5px 8px;
+background:var(--green);
+color:var(--black);
+font-size:9px;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
 /* READ MORE BUTTON */
 
 .update-action{
@@ -261,6 +296,47 @@ transition:background .2s,color .2s;
 .update:hover .update-action{
 background:var(--green);
 color:var(--black);
+}
+
+/* FEATURED UPDATE BUTTONS */
+
+.update-actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:18px;
+}
+
+.update-actions a{
+display:inline-block;
+padding:10px 14px;
+background:var(--black);
+color:var(--green);
+border:2px solid var(--black);
+text-decoration:none;
+font-size:10px;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+transition:background .2s,color .2s,border .2s;
+}
+
+.update-actions a:hover{
+background:var(--green);
+color:var(--black);
+border-color:var(--green);
+}
+
+.update-actions .chapter-action{
+background:var(--blue);
+color:var(--black);
+border-color:var(--blue);
+}
+
+.update-actions .chapter-action:hover{
+background:var(--black);
+color:var(--blue);
+border-color:var(--black);
 }
 
 /* BACK BUTTON */
@@ -356,6 +432,14 @@ transform:translateY(-4px);
 box-shadow:9px 9px 0 var(--green);
 }
 
+.update.featured{
+box-shadow:6px 6px 0 var(--blue);
+}
+
+.update.featured:hover{
+box-shadow:9px 9px 0 var(--blue);
+}
+
 .update-number{
 justify-self:start;
 }
@@ -431,6 +515,68 @@ Comics. Art. Chaos. Updates from the underground.
 <main class="transmissions">
 
 <!-- ADD FUTURE UPDATES HERE -->
+
+<!-- UPDATE 005 -->
+
+<article class="update featured">
+
+<div class="update-number">
+UPDATE // 005
+</div>
+
+<div class="update-content">
+
+<span class="new-label">
+NEW
+</span>
+
+<h2>
+SK6 — A New Way To Read
+</h2>
+
+<p>
+SK6 Studio is evolving.
+</p>
+
+<p>
+We are introducing a new way to experience
+our comics. Selected chapters will remain
+available to read for free, while additional
+chapters can now be purchased individually
+or accessed through an SK6 Studio membership.
+</p>
+
+<p>
+No pressure. No complicated system.
+Choose how you want to read and support
+independent comics.
+</p>
+
+<p>
+This is another step toward building a space
+where independent stories can exist
+without compromise.
+</p>
+
+<div class="update-actions">
+
+<a href="membership.html">
+Explore Membership →
+</a>
+
+<a class="chapter-action" href="chapters.html">
+Explore Chapters →
+</a>
+
+</div>
+
+</div>
+
+<div class="update-date">
+DEC 2026
+</div>
+
+</article>
 
 <!-- UPDATE 004 -->
 
