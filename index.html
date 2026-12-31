@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,8 +84,6 @@ position:relative;
 z-index:1;
 }
 
-/* NAVIGATION */
-
 nav{
 display:flex;
 justify-content:space-between;
@@ -120,19 +117,10 @@ transition:color .15s ease;
 white-space:nowrap;
 }
 
-.nav-links a:hover{
-color:var(--green);
-}
+.nav-links a:hover{color:var(--green)}
 
-.nav-links .chapters-link{
-color:var(--blue);
-}
-
-.nav-links .chapters-link:hover{
-color:var(--white);
-}
-
-/* NEW NEWS INDICATOR */
+.nav-links .chapters-link{color:var(--blue)}
+.nav-links .chapters-link:hover{color:var(--white)}
 
 .nav-links .nav-news{
 position:relative;
@@ -157,23 +145,12 @@ animation:newsPulse 2.5s infinite;
 }
 
 @keyframes newsPulse{
-
-0%,100%{
-box-shadow:0 0 0 rgba(183,255,0,0);
-}
-
-50%{
-box-shadow:0 0 10px rgba(183,255,0,.9);
-}
-
+0%,100%{box-shadow:0 0 0 rgba(183,255,0,0)}
+50%{box-shadow:0 0 10px rgba(183,255,0,.9)}
 }
 
 @media(prefers-reduced-motion:reduce){
-
-.news-badge{
-animation:none;
-}
-
+.news-badge{animation:none}
 }
 
 .nav-links .account-link{
@@ -198,8 +175,6 @@ color:var(--black);
 background:var(--white);
 border-color:var(--white);
 }
-
-/* HEADER */
 
 header{
 position:relative;
@@ -294,9 +269,7 @@ letter-spacing:7px;
 text-transform:uppercase;
 }
 
-.tagline span{
-color:var(--green);
-}
+.tagline span{color:var(--green)}
 
 .stamp{
 position:relative;
@@ -312,8 +285,6 @@ letter-spacing:2px;
 text-transform:uppercase;
 transform:rotate(-2deg);
 }
-
-/* HOW TO READ SK6 */
 
 .how-it-works{
 margin:0 0 100px;
@@ -403,21 +374,10 @@ letter-spacing:1px;
 text-transform:uppercase;
 }
 
-.reading-option.free .reading-number{
-color:var(--white);
-}
-
-.reading-option.membership{
-border-color:var(--green);
-}
-
-.reading-option.individual .reading-number{
-color:var(--blue);
-}
-
-.reading-option.individual .reading-price{
-background:var(--blue);
-}
+.reading-option.free .reading-number{color:var(--white)}
+.reading-option.membership{border-color:var(--green)}
+.reading-option.individual .reading-number{color:var(--blue)}
+.reading-option.individual .reading-price{background:var(--blue)}
 
 .reading-note{
 margin:28px 0 0;
@@ -430,9 +390,7 @@ text-transform:uppercase;
 color:rgba(242,242,238,.65);
 }
 
-.reading-note strong{
-color:var(--green);
-}
+.reading-note strong{color:var(--green)}
 
 .reading-actions{
 display:flex;
@@ -455,18 +413,14 @@ text-transform:uppercase;
 transition:background .2s,color .2s;
 }
 
-.reading-button:hover{
-background:var(--white);
-}
+.reading-button:hover{background:var(--white)}
 
 .reading-button.chapters-button{
 background:var(--blue);
 color:var(--black);
 }
 
-.reading-button.chapters-button:hover{
-background:var(--white);
-}
+.reading-button.chapters-button:hover{background:var(--white)}
 
 .reading-button.secondary{
 border:1px solid var(--white);
@@ -478,8 +432,6 @@ color:var(--white);
 background:var(--white);
 color:var(--black);
 }
-
-/* COMICS */
 
 .section-heading{
 display:flex;
@@ -538,45 +490,18 @@ transform:translateY(-12px) rotate(0deg);
 box-shadow:15px 15px 0 var(--green);
 }
 
-.comic-9mm:hover{
-box-shadow:15px 15px 0 var(--red);
-}
+.comic-9mm:hover{box-shadow:15px 15px 0 var(--red)}
+.comic-9mm:hover .read{background:var(--red);color:var(--white)}
 
-.comic-9mm:hover .read{
-background:var(--red);
-color:var(--white);
-}
+.comic-freaky:hover{box-shadow:15px 15px 0 var(--blue)}
+.comic-freaky:hover .read{background:var(--blue);color:var(--black)}
 
-.comic-freaky:hover{
-box-shadow:15px 15px 0 var(--blue);
-}
+.comic-indocilis:hover{box-shadow:15px 15px 0 var(--purple)}
+.comic-indocilis:hover .read{background:var(--purple);color:var(--white)}
 
-.comic-freaky:hover .read{
-background:var(--blue);
-color:var(--black);
-}
-
-.comic-indocilis:hover{
-box-shadow:15px 15px 0 var(--purple);
-}
-
-.comic-indocilis:hover .read{
-background:var(--purple);
-color:var(--white);
-}
-
-.comic-heritage{
-box-shadow:10px 10px 0 var(--green);
-}
-
-.comic-heritage:hover{
-box-shadow:15px 15px 0 var(--gold);
-}
-
-.comic-heritage:hover .read{
-background:var(--gold);
-color:var(--black);
-}
+.comic-heritage{box-shadow:10px 10px 0 var(--green)}
+.comic-heritage:hover{box-shadow:15px 15px 0 var(--gold)}
+.comic-heritage:hover .read{background:var(--gold);color:var(--black)}
 
 .adult-badge{
 position:absolute;
@@ -613,23 +538,10 @@ border:3px solid var(--green);
 pointer-events:none;
 }
 
-.comic-9mm .cover::after{
-border-color:var(--red);
-}
-
-.comic-freaky .cover::after{
-border-color:var(--blue);
-}
-
-.comic-indocilis .cover::after{
-border-color:var(--purple);
-}
-
-.comic-heritage .cover::after{
-border-color:var(--gold);
-}
-
-/* FINDING MY VOICE */
+.comic-9mm .cover::after{border-color:var(--red)}
+.comic-freaky .cover::after{border-color:var(--blue)}
+.comic-indocilis .cover::after{border-color:var(--purple)}
+.comic-heritage .cover::after{border-color:var(--gold)}
 
 .comic-finding-voice .cover{
 aspect-ratio:3/4;
@@ -651,9 +563,7 @@ object-position:top center;
 transition:transform .4s ease;
 }
 
-.comic:hover .cover img{
-transform:scale(1.04);
-}
+.comic:hover .cover img{transform:scale(1.04)}
 
 .comic-finding-voice .cover img{
 display:block;
@@ -678,29 +588,12 @@ letter-spacing:2px;
 text-transform:uppercase;
 }
 
-.comic-9mm .issue-label{
-background:var(--red);
-color:var(--white);
-}
+.comic-9mm .issue-label{background:var(--red);color:var(--white)}
+.comic-freaky .issue-label{background:var(--blue);color:var(--black)}
+.comic-indocilis .issue-label{background:var(--purple);color:var(--white)}
+.comic-heritage .issue-label{background:var(--gold);color:var(--black)}
 
-.comic-freaky .issue-label{
-background:var(--blue);
-color:var(--black);
-}
-
-.comic-indocilis .issue-label{
-background:var(--purple);
-color:var(--white);
-}
-
-.comic-heritage .issue-label{
-background:var(--gold);
-color:var(--black);
-}
-
-.info{
-padding:15px 5px 8px;
-}
+.info{padding:15px 5px 8px}
 
 .title{
 font-size:31px;
@@ -730,8 +623,6 @@ letter-spacing:2px;
 text-transform:uppercase;
 }
 
-/* MANIFESTO */
-
 .manifesto{
 margin-top:90px;
 padding:40px 20px;
@@ -760,13 +651,9 @@ text-transform:uppercase;
 opacity:.5;
 }
 
-/* TABLET */
-
 @media(max-width:1000px){
 
-.nav-links{
-gap:18px;
-}
+.nav-links{gap:18px}
 
 .nav-links a{
 font-size:9px;
@@ -775,13 +662,9 @@ letter-spacing:1.5px;
 
 }
 
-/* MOBILE */
-
 @media(max-width:750px){
 
-.page{
-padding:15px 15px 60px;
-}
+.page{padding:15px 15px 60px}
 
 nav{
 align-items:flex-start;
@@ -796,9 +679,7 @@ flex-wrap:wrap;
 justify-content:flex-end;
 }
 
-.nav-links .account-link{
-padding:5px 8px;
-}
+.nav-links .account-link{padding:5px 8px}
 
 header{
 min-height:400px;
@@ -815,10 +696,7 @@ width:300px;
 max-width:48vw;
 }
 
-.character-ash{
-left:-35px;
-top:55px;
-}
+.character-ash{left:-35px;top:55px}
 
 .character-vice{
 right:-10px;
@@ -832,13 +710,9 @@ letter-spacing:4px;
 margin-top:30px;
 }
 
-.how-it-works{
-margin-bottom:75px;
-}
+.how-it-works{margin-bottom:75px}
 
-.how-heading{
-display:block;
-}
+.how-heading{display:block}
 
 .how-label{
 display:block;
@@ -866,9 +740,7 @@ margin:auto;
 width:100%;
 }
 
-.section-heading{
-display:block;
-}
+.section-heading{display:block}
 
 .issue{
 display:block;
@@ -883,8 +755,6 @@ margin-top:15px;
 <body>
 
 <div class="page">
-
-<!-- NAVIGATION -->
 
 <nav>
 
@@ -923,8 +793,6 @@ LOG IN
 
 </nav>
 
-<!-- HEADER -->
-
 <header>
 
 <div class="number">// Sierra Kilo Juliett</div>
@@ -948,8 +816,6 @@ No Rules. Just Comics.
 </header>
 
 <main>
-
-<!-- HOW TO READ -->
 
 <section class="how-it-works" id="how-it-works">
 
@@ -1052,8 +918,6 @@ MANAGE YOUR ACCOUNT →
 
 </section>
 
-<!-- COMICS -->
-
 <section id="comics">
 
 <div class="section-heading">
@@ -1120,15 +984,15 @@ Monster Girls Shenanigans.
 
 </a>
 
-<!-- INDOCILIS — CORRECTED LINK -->
+<!-- INDOCILIS — FIXED -->
 
 <a class="comic comic-indocilis"
-href="indocilis-alchimia/">
+href="https://sk6studio.com/indocilis-alchimia/index.html">
 
 <div class="issue-label">SK6-003</div>
 
 <div class="cover">
-<img src="indocilis-alchima/one-shot/Ia_01.jpeg"
+<img src="https://sk6studio.com/indocilis-alchima/one-shot/Ia_01.jpeg"
 alt="Indocilis Alchimia">
 </div>
 
@@ -1208,8 +1072,6 @@ A one-shot about finding your purpose in life.
 </div>
 
 </section>
-
-<!-- MANIFESTO -->
 
 <section class="manifesto">
 
