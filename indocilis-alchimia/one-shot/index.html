@@ -48,15 +48,11 @@ body {
 
 .topbar {
   width: 100%;
-  padding:
-    15px
-    20px;
+  padding: 15px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom:
-    2px solid
-    var(--white);
+  border-bottom: 2px solid var(--white);
   position: sticky;
   top: 0;
   background: var(--black);
@@ -98,13 +94,10 @@ body {
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding:
-    30px
-    20px
-    100px;
+  padding: 30px 20px 100px;
 }
 
-/* PAGE SPREAD */
+/* NORMAL COMIC READING: LEFT TO RIGHT */
 
 .spread {
   width: 100%;
@@ -116,15 +109,6 @@ body {
   direction: ltr;
   margin: 0 auto;
 }
-
-/*
-  MANGA ORDER
-
-  Page 1 = RIGHT
-  Page 2 = LEFT
-  Page 3 = RIGHT
-  Page 4 = LEFT
-*/
 
 .page {
   width: 50%;
@@ -143,10 +127,7 @@ body {
 .controls {
   width: 100%;
   max-width: 900px;
-  margin:
-    35px
-    auto
-    0;
+  margin: 35px auto 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -157,22 +138,17 @@ body {
   border: none;
   background: var(--purple);
   color: var(--black);
-  padding:
-    12px
-    18px;
+  padding: 12px 18px;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
   cursor: pointer;
-  transition:
-    transform .15s ease,
-    background .15s ease;
+  transition: transform .15s ease, background .15s ease;
 }
 
 .control:hover {
-  transform:
-    translateY(-3px);
+  transform: translateY(-3px);
   background: var(--white);
 }
 
@@ -182,19 +158,14 @@ body {
   transform: none;
 }
 
-/*
-  MANGA NAVIGATION
-
-  NEXT = LEFT
-  PREVIOUS = RIGHT
-*/
+/* PREVIOUS = LEFT / NEXT = RIGHT */
 
 .previous {
-  order: 2;
+  order: 1;
 }
 
 .next {
-  order: 1;
+  order: 2;
 }
 
 /* PAGE COUNTER */
@@ -214,9 +185,7 @@ body {
 @media (max-width: 800px) {
 
   .topbar {
-    padding:
-      13px
-      15px;
+    padding: 13px 15px;
   }
 
   .chapter-title {
@@ -230,10 +199,7 @@ body {
   }
 
   .reader {
-    padding:
-      15px
-      8px
-      80px;
+    padding: 15px 8px 80px;
   }
 
   .spread {
@@ -246,22 +212,16 @@ body {
 
   .controls {
     margin-top: 25px;
-    padding:
-      0
-      5px;
+    padding: 0 5px;
   }
 
   .control {
-    padding:
-      11px
-      12px;
+    padding: 11px 12px;
     font-size: 9px;
     letter-spacing: 1px;
   }
 
 }
-
-/* VERY SMALL SCREENS */
 
 @media (max-width: 500px) {
 
@@ -280,6 +240,7 @@ body {
 }
 
 </style>
+
 </head>
 
 <body>
@@ -318,31 +279,31 @@ body {
     class="spread"
     id="spread"
   >
-    <!-- Pages are inserted by JavaScript -->
+    <!-- Pages inserted by JavaScript -->
   </div>
 
-  <!-- CONTROLS -->
+  <!-- NORMAL READING NAVIGATION -->
 
   <div class="controls">
 
-    <!-- NEXT = LEFT -->
-
-    <button
-      class="control next"
-      id="nextButton"
-      onclick="nextSpread()"
-    >
-      ← NEXT
-    </button>
-
-    <!-- PREVIOUS = RIGHT -->
+    <!-- PREVIOUS = LEFT -->
 
     <button
       class="control previous"
       id="previousButton"
       onclick="previousSpread()"
     >
-      PREVIOUS →
+      ← PREVIOUS
+    </button>
+
+    <!-- NEXT = RIGHT -->
+
+    <button
+      class="control next"
+      id="nextButton"
+      onclick="nextSpread()"
+    >
+      NEXT →
     </button>
 
   </div>
@@ -367,12 +328,8 @@ let currentSpread = 0;
 const pagesPerSpread = 2;
 
 /*
-  IMPORTANT:
-
-  The images remain inside the
-  original indocilis-alchima folder.
-
-  Do not change this path.
+  Images remain in the original
+  folder. No need to move them.
 */
 
 const imagePath =
@@ -381,24 +338,16 @@ const imagePath =
 /* ELEMENTS */
 
 const spread =
-  document.getElementById(
-    "spread"
-  );
+  document.getElementById("spread");
 
 const counter =
-  document.getElementById(
-    "counter"
-  );
+  document.getElementById("counter");
 
 const nextButton =
-  document.getElementById(
-    "nextButton"
-  );
+  document.getElementById("nextButton");
 
 const previousButton =
-  document.getElementById(
-    "previousButton"
-  );
+  document.getElementById("previousButton");
 
 /* SHOW SPREAD */
 
@@ -406,29 +355,20 @@ function showSpread() {
 
   spread.innerHTML = "";
 
-  /*
-    First page of the spread
-    goes on the RIGHT.
-
-    Second page goes on the LEFT.
-  */
-
   const firstPage =
-    currentSpread * 2 + 1;
+    currentSpread * pagesPerSpread + 1;
 
   const secondPage =
     firstPage + 1;
 
   /*
-    PAGE 2 / LEFT
+    NORMAL COMIC ORDER
 
-    Add the second page first
-    so it appears on the LEFT.
+    Page 1 = LEFT
+    Page 2 = RIGHT
   */
 
-  if (
-    secondPage <= totalPages
-  ) {
+  if (firstPage <= totalPages) {
 
     const leftPage =
       document.createElement("img");
@@ -438,28 +378,20 @@ function showSpread() {
     leftPage.src =
       imagePath +
       "Ia_" +
-      String(secondPage).padStart(2, "0") +
+      String(firstPage).padStart(2, "0") +
       ".jpeg";
 
     leftPage.alt =
       "Indocilis Alchimia Page " +
-      secondPage;
+      firstPage;
 
     leftPage.loading = "eager";
 
-    spread.appendChild(
-      leftPage
-    );
+    spread.appendChild(leftPage);
 
   }
 
-  /*
-    PAGE 1 / RIGHT
-  */
-
-  if (
-    firstPage <= totalPages
-  ) {
+  if (secondPage <= totalPages) {
 
     const rightPage =
       document.createElement("img");
@@ -469,26 +401,22 @@ function showSpread() {
     rightPage.src =
       imagePath +
       "Ia_" +
-      String(firstPage).padStart(2, "0") +
+      String(secondPage).padStart(2, "0") +
       ".jpeg";
 
     rightPage.alt =
       "Indocilis Alchimia Page " +
-      firstPage;
+      secondPage;
 
     rightPage.loading = "eager";
 
-    spread.appendChild(
-      rightPage
-    );
+    spread.appendChild(rightPage);
 
   }
 
   /* COUNTER */
 
-  if (
-    secondPage <= totalPages
-  ) {
+  if (secondPage <= totalPages) {
 
     counter.textContent =
       "PAGES " +
@@ -524,7 +452,7 @@ function nextSpread() {
 
   if (
     currentSpread <
-    Math.ceil(totalPages / 2) - 1
+    Math.ceil(totalPages / pagesPerSpread) - 1
   ) {
 
     currentSpread++;
@@ -544,9 +472,7 @@ function nextSpread() {
 
 function previousSpread() {
 
-  if (
-    currentSpread > 0
-  ) {
+  if (currentSpread > 0) {
 
     currentSpread--;
 
@@ -562,28 +488,21 @@ function previousSpread() {
 }
 
 /*
-  KEYBOARD CONTROLS
+  NORMAL COMIC KEYBOARD CONTROLS
 
-  LEFT ARROW  = NEXT
-  RIGHT ARROW = PREVIOUS
-
-  This matches the manga
-  right-to-left reading direction.
+  RIGHT ARROW = NEXT
+  LEFT ARROW  = PREVIOUS
 */
 
 document.addEventListener(
   "keydown",
   function(event) {
 
-    if (
-      event.key === "ArrowLeft"
-    ) {
+    if (event.key === "ArrowRight") {
       nextSpread();
     }
 
-    if (
-      event.key === "ArrowRight"
-    ) {
+    if (event.key === "ArrowLeft") {
       previousSpread();
     }
 
