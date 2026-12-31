@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>News — SK6 Studio</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CX7S53TFX5"></script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-CX7S53TFX5');
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{
+--black:#080808;
+--white:#f2f2ee;
+--green:#b7ff00;
+}
+
+body{
+margin:0;
+background:var(--black);
+color:var(--white);
+font-family:Arial,Helvetica,sans-serif;
+overflow-x:hidden;
+}
+
+body::before{
+content:"SK6  SK6  SK6  SK6";
+position:fixed;
+top:42%;
+left:-20%;
+width:140%;
+font-size:12vw;
+font-weight:900;
+letter-spacing:-8px;
+white-space:nowrap;
+color:rgba(255,255,255,.025);
+transform:rotate(-7deg);
+pointer-events:none;
+z-index:0;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:160%;
+height:4px;
+left:-30%;
+top:43%;
+background:var(--green);
+opacity:.6;
+transform:rotate(-2deg);
+pointer-events:none;
+z-index:0;
+}
+
+.page{
+max-width:1250px;
+margin:auto;
+padding:20px 25px 80px;
+position:relative;
+z-index:1;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 0 18px;
+border-bottom:2px solid var(--white);
+}
+
+.nav-logo{
+color:var(--green);
+text-decoration:none;
+font-size:18px;
+font-weight:900;
+letter-spacing:4px;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.nav-links a{
+color:var(--white);
+text-decoration:none;
+font-size:10px;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+transition:color .15s;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+color:var(--green);
+}
+
+.nav-links .account-link{
+color:var(--green);
+border:1px solid var(--green);
+padding:8px 12px;
+white-space:nowrap;
+}
+
+.nav-links .account-link:hover,
+.nav-links .account-link.logged-in{
+background:var(--green);
+color:var(--black);
+}
+
+header{
+padding:90px 0 35px;
+border-bottom:10px solid var(--white);
+margin-bottom:65px;
+}
+
+.header-label{
+color:var(--green);
+font-size:11px;
+font-weight:900;
+letter-spacing:3px;
+text-transform:uppercase;
+margin-bottom:25px;
+}
+
+h1{
+margin:0;
+font-size:clamp(65px,12vw,135px);
+line-height:.75;
+letter-spacing:-8px;
+font-weight:900;
+text-transform:uppercase;
+}
+
+header p{
+margin:25px 0 0;
+font-size:12px;
+font-weight:900;
+letter-spacing:3px;
+text-transform:uppercase;
+}
+
+.transmissions{
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+.update{
+display:grid;
+grid-template-columns:150px 1fr auto;
+gap:30px;
+align-items:center;
+padding:28px 25px;
+background:var(--white);
+color:var(--black);
+border-left:8px solid var(--green);
+box-shadow:10px 10px 0 var(--green);
+transition:transform .2s;
+}
+
+.update:hover{
+transform:translateX(5px);
+}
+
+.update-number{
+color:var(--green);
+background:var(--black);
+padding:8px 10px;
+font-size:10px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.update-content h2{
+margin:0;
+font-size:clamp(24px,4vw,40px);
+line-height:.9;
+letter-spacing:-2px;
+text-transform:uppercase;
+}
+
+.update-content p{
+margin:10px 0 0;
+font-size:11px;
+font-weight:900;
+line-height:1.4;
+text-transform:uppercase;
+}
+
+.update-date{
+font-size:9px;
+font-weight:900;
+letter-spacing:2px;
+opacity:.5;
+}
+
+.back{
+display:inline-block;
+margin-top:70px;
+padding:13px 20px;
+background:var(--green);
+color:var(--black);
+text-decoration:none;
+font-size:11px;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+.back:hover{
+background:var(--white);
+}
+
+footer{
+margin-top:70px;
+text-align:center;
+font-size:10px;
+font-weight:900;
+letter-spacing:4px;
+text-transform:uppercase;
+opacity:.5;
+}
+
+@media(max-width:750px){
+
+.page{padding:15px 15px 60px}
+
+nav{
+align-items:flex-start;
+gap:10px;
+}
+
+.nav-links{
+gap:12px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+.nav-links .account-link{
+padding:5px 8px;
+}
+
+header{
+padding:65px 0 30px;
+margin-bottom:45px;
+}
+
+h1{
+font-size:clamp(50px,13vw,90px);
+letter-spacing:-4px;
+}
+
+.transmissions{gap:25px}
+
+.update{
+grid-template-columns:1fr;
+gap:15px;
+padding:22px 20px;
+}
+
+.update-number{
+justify-self:start;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<nav>
+
+<a class="nav-logo" href="index.html">SK6</a>
+
+<div class="nav-links">
+
+<a href="index.html#how-it-works">How To Read</a>
+<a href="index.html#comics">Comics</a>
+<a class="active" href="news.html">News</a>
+<a href="about/">About</a>
+<a href="contact/">Contact Us</a>
+
+<a class="account-link" id="accountLink" href="account.html">
+LOG IN
+</a>
+
+</div>
+
+</nav>
+
+<header>
+
+<div class="header-label">SK6 // NEWS // UPDATES</div>
+
+<h1>Latest<br>Transmission.</h1>
+
+<p>Comics. Art. Chaos. Updates from the underground.</p>
+
+</header>
+
+<main class="transmissions">
+
+<!-- ADD FUTURE UPDATES HERE -->
+
+<article class="update">
+
+<div class="update-number">UPDATE // 004</div>
+
+<div class="update-content">
+
+<h2>9mm Girls — Chapter 03 Is Live</h2>
+
+<p>
+Chapter 03 — Division 23 — is now available
+to read on the SK6 website.
+</p>
+
+</div>
+
+<div class="update-date">SEP 2026</div>
+
+</article>
+
+<article class="update">
+
+<div class="update-number">UPDATE // 003</div>
+
+<div class="update-content">
+
+<h2>Freaky 1/2 — Chapter 02 Is Live</h2>
+
+<p>
+Chapter 02 — No Snakes Allowed — is now available
+to read on the SK6 website.
+</p>
+
+</div>
+
+<div class="update-date">SEP 2026</div>
+
+</article>
+
+<article class="update">
+
+<div class="update-number">UPDATE // 002</div>
+
+<div class="update-content">
+
+<h2>9mm Girls — Chapter 02 Is Live</h2>
+
+<p>
+Chapter 02 — The Hunt — is now available
+to read on the SK6 website.
+</p>
+
+</div>
+
+<div class="update-date">AUG 2026</div>
+
+</article>
+
+<article class="update">
+
+<div class="update-number">UPDATE // 001</div>
+
+<div class="update-content">
+
+<h2>L’Héritage de la Nuit Is Live</h2>
+
+<p>
+Chapter 01 is now available
+to read on the SK6 website.
+</p>
+
+</div>
+
+<div class="update-date">AUG 2026</div>
+
+</article>
+
+</main>
+
+<a class="back" href="index.html">
+← Back To SK6
+</a>
+
+<footer>
+
+SK6 © 2026
+
+<br><br>
+
+Comics / Art / Chaos
+
+</footer>
+
+</div>
+
+<script>
+
+const SUPABASE_URL=
+"https://beauzvissrurjxkewkex.supabase.co";
+
+const SUPABASE_KEY=
+"sb_publishable_bvdJdBsJTvmRitBhbS2Uhg_ROXUKrGr";
+
+const client=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const accountLink=document.getElementById("accountLink");
+
+function updateAccountButton(session){
+
+if(session){
+
+accountLink.textContent="MY ACCOUNT";
+accountLink.classList.add("logged-in");
+accountLink.setAttribute("aria-label","Open my SK6 account");
+
+}else{
+
+accountLink.textContent="LOG IN";
+accountLink.classList.remove("logged-in");
+accountLink.setAttribute("aria-label","Log in to SK6 Studio");
+
+}
+
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+updateAccountButton(session);
+});
+
+</script>
+
+</body>
+</html>
