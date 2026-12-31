@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indocilis Alchimia — One Shot — SK6 Studio</title>
+
+<link rel="canonical" href="https://sk6studio.com/indocilis-alchimia/one-shot/">
+
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --purple: #9b5cff;
+  --black: #080808;
+  --panel: #111;
+  --text: #eee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #000;
+  border-bottom: 2px solid var(--purple);
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-family: Teko, sans-serif;
+  font-size: 36px;
+  line-height: 1;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.back-link {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  color: var(--purple);
+}
+
+.reader-title {
+  text-align: center;
+  padding: 25px 15px 15px;
+}
+
+.reader-title h1 {
+  font-family: Teko, sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.reader-title p {
+  color: var(--purple);
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #111;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+}
+
+button,
+select {
+  background: #1c1c1c;
+  color: white;
+  border: 1px solid #444;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+#page-counter {
+  min-width: 90px;
+  text-align: center;
+  font-size: 13px;
+}
+
+#reader {
+  max-width: 1300px;
+  margin: 25px auto;
+  padding: 0 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  direction: rtl;
+  gap: 0;
+}
+
+#reader img {
+  display: block;
+  width: auto;
+  max-width: 50%;
+  height: auto;
+  cursor: pointer;
+}
+
+#reader img.single {
+  max-width: 100%;
+}
+
+.bottom-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+}
+
+footer {
+  border-top: 1px solid #222;
+  padding: 25px;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}
+
+@media(max-width: 700px) {
+
+  header {
+    padding: 12px 15px;
+  }
+
+  .reader-title h1 {
+    font-size: 34px;
+  }
+
+  #reader {
+    margin: 15px auto;
+    padding: 0 5px;
+  }
+
+  #reader img {
+    width: 50%;
+  }
+
+  #reader img.single {
+    width: 100%;
+  }
+
+  button,
+  select {
+    padding: 9px 12px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <a class="logo" href="/">SK6<span>.</span></a>
+
+  <a class="back-link" href="/indocilis-alchimia/">
+    ← BACK TO INDOCILIS
+  </a>
+
+</header>
+
+<div class="reader-title">
+  <h1>Indocilis Alchimia</h1>
+  <p>ONE SHOT</p>
+</div>
+
+<div class="controls">
+
+  <button id="prev">← Previous</button>
+
+  <span id="page-counter">1 / 87</span>
+
+  <button id="next">Next →</button>
+
+  <select id="mode">
+    <option value="double">Double page</option>
+    <option value="single">Single page</option>
+  </select>
+
+</div>
+
+<div id="reader"></div>
+
+<div class="bottom-controls">
+  <button id="prev-bottom">← Previous</button>
+  <button id="next-bottom">Next →</button>
+</div>
+
+<footer>
+  © SK6 Studio
+</footer>
+
+<script>
+
+const imagePath = "/indocilis-alchima/one-shot/";
+const totalPages = 87;
+
+const reader = document.getElementById("reader");
+const counter = document.getElementById("page-counter");
+const mode = document.getElementById("mode");
+
+let currentPage = 1;
+
+function getImage(page) {
+  const number = String(page).padStart(2, "0");
+  return `${imagePath}Ia_${number}.jpeg`;
+}
+
+function showPages() {
+
+  reader.innerHTML = "";
+
+  const singleMode = mode.value === "single";
+
+  const pages = singleMode || currentPage === 1
+    ? [currentPage]
+    : [currentPage, currentPage + 1]
+        .filter(page => page <= totalPages);
+
+  pages.forEach(page => {
+
+    const img = document.createElement("img");
+
+    img.src = getImage(page);
+    img.alt = `Indocilis Alchimia — Page ${page}`;
+
+    if (pages.length === 1) {
+      img.classList.add("single");
+    }
+
+    reader.appendChild(img);
+
+  });
+
+  counter.textContent = pages.length === 1
+    ? `${pages[0]} / ${totalPages}`
+    : `${pages[0]}–${pages[1]} / ${totalPages}`;
+
+  document.getElementById("prev").disabled = currentPage === 1;
+  document.getElementById("prev-bottom").disabled = currentPage === 1;
+
+  const lastPage = pages[pages.length - 1];
+
+  document.getElementById("next").disabled = lastPage >= totalPages;
+  document.getElementById("next-bottom").disabled = lastPage >= totalPages;
+
+}
+
+function nextPage() {
+
+  if (currentPage >= totalPages) return;
+
+  const step = mode.value === "double" && currentPage !== 1 ? 2 : 1;
+
+  currentPage = Math.min(totalPages, currentPage + step);
+
+  showPages();
+  window.scrollTo(0, 0);
+
+}
+
+function previousPage() {
+
+  if (currentPage <= 1) return;
+
+  const step = mode.value === "double" ? 2 : 1;
+
+  currentPage = Math.max(1, currentPage - step);
+
+  showPages();
+  window.scrollTo(0, 0);
+
+}
+
+document.getElementById("next").onclick = nextPage;
+document.getElementById("next-bottom").onclick = nextPage;
+
+document.getElementById("prev").onclick = previousPage;
+document.getElementById("prev-bottom").onclick = previousPage;
+
+mode.onchange = showPages;
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "ArrowLeft") nextPage();
+  if (event.key === "ArrowRight") previousPage();
+
+});
+
+showPages();
+
+</script>
+
+</body>
+</html>
