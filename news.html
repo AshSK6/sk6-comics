@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +26,7 @@ gtag('config','G-CX7S53TFX5');
 --black:#080808;
 --white:#f2f2ee;
 --green:#b7ff00;
+--blue:#5ecbff;
 }
 
 body{
@@ -75,6 +75,8 @@ position:relative;
 z-index:1;
 }
 
+/* NAVIGATION */
+
 nav{
 display:flex;
 justify-content:space-between;
@@ -105,11 +107,20 @@ font-weight:900;
 letter-spacing:2px;
 text-transform:uppercase;
 transition:color .15s;
+white-space:nowrap;
 }
 
 .nav-links a:hover,
 .nav-links .active{
 color:var(--green);
+}
+
+.nav-links .chapters-link{
+color:var(--blue);
+}
+
+.nav-links .chapters-link:hover{
+color:var(--white);
 }
 
 .nav-links .account-link{
@@ -124,6 +135,8 @@ white-space:nowrap;
 background:var(--green);
 color:var(--black);
 }
+
+/* HEADER */
 
 header{
 padding:90px 0 35px;
@@ -157,6 +170,8 @@ letter-spacing:3px;
 text-transform:uppercase;
 }
 
+/* NEWS UPDATES */
+
 .transmissions{
 display:flex;
 flex-direction:column;
@@ -173,11 +188,25 @@ background:var(--white);
 color:var(--black);
 border-left:8px solid var(--green);
 box-shadow:10px 10px 0 var(--green);
-transition:transform .2s;
+text-decoration:none;
+position:relative;
+transition:transform .2s,box-shadow .2s,background .2s;
 }
 
 .update:hover{
 transform:translateX(5px);
+background:#fff;
+box-shadow:14px 14px 0 var(--green);
+}
+
+.update:active{
+transform:translate(3px,3px);
+box-shadow:5px 5px 0 var(--green);
+}
+
+.update:focus-visible{
+outline:3px solid var(--green);
+outline-offset:6px;
 }
 
 .update-number{
@@ -187,6 +216,7 @@ padding:8px 10px;
 font-size:10px;
 font-weight:900;
 letter-spacing:2px;
+white-space:nowrap;
 }
 
 .update-content h2{
@@ -210,7 +240,30 @@ font-size:9px;
 font-weight:900;
 letter-spacing:2px;
 opacity:.5;
+white-space:nowrap;
 }
+
+/* READ MORE BUTTON */
+
+.update-action{
+display:inline-block;
+margin-top:15px;
+padding:8px 12px;
+background:var(--black);
+color:var(--green);
+font-size:10px;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+transition:background .2s,color .2s;
+}
+
+.update:hover .update-action{
+background:var(--green);
+color:var(--black);
+}
+
+/* BACK BUTTON */
 
 .back{
 display:inline-block;
@@ -239,9 +292,28 @@ text-transform:uppercase;
 opacity:.5;
 }
 
+/* TABLET */
+
+@media(max-width:1000px){
+
+.nav-links{
+gap:18px;
+}
+
+.nav-links a{
+font-size:9px;
+letter-spacing:1.5px;
+}
+
+}
+
+/* MOBILE */
+
 @media(max-width:750px){
 
-.page{padding:15px 15px 60px}
+.page{
+padding:15px 15px 60px;
+}
 
 nav{
 align-items:flex-start;
@@ -268,16 +340,33 @@ font-size:clamp(50px,13vw,90px);
 letter-spacing:-4px;
 }
 
-.transmissions{gap:25px}
+.transmissions{
+gap:25px;
+}
 
 .update{
 grid-template-columns:1fr;
 gap:15px;
 padding:22px 20px;
+box-shadow:6px 6px 0 var(--green);
+}
+
+.update:hover{
+transform:translateY(-4px);
+box-shadow:9px 9px 0 var(--green);
 }
 
 .update-number{
 justify-self:start;
+}
+
+.update-date{
+grid-row:1;
+justify-self:end;
+}
+
+.update-content h2{
+font-size:clamp(25px,7vw,40px);
 }
 
 }
@@ -289,6 +378,8 @@ justify-self:start;
 
 <div class="page">
 
+<!-- NAVIGATION -->
+
 <nav>
 
 <a class="nav-logo" href="index.html">SK6</a>
@@ -296,9 +387,17 @@ justify-self:start;
 <div class="nav-links">
 
 <a href="index.html#how-it-works">How To Read</a>
+
 <a href="index.html#comics">Comics</a>
+
+<a class="chapters-link" href="chapters.html">
+Explore Chapters
+</a>
+
 <a class="active" href="news.html">News</a>
+
 <a href="about/">About</a>
+
 <a href="contact/">Contact Us</a>
 
 <a class="account-link" id="accountLink" href="account.html">
@@ -309,97 +408,157 @@ LOG IN
 
 </nav>
 
+<!-- HEADER -->
+
 <header>
 
-<div class="header-label">SK6 // NEWS // UPDATES</div>
+<div class="header-label">
+SK6 // NEWS // UPDATES
+</div>
 
-<h1>Latest<br>Transmission.</h1>
+<h1>
+Latest<br>Transmission.
+</h1>
 
-<p>Comics. Art. Chaos. Updates from the underground.</p>
+<p>
+Comics. Art. Chaos. Updates from the underground.
+</p>
 
 </header>
+
+<!-- NEWS -->
 
 <main class="transmissions">
 
 <!-- ADD FUTURE UPDATES HERE -->
 
-<article class="update">
+<!-- UPDATE 004 -->
 
-<div class="update-number">UPDATE // 004</div>
+<a class="update" href="9mm-girls/">
+
+<div class="update-number">
+UPDATE // 004
+</div>
 
 <div class="update-content">
 
-<h2>9mm Girls — Chapter 03 Is Live</h2>
+<h2>
+9mm Girls — Chapter 03 Is Live
+</h2>
 
 <p>
 Chapter 03 — Division 23 — is now available
 to read on the SK6 website.
 </p>
 
+<span class="update-action">
+Explore 9mm Girls →
+</span>
+
 </div>
 
-<div class="update-date">SEP 2026</div>
+<div class="update-date">
+SEP 2026
+</div>
 
-</article>
+</a>
 
-<article class="update">
+<!-- UPDATE 003 -->
 
-<div class="update-number">UPDATE // 003</div>
+<a class="update" href="freaky-1-2/">
+
+<div class="update-number">
+UPDATE // 003
+</div>
 
 <div class="update-content">
 
-<h2>Freaky 1/2 — Chapter 02 Is Live</h2>
+<h2>
+Freaky 1/2 — Chapter 02 Is Live
+</h2>
 
 <p>
 Chapter 02 — No Snakes Allowed — is now available
 to read on the SK6 website.
 </p>
 
+<span class="update-action">
+Explore Freaky 1/2 →
+</span>
+
 </div>
 
-<div class="update-date">SEP 2026</div>
+<div class="update-date">
+SEP 2026
+</div>
 
-</article>
+</a>
 
-<article class="update">
+<!-- UPDATE 002 -->
 
-<div class="update-number">UPDATE // 002</div>
+<a class="update" href="9mm-girls/">
+
+<div class="update-number">
+UPDATE // 002
+</div>
 
 <div class="update-content">
 
-<h2>9mm Girls — Chapter 02 Is Live</h2>
+<h2>
+9mm Girls — Chapter 02 Is Live
+</h2>
 
 <p>
 Chapter 02 — The Hunt — is now available
 to read on the SK6 website.
 </p>
 
+<span class="update-action">
+Explore 9mm Girls →
+</span>
+
 </div>
 
-<div class="update-date">AUG 2026</div>
+<div class="update-date">
+AUG 2026
+</div>
 
-</article>
+</a>
 
-<article class="update">
+<!-- UPDATE 001 -->
 
-<div class="update-number">UPDATE // 001</div>
+<a class="update" href="lheritage-de-la-nuit/">
+
+<div class="update-number">
+UPDATE // 001
+</div>
 
 <div class="update-content">
 
-<h2>L’Héritage de la Nuit Is Live</h2>
+<h2>
+L’Héritage de la Nuit Is Live
+</h2>
 
 <p>
 Chapter 01 is now available
 to read on the SK6 website.
 </p>
 
+<span class="update-action">
+Explore L’Héritage →
+</span>
+
 </div>
 
-<div class="update-date">AUG 2026</div>
+<div class="update-date">
+AUG 2026
+</div>
 
-</article>
+</a>
 
 </main>
+
+<!-- BACK -->
 
 <a class="back" href="index.html">
 ← Back To SK6
@@ -417,6 +576,8 @@ Comics / Art / Chaos
 
 </div>
 
+<!-- SUPABASE ACCOUNT DETECTION -->
+
 <script>
 
 const SUPABASE_URL=
@@ -430,28 +591,41 @@ SUPABASE_URL,
 SUPABASE_KEY
 );
 
-const accountLink=document.getElementById("accountLink");
+const accountLink=
+document.getElementById("accountLink");
 
 function updateAccountButton(session){
 
 if(session){
 
 accountLink.textContent="MY ACCOUNT";
+
 accountLink.classList.add("logged-in");
-accountLink.setAttribute("aria-label","Open my SK6 account");
+
+accountLink.setAttribute(
+"aria-label",
+"Open my SK6 account"
+);
 
 }else{
 
 accountLink.textContent="LOG IN";
+
 accountLink.classList.remove("logged-in");
-accountLink.setAttribute("aria-label","Log in to SK6 Studio");
+
+accountLink.setAttribute(
+"aria-label",
+"Log in to SK6 Studio"
+);
 
 }
 
 }
 
 client.auth.onAuthStateChange((event,session)=>{
+
 updateAccountButton(session);
+
 });
 
 </script>
