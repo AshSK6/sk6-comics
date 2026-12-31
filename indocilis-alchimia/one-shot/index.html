@@ -4,193 +4,277 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Indocilis Alchimia — One Shot — SK6 Studio</title>
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Indocilis Alchimia — One Shot — SK6</title>
 
 <link rel="canonical" href="https://sk6studio.com/indocilis-alchimia/one-shot/">
 
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-
-:root {
-  --purple: #9b5cff;
-  --black: #080808;
-  --panel: #111;
-  --text: #eee;
-}
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  background: var(--black);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+:root {
+  --black: #080808;
+  --white: #f2f2ee;
+  --purple: #a855f7;
 }
 
-header {
-  background: #000;
-  border-bottom: 2px solid var(--purple);
-  padding: 15px 25px;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* TOP BAR */
+
+.topbar {
+  width: 100%;
+  padding:
+    15px
+    20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+  border-bottom:
+    2px solid
+    var(--white);
+  position: sticky;
+  top: 0;
+  background: var(--black);
+  z-index: 100;
 }
 
 .logo {
-  font-family: Teko, sans-serif;
-  font-size: 36px;
-  line-height: 1;
-  color: white;
-  text-decoration: none;
-}
-
-.logo span {
   color: var(--purple);
-}
-
-.back-link {
-  color: white;
   text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 4px;
 }
 
-.back-link:hover {
-  color: var(--purple);
-}
-
-.reader-title {
+.chapter-title {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   text-align: center;
-  padding: 25px 15px 15px;
 }
 
-.reader-title h1 {
-  font-family: Teko, sans-serif;
-  font-size: 42px;
-  line-height: 1;
-  margin: 0;
+.back {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.reader-title p {
+.back:hover {
   color: var(--purple);
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin: 10px 0 0;
 }
 
-.controls {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #111;
-  border-bottom: 1px solid #333;
+/* READER */
+
+.reader {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding:
+    30px
+    20px
+    100px;
+}
+
+/* PAGE SPREAD */
+
+.spread {
+  width: 100%;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px;
-}
-
-button,
-select {
-  background: #1c1c1c;
-  color: white;
-  border: 1px solid #444;
-  padding: 10px 16px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-button:hover {
-  background: var(--purple);
-  border-color: var(--purple);
-}
-
-button:disabled {
-  opacity: .3;
-  cursor: default;
-}
-
-#page-counter {
-  min-width: 90px;
-  text-align: center;
-  font-size: 13px;
-}
-
-#reader {
-  max-width: 1300px;
-  margin: 25px auto;
-  padding: 0 12px;
-  display: flex;
+  flex-direction: row;
   justify-content: center;
   align-items: flex-start;
-  direction: rtl;
-  gap: 0;
+  gap: 12px;
+  direction: ltr;
+  margin: 0 auto;
 }
 
-#reader img {
+/*
+  MANGA ORDER
+
+  Page 1 = RIGHT
+  Page 2 = LEFT
+  Page 3 = RIGHT
+  Page 4 = LEFT
+*/
+
+.page {
+  width: 50%;
   display: block;
-  width: auto;
-  max-width: 50%;
+  max-width: 700px;
   height: auto;
-  cursor: pointer;
+  object-fit: contain;
+  background: var(--black);
+  border: none;
+  margin: 0;
+  padding: 0;
 }
 
-#reader img.single {
-  max-width: 100%;
-}
+/* NAVIGATION */
 
-.bottom-controls {
+.controls {
+  width: 100%;
+  max-width: 900px;
+  margin:
+    35px
+    auto
+    0;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  padding: 20px;
+  gap: 20px;
 }
 
-footer {
-  border-top: 1px solid #222;
-  padding: 25px;
+.control {
+  border: none;
+  background: var(--purple);
+  color: var(--black);
+  padding:
+    12px
+    18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform .15s ease,
+    background .15s ease;
+}
+
+.control:hover {
+  transform:
+    translateY(-3px);
+  background: var(--white);
+}
+
+.control:disabled {
+  opacity: .25;
+  cursor: default;
+  transform: none;
+}
+
+/*
+  MANGA NAVIGATION
+
+  NEXT = LEFT
+  PREVIOUS = RIGHT
+*/
+
+.previous {
+  order: 2;
+}
+
+.next {
+  order: 1;
+}
+
+/* PAGE COUNTER */
+
+.counter {
   text-align: center;
-  color: #888;
-  font-size: 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--purple);
+  text-transform: uppercase;
+  margin-top: 18px;
 }
 
-@media(max-width: 700px) {
+/* MOBILE */
 
-  header {
-    padding: 12px 15px;
+@media (max-width: 800px) {
+
+  .topbar {
+    padding:
+      13px
+      15px;
   }
 
-  .reader-title h1 {
-    font-size: 34px;
+  .chapter-title {
+    font-size: 9px;
+    letter-spacing: 2px;
   }
 
-  #reader {
-    margin: 15px auto;
-    padding: 0 5px;
+  .back {
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
-  #reader img {
+  .reader {
+    padding:
+      15px
+      8px
+      80px;
+  }
+
+  .spread {
+    gap: 4px;
+  }
+
+  .page {
     width: 50%;
   }
 
-  #reader img.single {
-    width: 100%;
+  .controls {
+    margin-top: 25px;
+    padding:
+      0
+      5px;
   }
 
-  button,
-  select {
-    padding: 9px 12px;
+  .control {
+    padding:
+      11px
+      12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 500px) {
+
+  .spread {
+    gap: 2px;
+  }
+
+  .page {
+    width: 50%;
+  }
+
+  .chapter-title {
+    max-width: 120px;
   }
 
 }
@@ -200,145 +284,315 @@ footer {
 
 <body>
 
-<header>
+<!-- TOP BAR -->
 
-  <a class="logo" href="/">SK6<span>.</span></a>
+<div class="topbar">
 
-  <a class="back-link" href="/indocilis-alchimia/">
-    ← BACK TO INDOCILIS
+  <a
+    class="logo"
+    href="/"
+  >
+    SK6
   </a>
 
-</header>
+  <div class="chapter-title">
+    INDOCILIS ALCHIMIA
+    //
+    ONE SHOT
+  </div>
 
-<div class="reader-title">
-  <h1>Indocilis Alchimia</h1>
-  <p>ONE SHOT</p>
-</div>
-
-<div class="controls">
-
-  <button id="prev">← Previous</button>
-
-  <span id="page-counter">1 / 87</span>
-
-  <button id="next">Next →</button>
-
-  <select id="mode">
-    <option value="double">Double page</option>
-    <option value="single">Single page</option>
-  </select>
+  <a
+    class="back"
+    href="/indocilis-alchimia/"
+  >
+    Back
+  </a>
 
 </div>
 
-<div id="reader"></div>
+<!-- READER -->
 
-<div class="bottom-controls">
-  <button id="prev-bottom">← Previous</button>
-  <button id="next-bottom">Next →</button>
-</div>
+<main class="reader">
 
-<footer>
-  © SK6 Studio
-</footer>
+  <div
+    class="spread"
+    id="spread"
+  >
+    <!-- Pages are inserted by JavaScript -->
+  </div>
+
+  <!-- CONTROLS -->
+
+  <div class="controls">
+
+    <!-- NEXT = LEFT -->
+
+    <button
+      class="control next"
+      id="nextButton"
+      onclick="nextSpread()"
+    >
+      ← NEXT
+    </button>
+
+    <!-- PREVIOUS = RIGHT -->
+
+    <button
+      class="control previous"
+      id="previousButton"
+      onclick="previousSpread()"
+    >
+      PREVIOUS →
+    </button>
+
+  </div>
+
+  <div
+    class="counter"
+    id="counter"
+  >
+    PAGES 1–2 / 87
+  </div>
+
+</main>
 
 <script>
 
-const imagePath = "/indocilis-alchima/one-shot/";
+/* SETTINGS */
+
 const totalPages = 87;
 
-const reader = document.getElementById("reader");
-const counter = document.getElementById("page-counter");
-const mode = document.getElementById("mode");
+let currentSpread = 0;
 
-let currentPage = 1;
+const pagesPerSpread = 2;
 
-function getImage(page) {
-  const number = String(page).padStart(2, "0");
-  return `${imagePath}Ia_${number}.jpeg`;
+/*
+  IMPORTANT:
+
+  The images remain inside the
+  original indocilis-alchima folder.
+
+  Do not change this path.
+*/
+
+const imagePath =
+  "/indocilis-alchima/one-shot/";
+
+/* ELEMENTS */
+
+const spread =
+  document.getElementById(
+    "spread"
+  );
+
+const counter =
+  document.getElementById(
+    "counter"
+  );
+
+const nextButton =
+  document.getElementById(
+    "nextButton"
+  );
+
+const previousButton =
+  document.getElementById(
+    "previousButton"
+  );
+
+/* SHOW SPREAD */
+
+function showSpread() {
+
+  spread.innerHTML = "";
+
+  /*
+    First page of the spread
+    goes on the RIGHT.
+
+    Second page goes on the LEFT.
+  */
+
+  const firstPage =
+    currentSpread * 2 + 1;
+
+  const secondPage =
+    firstPage + 1;
+
+  /*
+    PAGE 2 / LEFT
+
+    Add the second page first
+    so it appears on the LEFT.
+  */
+
+  if (
+    secondPage <= totalPages
+  ) {
+
+    const leftPage =
+      document.createElement("img");
+
+    leftPage.className = "page";
+
+    leftPage.src =
+      imagePath +
+      "Ia_" +
+      String(secondPage).padStart(2, "0") +
+      ".jpeg";
+
+    leftPage.alt =
+      "Indocilis Alchimia Page " +
+      secondPage;
+
+    leftPage.loading = "eager";
+
+    spread.appendChild(
+      leftPage
+    );
+
+  }
+
+  /*
+    PAGE 1 / RIGHT
+  */
+
+  if (
+    firstPage <= totalPages
+  ) {
+
+    const rightPage =
+      document.createElement("img");
+
+    rightPage.className = "page";
+
+    rightPage.src =
+      imagePath +
+      "Ia_" +
+      String(firstPage).padStart(2, "0") +
+      ".jpeg";
+
+    rightPage.alt =
+      "Indocilis Alchimia Page " +
+      firstPage;
+
+    rightPage.loading = "eager";
+
+    spread.appendChild(
+      rightPage
+    );
+
+  }
+
+  /* COUNTER */
+
+  if (
+    secondPage <= totalPages
+  ) {
+
+    counter.textContent =
+      "PAGES " +
+      firstPage +
+      "–" +
+      secondPage +
+      " / " +
+      totalPages;
+
+  } else {
+
+    counter.textContent =
+      "PAGE " +
+      firstPage +
+      " / " +
+      totalPages;
+
+  }
+
+  /* BUTTON STATES */
+
+  previousButton.disabled =
+    currentSpread === 0;
+
+  nextButton.disabled =
+    secondPage >= totalPages;
+
 }
 
-function showPages() {
+/* NEXT */
 
-  reader.innerHTML = "";
+function nextSpread() {
 
-  const singleMode = mode.value === "single";
+  if (
+    currentSpread <
+    Math.ceil(totalPages / 2) - 1
+  ) {
 
-  const pages = singleMode || currentPage === 1
-    ? [currentPage]
-    : [currentPage, currentPage + 1]
-        .filter(page => page <= totalPages);
+    currentSpread++;
 
-  pages.forEach(page => {
+    showSpread();
 
-    const img = document.createElement("img");
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
 
-    img.src = getImage(page);
-    img.alt = `Indocilis Alchimia — Page ${page}`;
+  }
 
-    if (pages.length === 1) {
-      img.classList.add("single");
+}
+
+/* PREVIOUS */
+
+function previousSpread() {
+
+  if (
+    currentSpread > 0
+  ) {
+
+    currentSpread--;
+
+    showSpread();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+}
+
+/*
+  KEYBOARD CONTROLS
+
+  LEFT ARROW  = NEXT
+  RIGHT ARROW = PREVIOUS
+
+  This matches the manga
+  right-to-left reading direction.
+*/
+
+document.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (
+      event.key === "ArrowLeft"
+    ) {
+      nextSpread();
     }
 
-    reader.appendChild(img);
+    if (
+      event.key === "ArrowRight"
+    ) {
+      previousSpread();
+    }
 
-  });
+  }
+);
 
-  counter.textContent = pages.length === 1
-    ? `${pages[0]} / ${totalPages}`
-    : `${pages[0]}–${pages[1]} / ${totalPages}`;
+/* START */
 
-  document.getElementById("prev").disabled = currentPage === 1;
-  document.getElementById("prev-bottom").disabled = currentPage === 1;
-
-  const lastPage = pages[pages.length - 1];
-
-  document.getElementById("next").disabled = lastPage >= totalPages;
-  document.getElementById("next-bottom").disabled = lastPage >= totalPages;
-
-}
-
-function nextPage() {
-
-  if (currentPage >= totalPages) return;
-
-  const step = mode.value === "double" && currentPage !== 1 ? 2 : 1;
-
-  currentPage = Math.min(totalPages, currentPage + step);
-
-  showPages();
-  window.scrollTo(0, 0);
-
-}
-
-function previousPage() {
-
-  if (currentPage <= 1) return;
-
-  const step = mode.value === "double" ? 2 : 1;
-
-  currentPage = Math.max(1, currentPage - step);
-
-  showPages();
-  window.scrollTo(0, 0);
-
-}
-
-document.getElementById("next").onclick = nextPage;
-document.getElementById("next-bottom").onclick = nextPage;
-
-document.getElementById("prev").onclick = previousPage;
-document.getElementById("prev-bottom").onclick = previousPage;
-
-mode.onchange = showPages;
-
-document.addEventListener("keydown", event => {
-
-  if (event.key === "ArrowLeft") nextPage();
-  if (event.key === "ArrowRight") previousPage();
-
-});
-
-showPages();
+showSpread();
 
 </script>
 
