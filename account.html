@@ -847,33 +847,67 @@ $("resetButton").onclick = async () => {
   }
 };
 
-/* UPDATE PASSWORD */
+/* UPDATE PASSWORD + REVOKE OTHER SESSIONS */
 
 $("recoveryForm").onsubmit = async event => {
   event.preventDefault();
   clearMessage();
 
+  const submitButton = $("recoveryForm").querySelector("button");
+  submitButton.disabled = true;
+  submitButton.textContent = "UPDATING...";
+
   try {
-    const { error } = await client.auth.updateUser({
+    // Update the password first.
+    const { error: updateError } = await client.auth.updateUser({
       password: $("newPassword").value
     });
 
-    if (error) throw error;
+    if (updateError) throw updateError;
+
+    // Revoke the other sessions while retaining this device.
+    const { error: sessionsError } =
+      await client.auth.signOut({ scope: "others" });
 
     recoveryMode = false;
 
-    const { data } = await client.auth.getUser();
+    const { data, error: userError } = await client.auth.getUser();
+
+    if (userError) throw userError;
 
     showScreen("account", data.user?.email);
 
     if (data.user) loadDashboard(data.user);
 
-    showMessage("Password updated successfully.");
+    if (sessionsError) {
+      console.error(
+        "Other sessions could not be revoked:",
+        sessionsError
+      );
+
+      showMessage(
+        "Your password was updated, but we couldn't confirm that other sessions were signed out. Please contact SK6 Studio if this continues.",
+        true
+      );
+
+      return;
+    }
+
+    showMessage(
+      "Password updated successfully. Other devices have been signed out."
+    );
 
     if (getDestination()) continueReading();
 
   } catch (error) {
-    showMessage(error.message, true);
+    showMessage(
+      error.message || "Unable to update your password.",
+      true
+    );
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "UPDATE PASSWORD";
   }
 };
 
